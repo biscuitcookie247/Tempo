@@ -22,7 +22,11 @@ static float sl(int k){if(k<=0||k>=KN-1)return 0;float a=(KY[k]-KY[k-1])/(KX[k]-
 static float en(float t){if(t<=KX[0])return KY[0]+(t-KX[0])*.05f;if(t>=KX[KN-1])return KY[KN-1]-(t-KX[KN-1])*.05f;int i=0;while(KX[i+1]<t)i++;
  float h=KX[i+1]-KX[i],u=(t-KX[i])/h,g=(KY[i+1]-KY[i])/h,m0=sl(i),m1=sl(i+1);if(i==PKI)m0=g*.8f;if(i+1==PKI)m1=g*1.1f;
  return (2*u*u*u-3*u*u+1)*KY[i]+(u*u*u-2*u*u+u)*h*m0+(-2*u*u*u+3*u*u)*KY[i+1]+(u*u*u-u*u)*h*m1;}
-static const float P[7][3]={{.275,.240,.210},{.540,.465,.380},{.690,.545,.405},{.095,.074,.066},{.470,.395,.315},{.640,.545,.430},{.400,.330,.260}}, DK[3]={.088,.069,.061}, HZ[3]={.45,.375,.295};
+// Colours, three floats each: sky top, sky horizon, lit sand, shadow, haze, warm glow, far dunes, page, distant ridges, low sky. Then how fast haze gathers.
+static float C_[31]; E(colors) float*colors(void){return C_;}
+#define P ((float(*)[3])C_)
+#define DK P[7]
+#define HZ P[8]
 // P_: 0 W px, 1 H px, 2 css width, 3 horizon css y, 4 sun, 5 layers, 6 shade y0, 7 shade y1, 8 shade amount, 9 tilt, 10 stretched sky (css y of the farthest crest, 0 = off), 11 css height
 // then per layer, back to front: haze 0..1, spur, drop, n, peak index, n * (x, y)
 E(render) int render(void){
@@ -31,7 +35,7 @@ E(render) int render(void){
  // sky and far dunes
  for(int y=0;y<HH;y++){float fy=(y+.5f)/W,s=yh-fy,g=expf_(-(s<0?0:s)*3.4f),cy=(y+.5f)/S;float g2=expf_(-(sk0-cy>0?sk0-cy:0)/95.f);
   for(int px=0;px<W;px++){float u=(px+.5f)/W-.5f,col[3];
-   if(sk0>0){static const float bt[3]={.505,.430,.345};for(int k=0;k<3;k++)col[k]=P[0][k]*(1-g2)+bt[k]*g2;}
+   if(sk0>0){for(int k=0;k<3;k++)col[k]=P[0][k]*(1-g2)+P[9][k]*g2;}
    else{float a=(u+.75f)*1.5f,b=(s-.05f)*2.6f,glow=expf_(-a*a-b*b)*.75f;for(int k=0;k<3;k++)col[k]=P[0][k]*(1-g)+P[1][k]*g+(P[5][k]-P[1][k])*glow;
     if(s<.12f)for(int l=0;l<3;l++){float hh=.012f+.020f*l+.055f*(ns(u*(2.6f+l*.9f)+l*7.7f+2,l*3.1f)-.35f)+.012f*(ns(u*9+l*5,l+.5f)-.5f),e=(hh-s)*W;e=e<0?0:e>1?1:e;if(e<=0)continue;float mix=.24f+.30f*l,sl_=l?.92f+.16f*ns(u*7+l*3.3f,fy*9):1;for(int k=0;k<3;k++)col[k]=col[k]*(1-e)+(P[1][k]*(1-mix)+P[6][k]*mix)*sl_*e;}}
    unsigned char*o=out+4*(y*W+px);float gn=(hsh(px*5+3,y*3+1)-.5f)*.014f;for(int k=0;k<3;k++){float q=col[k]+gn;o[k]=(q<0?0:q>1?1:q)*255+.5f;}o[3]=255;}}
@@ -60,7 +64,7 @@ E(render) int render(void){
      float wx=x+.035f*ns(x*7,z*5),wz=z+.05f*ns(x*4+9,z*4),ph=(wx*.93f+wz*.36f+.012f*ns(x*30,z*22))*600,fade=ss(3.05f,1.0f,z)*.85f+.05f,r=cosf_(ph)*fade*.115f,ph2=(wx*.8f+wz*.5f)*95;r+=cosf_(ph2+4*ns(x*9,z*6))*.035f*fade;
      nx+=r;nz+=r*.38f;float il=1/sq(nx*nx+1+nz*nz),df=(nx*L[0]+L[1]+nz*L[2])*il,sh=1;
      if(df>0)for(int s=1;s<60;s++){float t=.005f*s+.0003f*s*s;if(h+L[1]*t>Hm)break;float a=x+L[0]*t,b=z+L[2]*t;if(a<X0||b<Z0||b>Z1)break;float g=(h+.002f+L[1]*t-samp(a,b))/(t*.05f+.002f);if(g<sh)sh=g;if(sh<=0){sh=0;break;}}
-     float lit=df>0&&sh>0?powf_(df,.85f)*sh*1.25f:0,amb=.55f+.45f*il,gr=.94f+.12f*hsh(px*3+1,y*7+5),zz=z*.33333f,fog=1-expf_(-zz*zz*zz*.20f);
+     float lit=df>0&&sh>0?powf_(df,.85f)*sh*1.25f:0,amb=.55f+.45f*il,gr=.94f+.12f*hsh(px*3+1,y*7+5),zz=z*.33333f,fog=1-expf_(-zz*zz*zz*C_[30]);
      float far=hz>0?powf_(hz,.75f)*.66f:0,d=(y+.5f-sky)/S/46;d=d<0?0:d>1?1:d;float mist=NL>1&&!front?d*.34f*(.55f+.45f*hz):0,t=far+mist*(1-far);
      unsigned char*o=out+4*(Y*W+px);for(int k=0;k<3;k++){float c=P[3][k]*amb*(1+.25f*(1-lit))+P[2][k]*lit*gr;c=c*(1-fog)+P[4][k]*fog;c=c*(1-t)+HZ[k]*(.62f+.38f*hz)*t;c=c<0?0:c>1?1:c;c*=255;
       if(Y==top)o[k]=EC[px][k]*ec+c*(1-ec)+.5f; else{if(cov<1)EC[px][k]=c;o[k]=o[k]*(1-cov)+c*cov+.5f;}}

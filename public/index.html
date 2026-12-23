@@ -125,33 +125,40 @@ html:not([data-rail]) #app{padding:calc(14px + var(--st)) calc(112px + var(--sr)
 @media(min-width:660px){dialog{inset:var(--st) var(--sr) var(--sb) var(--sl);margin:auto;width:calc(100% - var(--sl) - var(--sr) - 40px);height:fit-content;max-height:calc(100dvh - var(--st) - var(--sb) - 32px);border-radius:28px}.sheet{padding-bottom:24px}}
 
 /* ---------- Dusk ---------- */
-:root[data-look=dusk]{color-scheme:dark;--bg:#16120f;--card:#231c17;--ink:#fdf7ee;--dim:#c9b7a2;--line:#3b3028;--fill:#33291f;--tab:#33291fd9;
---energy:#e8bd8c;--move:#e58a4e;--heart:#e2745c;--calm:#a8b48a;--sleep:#b7a0cf;--deep:#8c78b4;--rem:#cf8398;--lite:#86a5c0;--wake:#e0a552}
+/* Each colour is named after its value in Dusk. Other themes re-tint them, see THEMES. */
+:root{--k-16120f:#16120f;--k-231c17:#231c17;--k-fdf7ee:#fdf7ee;--k-c9b7a2:#c9b7a2;--k-3b3028:#3b3028;--k-33291f:#33291f;--k-e8bd8c:#e8bd8c;--k-463d36:#463d36;--k-6b5d4e:#6b5d4e;--k-f3e8d8:#f3e8d8;--k-2a221b:#2a221b;--k-f6eadb:#f6eadb;--k-2b231c:#2b231c;--k-5a493a:#5a493a;--k-1b1612:#1b1612;--k-28201a:#28201a;--k-1e1610:#1e1610;--k-54483d:#54483d;--k-f3e6d2:#f3e6d2;--k-2a1e16:#2a1e16;--k-4a4038:#4a4038}
+:root[data-look=dusk]{color-scheme:dark;--bg:var(--k-16120f);--card:var(--k-231c17);--ink:var(--k-fdf7ee);--dim:var(--k-c9b7a2);--line:var(--k-3b3028);--fill:var(--k-33291f);--tab:color-mix(in srgb,var(--k-33291f) 85%,transparent);
+--energy:var(--k-e8bd8c);--move:#e58a4e;--heart:#e2745c;--calm:#a8b48a;--sleep:#b7a0cf;--deep:#8c78b4;--rem:#cf8398;--lite:#86a5c0;--wake:#e0a552}
 #scene{display:none}
-[data-look=dusk] #scene:not([hidden]){display:block;position:relative;overflow:hidden;background:linear-gradient(#463d36,#6b5d4e 62%,#16120f)}
+[data-look=dusk] #scene:not([hidden]){display:block;position:relative;overflow:hidden;background:linear-gradient(var(--k-463d36),var(--k-6b5d4e) 62%,var(--k-16120f))}
 #scene>canvas,#scene>img{position:absolute;pointer-events:none}#scene .sand{inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s}#scene .sand.on{opacity:1}
 #thop{width:170px;height:100px;transition:opacity .4s}#thop.fly{animation:fly 3.6s linear infinite}
 @keyframes fly{0%{transform:none}45%{transform:translate(110vw,-46px)}45.01%{transform:translate(-110vw,30px)}100%{transform:none}}
-#so>*{position:absolute;margin:0;white-space:nowrap}#so{font-size:15px;color:#fdf7ee}
-#so h1,#so .cp{font-size:16px;font-weight:400;letter-spacing:0;color:#f3e8d8;line-height:24px}#so .cp{font-size:17px}
+#so>*{position:absolute;margin:0;white-space:nowrap}#so{font-size:15px;color:var(--k-fdf7ee)}
+#so h1,#so .cp{font-size:16px;font-weight:400;letter-spacing:0;color:var(--k-f3e8d8);line-height:24px}#so .cp{font-size:17px}
 #so .no{font-weight:200;letter-spacing:-.055em;line-height:1.1;font-variant-numeric:tabular-nums}
-#so .hair{width:1px;background:#fdf7ee;opacity:.55}#so .pt{border-radius:50%;background:#fff}#so .lb{font-weight:500;line-height:20px;text-shadow:0 0 6px #2a221b80}#so .lb span{font-weight:400;color:#f3e8d8}
-.scr{display:grid;color:#f6eadb}.scr button{white-space:nowrap}.scr small{font-size:15px;color:#c9b7a2}.scr b{font-weight:300;font-variant-numeric:tabular-nums}.scr b small{margin-left:4px;color:inherit}
+#so .hair{width:1px;background:var(--k-fdf7ee);opacity:.55}#so .pt{border-radius:50%;background:#fff}#so .lb{font-weight:500;line-height:20px;text-shadow:0 0 6px color-mix(in srgb,var(--k-2a221b) 50%,transparent)}#so .lb span{font-weight:400;color:var(--k-f3e8d8)}
+.scr{display:grid;color:var(--k-f6eadb)}.scr button{white-space:nowrap}.scr small{font-size:15px;color:var(--k-c9b7a2)}.scr b{font-weight:300;font-variant-numeric:tabular-nums}.scr b small{margin-left:4px;color:inherit}
 .scr.l button{display:flex;align-items:baseline;justify-content:space-between;min-height:34px;font-size:15px}.scr.l b{font-size:21px}
 .scr.t button{display:grid;grid-template-columns:78px 1fr auto;align-items:baseline;min-height:36px}.scr.t b{font-size:21px}.scr.t small:last-child{font-size:14px}
 .scr.e button{display:flex;align-items:center;justify-content:space-between;min-height:54px;gap:14px}.scr.e span{display:grid;min-width:0}.scr.e span+span{text-align:right}.scr.e i{font-style:normal;font-size:17px;overflow:hidden;text-overflow:ellipsis}.scr.e b{font-size:23px;line-height:1.15}.scr.e small{font-size:14px}
-.scr.w{grid-auto-flow:column;grid-auto-columns:1fr;gap:18px}.scr.w button{display:grid;align-content:end}.scr.w b{font-size:26px;line-height:1.25}.scr.w small:last-child{font-size:14px}.scr.w i{font-style:normal;font-size:15px;color:#c9b7a2;overflow:hidden;text-overflow:ellipsis}
-#so .sg{display:flex;gap:16px}#so .sg button{min-height:44px;margin:-10px 0;color:#f3e8d8;font-size:16px;opacity:.82}#so .sg [aria-pressed=true]{color:#fdf7ee;font-weight:600;opacity:1}
+.scr.w{grid-auto-flow:column;grid-auto-columns:1fr;gap:18px}.scr.w button{display:grid;align-content:end}.scr.w b{font-size:26px;line-height:1.25}.scr.w small:last-child{font-size:14px}.scr.w i{font-style:normal;font-size:15px;color:var(--k-c9b7a2);overflow:hidden;text-overflow:ellipsis}
+#so .sg{display:flex;gap:16px}#so .sg button{min-height:44px;margin:-10px 0;color:var(--k-f3e8d8);font-size:16px;opacity:.82}#so .sg [aria-pressed=true]{color:var(--k-fdf7ee);font-weight:600;opacity:1}
 #so .st{display:flex}[data-rail] #so .st{display:none}#so .st .ib{width:42px}#so .st .ib:hover{background:#0003}
 #so>div:not(.scr,.sg,.st){pointer-events:none}.sn{border-radius:50%}
 [data-look=dusk] #app{padding-top:22px}[data-look=dusk] h1{font-weight:500}[data-look=dusk] h2{font-weight:500}[data-look=dusk] .lead{font-weight:400;font-size:21px}
 [data-look=dusk] .big,[data-look=dusk] .fromto b,[data-look=dusk] .rows span b{font-weight:300}[data-look=dusk] .big small{font-weight:400}[data-look=dusk] .stats dd{font-weight:400}[data-look=dusk] .list .v{font-weight:500}
-[data-look=dusk] .list button:hover{background:#2b231c}[data-look=dusk] .seg [aria-pressed=true]{background:#5a493a}
-[data-look=dusk] dialog{--bg:#1b1612;--card:#28201a;box-shadow:0 0 0 1px #ffffff14}
-[data-look=dusk][data-rail] #tools,[data-look=dusk][data-rail] nav{background:#1e1610a6;box-shadow:none}[data-look=dusk][data-rail] nav{background:#54483dbf}
-[data-look=dusk] nav [aria-current=page],[data-look=dusk][data-rail] nav [aria-current=page]{background:#f3e6d2;color:#2a1e16}[data-look=dusk][data-rail] nav [aria-current=page] svg.i{stroke-width:1.9}
-.ridge{position:relative;margin:14px -18px -18px;height:310px;border-radius:0 0 24px 24px;overflow:hidden;background:linear-gradient(#4a4038,#16120f)}.ridge canvas{position:absolute;inset:0;width:100%;height:100%}
-.ridge>span,.ridge>i{position:absolute;transform:translateX(-50%);font-size:14px;line-height:18px;font-weight:500;white-space:nowrap}.ridge>i{border-radius:50%;background:#fff;width:6px;height:6px}.ridge>span.d{color:#f3e8d8;font-weight:400}.ridge svg{position:absolute;transform:translateX(-50%)}
+[data-look=dusk] .list button:hover{background:var(--k-2b231c)}[data-look=dusk] .seg [aria-pressed=true]{background:var(--k-5a493a)}
+[data-look=dusk] dialog{--bg:var(--k-1b1612);--card:var(--k-28201a);box-shadow:0 0 0 1px #ffffff14}
+[data-look=dusk][data-rail] #tools,[data-look=dusk][data-rail] nav{background:color-mix(in srgb,var(--k-1e1610) 65%,transparent);box-shadow:none}[data-look=dusk][data-rail] nav{background:color-mix(in srgb,var(--k-54483d) 75%,transparent)}
+[data-look=dusk] nav [aria-current=page],[data-look=dusk][data-rail] nav [aria-current=page]{background:var(--k-f3e6d2);color:var(--k-2a1e16)}[data-look=dusk][data-rail] nav [aria-current=page] svg.i{stroke-width:1.9}
+.ridge{position:relative;margin:14px -18px -18px;height:310px;border-radius:0 0 24px 24px;overflow:hidden;background:linear-gradient(var(--k-4a4038),var(--k-16120f))}.ridge canvas{position:absolute;inset:0;width:100%;height:100%}
+.ridge>span,.ridge>i{position:absolute;transform:translateX(-50%);font-size:14px;line-height:18px;font-weight:500;white-space:nowrap}.ridge>i{border-radius:50%;background:#fff;width:6px;height:6px}.ridge>span.d{color:var(--k-f3e8d8);font-weight:400}.ridge svg{position:absolute;transform:translateX(-50%)}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px 10px;margin-top:12px}.themes button{display:grid;gap:6px;font-size:14px;text-align:center;border-radius:16px}
+.themes svg{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px light-dark(#0002,#ffffff24)}.themes [aria-pressed=true]{font-weight:600}.themes [aria-pressed=true] svg{box-shadow:0 0 0 2px var(--card),0 0 0 4.5px var(--ink)}
+.mix{display:grid;gap:4px;margin-top:16px}.mix label{font-size:15px;color:var(--dim)}.mix input{appearance:none;-webkit-appearance:none;width:100%;height:44px;min-height:44px;margin:0;padding:0;border:0;background:none;touch-action:pan-y}
+.mix input::-webkit-slider-runnable-track{height:14px;border-radius:14px;background:var(--tr)}.mix input::-moz-range-track{height:14px;border-radius:14px;background:var(--tr)}
+.mix input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-8px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0007}.mix input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff}
 </style>
 </head>
 <body>
@@ -231,8 +238,50 @@ const adds = k => M[k].k === 'bar';
 const vals = (k, end, n) => span(end, n).map(M[k].g).filter(v => v != null);
 
 /* ---------- sleep target ---------- */
-let look = store.get('look') === 'classic' ? 'classic' : 'dusk'; document.documentElement.dataset.look = look;
-const dusk = () => look === 'dusk';
+/* ---------- themes ---------- */
+// Dusk is the base. Every other dune theme shifts its hue and strength but keeps each colour's brightness,
+// so text stays as readable as it is in Dusk. pal: sky top, horizon, lit sand, shadow, haze, glow, far dunes, page, distant ridges, low sky.
+const DUSK = [[.275,.240,.210],[.540,.465,.380],[.690,.545,.405],[.095,.074,.066],[.470,.395,.315],[.640,.545,.430],[.400,.330,.260],[.088,.069,.061],[.45,.375,.295],[.505,.430,.345]];
+const THEMES = {
+  dusk: {n: 'Dusk', h: 30, s: 1},
+  spice: {n: 'Spice', h: 18, s: 2.1, pal: [[.250,.120,.070],[.600,.300,.140],[.880,.500,.220],[.115,.045,.030],[.520,.260,.130],[.760,.400,.180],[.420,.200,.105],null,[.500,.250,.130],[.560,.285,.140]]},
+  blacksun: {n: 'Black sun', h: 30, s: 0, pal: [[.200,.200,.205],[.480,.480,.485],[.860,.860,.855],[.030,.030,.032],[.400,.400,.405],[.560,.560,.560],[.330,.330,.335],null,[.410,.410,.415],[.450,.450,.455]]},
+  storm: {n: 'Storm', h: 205, s: 1.1, pal: [[.130,.185,.235],[.330,.430,.490],[.590,.660,.680],[.045,.065,.082],[.290,.380,.440],[.430,.530,.580],[.230,.310,.365],null,[.300,.390,.450],[.320,.415,.475]]},
+  night: {n: 'Night', h: 218, s: .9, dark: .55, pal: [[.020,.026,.038],[.105,.130,.160],[.560,.540,.510],[.016,.018,.025],[.085,.105,.130],[.190,.190,.190],[.060,.075,.095],null,[.110,.130,.155],[.105,.130,.160]]},
+};
+const NAMES = {dusk: 'Dusk', spice: 'Spice', blacksun: 'Black sun', storm: 'Storm', night: 'Night', auto: 'Auto', custom: 'Custom', classic: 'Classic'};
+let look = store.get('look'), mixed = store.get('mix'); if (!Object.hasOwn(NAMES, look ?? '')) look = 'dusk'; if (!(mixed?.h >= 0 && mixed.s >= 0)) mixed = {h: 285, s: 1.2};
+const dusk = () => look !== 'classic';
+const lum = c => .2126 * c[0] ** 2.2 + .7152 * c[1] ** 2.2 + .0722 * c[2] ** 2.2;
+function tint(c, h, s) {
+  const mx = Math.max(...c), mn = Math.min(...c), l = (mx + mn) / 2, d = mx - mn; let H = !d ? 30 : mx === c[0] ? 60 * (((c[1] - c[2]) / d + 6) % 6) : mx === c[1] ? 60 * ((c[2] - c[0]) / d + 2) : 60 * ((c[0] - c[1]) / d + 4);
+  if (H > 180) H -= 360; H = ((H - 30 + h) % 360 + 360) % 360; const S = Math.min(1, (d ? d / (1 - Math.abs(2 * l - 1)) : 0) * s), a = S * Math.min(l, 1 - l), f = n => { const k = (n + H / 30) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
+  const o = [f(0), f(8), f(4)], k = (lum(c) / Math.max(1e-6, lum(o))) ** (1 / 2.2); return o.map(v => Math.max(0, Math.min(1, v * k)));
+}
+const hex = c => '#' + c.map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join(''), rgb = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16) / 255);
+// Auto is Dusk through the day and Night from 9 PM to 6 AM.
+const lookNow = () => { if (look !== 'auto') return look; const h = new Date().getHours(); return h >= 21 || h < 6 ? 'night' : 'dusk'; };
+function skin(id = lookNow()) {
+  const t = id === 'custom' ? mixed : THEMES[id] ?? THEMES.dusk, plain_ = id === 'dusk' || id === 'classic', k = c => { let o = plain_ ? c : tint(c, t.h, t.s); return t.dark && lum(c) < .06 ? o.map(v => v * t.dark) : o; };
+  return {id, k, pal: DUSK.map((c, i) => t.pal?.[i] ?? k(c)), sun: id === 'blacksun' ? [1, 1, 1] : id === 'night' ? [.93, .95, 1] : k([1, .92, .80]), fog: id === 'blacksun' ? .1 : .2};
+}
+const BROWNS = [...document.styleSheets].flatMap(s => [...s.cssRules]).filter(r => r.selectorText === ':root').flatMap(r => [...r.style]).filter(n => n.startsWith('--k-'));
+let sk = null;
+function dress() {
+  const id = lookNow(), key = id + (id === 'custom' ? mixed.h + '/' + mixed.s : ''), root = document.documentElement; if (sk?.key === key) return;
+  sk = skin(id); sk.key = key; root.dataset.look = dusk() ? 'dusk' : 'classic'; root.dataset.theme_ = id;
+  for (const n of BROWNS) sk.id === 'dusk' || !dusk() ? root.style.removeProperty(n) : root.style.setProperty(n, hex(sk.k(rgb('#' + n.slice(4)))));
+}
+dress();
+// A small picture of each theme for the picker.
+function swatch(id) {
+  if (id === 'classic') return '<svg viewBox="0 0 92 64" aria-hidden="true"><path fill="#f2f2f7" d="M0 0h92v64H0z"/><path fill="#000" d="M92 0v64H34z"/><rect x="12" y="12" width="68" height="17" rx="6" fill="#0a84c6"/><rect x="12" y="35" width="31" height="17" rx="6" fill="#e2560c"/><rect x="49" y="35" width="31" height="17" rx="6" fill="#8b7bf5"/></svg>';
+  const one = (s, g) => { const [a, b, l, d] = s.pal.map(hex); return `<defs><linearGradient id="${g}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".75" stop-color="${b}"/></linearGradient></defs><path fill="url(#${g})" d="M0 0h92v64H0z"/><circle cx="66" cy="18" r="8" fill="#0f0c0a" stroke="${hex(s.sun)}" stroke-width="1.6"/><path fill="${d}" d="M30 28C46 34 56 40 68 48c8 4 16 5 24 5v11H0V52z"/><path fill="${l}" d="M30 28C44 38 32 48 24 64H0V52c12-4 20-16 30-24z"/>`; };
+  const g = 'w' + ++uid; if (id !== 'auto') return `<svg viewBox="0 0 92 64" aria-hidden="true">${one(skin(id), g)}</svg>`;
+  return `<svg viewBox="0 0 92 64" aria-hidden="true">${one(skin('dusk'), g)}<clipPath id="${g}c"><path d="M58 0h34v64H34z"/></clipPath><g clip-path="url(#${g}c)">${one(skin('night'), g + 'n')}</g></svg>`;
+}
+const vThemes = () => `<section class="card"><b>Theme</b><div class="themes" role="group" aria-label="Theme">${Object.entries(NAMES).map(([id, n]) => `<button data-look="${id}" aria-pressed="${id === look}">${swatch(id)}${n}</button>`).join('')}</div>${look === 'auto' ? '<p class="about" style="margin-top:14px">Dusk through the day, Night from 9 PM to 6 AM.</p>' : look === 'classic' ? '<p class="about" style="margin-top:14px">The original look, without the dunes. Follows your phone’s light or dark setting.</p>' : ''}${look === 'custom' ? `<div class="mix"><label for="mh">Color</label><input id="mh" type="range" min="0" max="359" value="${mixed.h}" style="--tr:linear-gradient(90deg,${Array.from({length: 13}, (_, i) => hex(tint([.69, .545, .405], i * 30, 1.8))).join(',')})"><label for="ms">Strength</label><input id="ms" type="range" min="0" max="25" value="${Math.round(mixed.s * 10)}" style="--tr:${strength()}"></div>` : ''}</section>`;
+const strength = () => `linear-gradient(90deg,${[0, 1.2, 2.5].map(s => hex(tint([.69, .545, .405], mixed.h, s))).join(',')})`;
 let sleepGoal = null; // minutes, or null to follow Garmin's nightly suggestion
 const target = d => sleepGoal || d.sleep?.need || 420;
 const onTarget = d => d.sleep.total >= target(d) - 5;
@@ -540,8 +589,8 @@ const sand = (() => {
   let w = null, dead = false; const cache = new Map(), asked = new Map();
   const plain = j => { // No worker or no WebAssembly: the same ridges as flat shapes.
     const c = document.createElement('canvas'), k = 2; c.width = j.w * k; c.height = j.h * k; const x = c.getContext('2d'); x.scale(k, k);
-    const g = x.createLinearGradient(0, 0, 0, j.h); g.addColorStop(0, '#463d36'); g.addColorStop(.6, '#857461'); x.fillStyle = g; x.fillRect(0, 0, j.w, j.h);
-    j.layers.forEach((l, i) => { const t = (i + 1) / j.layers.length, f = x.createLinearGradient(0, 0, 0, j.h); f.addColorStop(.3, `rgb(${150 - 60 * t},${120 - 55 * t},${92 - 45 * t})`); f.addColorStop(1, '#16120f'); x.fillStyle = f; x.beginPath(); x.moveTo(-60, j.h); l.pts.forEach(p => x.lineTo(...p)); x.lineTo(j.w + 60, j.h); x.fill(); });
+    const g = x.createLinearGradient(0, 0, 0, j.h); const pc = i => hex(j.pal.slice(i * 3, i * 3 + 3)), mid = t => hex([0, 1, 2].map(q => j.pal[24 + q] * (1 - t) + j.pal[9 + q] * t)); g.addColorStop(0, pc(0)); g.addColorStop(.6, pc(1)); x.fillStyle = g; x.fillRect(0, 0, j.w, j.h);
+    j.layers.forEach((l, i) => { const t = (i + 1) / j.layers.length, f = x.createLinearGradient(0, 0, 0, j.h); f.addColorStop(.3, mid(t * .55)); f.addColorStop(1, pc(7)); x.fillStyle = f; x.beginPath(); x.moveTo(-60, j.h); l.pts.forEach(p => x.lineTo(...p)); x.lineTo(j.w + 60, j.h); x.fill(); });
     return x.getImageData(0, 0, c.width, c.height);
   };
   const show = (at, im) => { const f = asked.get(at); if (f && f.key === im.key) f.put(im); };
@@ -578,7 +627,7 @@ const ridgeAt = (pts, x) => { let i = 1; while (i < pts.length - 1 && pts[i][0] 
 
 function sun(x, y, r, p, wide) {
   // The step goal as an eclipse: the moon slides across as you walk, and covers the sun when you get there.
-  const c = $('#sun'), R = r * 5, K = 2, key = `${r}|${p >= 1 ? 50 : Math.min(49, Math.round(p * 50))}`; c.style.cssText = `left:${x - R}px;top:${y - R}px;width:${2 * R}px;height:${2 * R}px;z-index:2`;
+  const c = $('#sun'), R = r * 5, K = 2, key = `${r}|${p >= 1 ? 50 : Math.min(49, Math.round(p * 50))}|${wide}|${sk.key}`; c.style.cssText = `left:${x - R}px;top:${y - R}px;width:${2 * R}px;height:${2 * R}px;z-index:2`;
   if (c.dataset.k === key) return; c.dataset.k = key; p = +key.split('|')[1] / 50;
   const N = c.width = c.height = Math.round(2 * R * K), g = c.getContext('2d'), im = g.createImageData(N, N), D = im.data, q = r * K, full = p >= 1, off = 2 * (1 - p), ox = -off * (wide ? .9 : .34), oy = off * (wide ? .436 : .94), bx = Math.cos(-.72), by = Math.sin(-.72);
   const amp = full ? 1 : .55;
@@ -591,6 +640,7 @@ function sun(x, y, r, p, wide) {
       const A = 1 - (1 - glow) * (1 - inside), dark = inside * (1 - f); D[o] = (255 * (A - dark) + 19 * dark) / A; D[o + 1] = ((219 + 28 * hot) * (A - dark) + 15 * dark) / A; D[o + 2] = ((168 + 67 * hot) * (A - dark) + 13 * dark) / A; D[o + 3] = 255 * A; }
     else { const m = Math.max(0, Math.min(1, (1 - Math.hypot(dx - ox, dy - oy)) * q + .5)), dark = inside * m, md = Math.hypot(dx - ox, dy - oy), body = m * (1 - inside), rim = Math.exp(-(((md - 1) / .022) ** 2)) * (1 - inside) * Math.max(0, .5 - .5 * ((dx - ox) * ox + (dy - oy) * oy) / (Math.max(.01, md) * Math.max(.01, off))), A0 = Math.max(glow * (1 - body * .85), inside), sh = body * .34, rl = rim * .5, A = 1 - (1 - A0) * (1 - sh) * (1 - rl), mix = sh * (1 - rl) / Math.max(.004, A); if (!inside) { D[o] = 255 * (1 - mix) + 22 * mix; D[o + 1] = 223 * (1 - mix) + 18 * mix; D[o + 2] = 180 * (1 - mix) + 15 * mix; D[o + 3] = 255 * A; continue; } D[o] = 255 * (1 - dark) + 34 * dark; D[o + 1] = (235 - 12 * (1 - inside)) * (1 - dark) + 28 * dark; D[o + 2] = (205 - 25 * (1 - inside)) * (1 - dark) + 23 * dark; D[o + 3] = 255 * A; }
   }
+  if (sk.id !== 'dusk') { const [R1, G1, B1] = sk.sun, [r2, g2, b2] = sk.pal[7].map(v => v * .75); for (let o = 0; o < D.length; o += 4) if (D[o + 3]) { const v = Math.max(0, (D[o] / 255 - .135) / .865), u = D[o + 2] / Math.max(1, D[o]), hot = Math.max(0, Math.min(1, (u - .66) / .3)); D[o] = 255 * (v * (R1 + (1 - R1) * hot * .5) + (1 - v) * r2); D[o + 1] = 255 * (v * (G1 + (1 - G1) * hot * .5) + (1 - v) * g2); D[o + 2] = 255 * (v * (B1 + (1 - B1) * hot * .5) + (1 - v) * b2); } }
   g.putImageData(im, 0, 0);
 }
 const put = (x, y, cls, html, more = '', tag = 'div') => `<${tag} class="${cls}" style="left:${Math.round(x)}px;top:${Math.round(y)}px;${more}">${html}</${tag}>`;
@@ -610,8 +660,8 @@ function scene() {
   $('#so').style.cssText = 'position:absolute;inset:0;z-index:4';
   // Aircraft only on Today, wherever the sky is emptiest. They leave and come back while Garmin is being read.
   const th = $('#thop'), fits = tab === 'today' && !low && v.free, at_ = fits && [xr - 176, xl + (xr - xl) * .5 - 85, xl - 6].map(x => ({x, y: v.free.top + 14, room: Math.min(...[30, 60, 100, 150].map(q => ridgeAt(v.free.pts, x + q))) - v.free.top - 14 - (v.free.tags.some(t => [[24, 4, 78, 44], [46, 24, 156, 86]].some(([a, b, c, d]) => t[0] < x + c && t[0] + t[2] > x + a && t[1] < v.free.top + 14 + d && t[1] + 20 > v.free.top + 14 + b)) ? 200 : 0)})).find(q => q.room > 84);
-  th.style.cssText = at_ ? `left:${at_.x}px;top:${at_.y}px;z-index:3` : `left:${xr - 176}px;top:${T0 + 150}px;z-index:3;opacity:0`; th.classList.toggle('fly', busy && tab === 'today' && !!at_);
-  const job = {w, h: H, sun: .3, front: 0, sky: 0, shade: [9999, 10099, 0, 0], ...v.job, layers: v.job.layers.map(l => ({...l, pts: tidy(l.pts)})).filter(l => l.pts.length > 1)};
+  th.style.cssText = at_ ? `left:${at_.x}px;top:${at_.y}px;z-index:3` : `left:${xr - 176}px;top:${T0 + 150}px;z-index:3;opacity:0`; th.style.filter = {dusk: '', custom: 'grayscale(.7)', spice: 'brightness(.8) saturate(1.5)', night: 'grayscale(1) brightness(1.9) opacity(.8)'}[sk.id] ?? 'grayscale(1)'; th.classList.toggle('fly', busy && tab === 'today' && !!at_);
+  const job = {pal: [...sk.pal.flat(), sk.fog], w, h: H, sun: .3, front: 0, sky: 0, shade: [9999, 10099, 0, 0], ...v.job, layers: v.job.layers.map(l => ({...l, pts: tidy(l.pts)})).filter(l => l.pts.length > 1)};
   job.layers.forEach(l => l.peak = crest(l.pts));
   clearTimeout(sceneT); const go = () => sand('page', job, putSand), size = w + 'x' + H; if (size !== sceneW && sceneW) sceneT = setTimeout(go, 120); else go(); sceneW = size;
 }
@@ -679,7 +729,7 @@ function scWork(G) {
   return {html, job: {yh: yb - (yb - yt) * .32, sun: .35, layers: [{spur: wide ? .10 : .03, drop: wide ? .13 : .2, pts}], shade: [top - 62, top + 22, .92, -10]}};
 }
 // A week of steps, distance or calories as one ridge. Each point is that day's exact total.
-const phase = (p, r = 8) => p >= 1 ? `<circle cx="16" cy="16" r="${r}" fill="#15100d" stroke="#ffe9c9" stroke-width="1.6"/>` : (() => { const d = 2 * r * (1 - p), i = 'm' + ++uid; return `<mask id="${i}"><rect width="32" height="32" fill="#fff"/><circle cx="${16 - d * .97}" cy="${16 + d * .25}" r="${r}" fill="#000"/></mask><circle cx="16" cy="16" r="${r}" fill="#ffe9c9" mask="url(#${i})"/>`; })();
+const phase = (p, r = 8) => p >= 1 ? `<circle cx="16" cy="16" r="${r}" fill="#15100d" stroke="${hex(sk.sun)}" stroke-width="1.6"/>` : (() => { const d = 2 * r * (1 - p), i = 'm' + ++uid; return `<mask id="${i}"><rect width="32" height="32" fill="#fff"/><circle cx="${16 - d * .97}" cy="${16 + d * .25}" r="${r}" fill="#000"/></mask><circle cx="16" cy="16" r="${r}" fill="${hex(sk.sun)}" mask="url(#${i})"/>`; })();
 const ridgeJobs = {};
 function ridge(k, a) { const id = 'r' + ++uid; ridgeJobs[id] = {k, a}; const m = M[k]; return `<div class="ridge" id="${id}" role="img" aria-label="${esc(`${m.n} by day: ${a.map(d => `${fd(d.date, {weekday: 'long'})} ${text(m, m.g(d))}`).join(', ')}`)}"></div>`; }
 function ridges() {
@@ -688,7 +738,7 @@ function ridges() {
     const f = x => x >= 1000 ? `${(x / 1000).toFixed(1)}k` : m.f(x), p = v.map((x, i) => x == null ? null : [X(i), Y(x)]).filter(Boolean);
     el.innerHTML = '<canvas></canvas>' + a.map((d, i) => `${v[i] == null ? '' : `<i style="left:${X(i)}px;top:${Y(v[i]) - 3}px"></i><span style="left:${X(i)}px;top:${Y(v[i]) - 26}px">${f(v[i])}</span>`}<span class="d" style="left:${X(i)}px;top:${h - (g ? 62 : 36)}px">${fd(d.date, {weekday: 'short'})}</span>${g && v[i] != null && m.goal(d) ? `<svg aria-hidden="true" width="32" height="32" style="left:${X(i)}px;top:${h - 40}px">${phase(v[i] / m.goal(d))}</svg>` : ''}`).join('');
     const pts = tidy([[-50, Math.min(yb, p[0][1] + 14)], ...p, [w + 50, Math.min(yb + 10, p.at(-1)[1] + 18)]]), c = el.firstChild;
-    sand('sheet', {w, h, sun: .34, front: 0, sky: 0, yh: yb - (yb - yt) * .45, shade: [yb - 26, yb + 30, .9, 0], layers: [{spur: -.09, drop: .24, pts, peak: crest(pts)}]}, ({img}) => { c.width = img.width; c.height = img.height; c.getContext('2d').putImageData(img, 0, 0); });
+    sand('sheet', {pal: [...sk.pal.flat(), sk.fog], w, h, sun: .34, front: 0, sky: 0, yh: yb - (yb - yt) * .45, shade: [yb - 26, yb + 30, .9, 0], layers: [{spur: -.09, drop: .24, pts, peak: crest(pts)}]}, ({img}) => { c.width = img.width; c.height = img.height; c.getContext('2d').putImageData(img, 0, 0); });
   }
 }
 new ResizeObserver(() => { if (!nav.hidden) scene(); if (sheet) ridges(); }).observe($('main'));
@@ -718,9 +768,8 @@ function sWork(id) {
 }
 function sSettings() {
   const y = span(today(), 30), worn = y.filter(d => d.steps || d.rhr).length, nights = y.filter(d => d.sleep).length;
-  return `${head('Settings')}<section class="card"><div class="set"><span>Units</span><div class="seg" role="group" aria-label="Units"><button data-u="1" aria-pressed="${imperial}">Miles</button><button data-u="0" aria-pressed="${!imperial}">Km</button></div></div>
+  return `${head('Settings')}${vThemes()}<section class="card"><div class="set"><span>Units</span><div class="seg" role="group" aria-label="Units"><button data-u="1" aria-pressed="${imperial}">Miles</button><button data-u="0" aria-pressed="${!imperial}">Km</button></div></div>
   <div class="set"><label for="sg">Sleep target</label><select id="sg">${[null, 360, 390, 420, 450, 480, 510, 540].map(v => `<option value="${v ?? ''}" ${v === sleepGoal ? 'selected' : ''}>${v ? hm(v) : 'Garmin’s suggestion'}</option>`).join('')}</select></div>
-  <div class="set"><span>Look</span><div class="seg" role="group" aria-label="Look"><button data-look="dusk" aria-pressed="${dusk()}">Dusk</button><button data-look="classic" aria-pressed="${!dusk()}">Classic</button></div></div>
   <div class="set"><span>Updated</span><span class="sub">${demo ? 'Sample data' : at ? new Date(at).toLocaleString('en-US', {weekday: 'short', hour: 'numeric', minute: '2-digit'}) : 'Not yet'}</span></div></section>
   <section class="card"><b>Last 30 days</b><dl class="stats">${stat('Days worn', worn)}${stat('Nights recorded', nights)}</dl><p class="about" style="margin-top:12px">Sleep, HRV and Body Battery work best with the watch on overnight. Days and nights without it are skipped, never counted as zero.</p></section>
   ${missing.length ? `<section class="card"><p class="about">Garmin didn’t return ${esc(missing.map(k => M[k]?.n ?? k).join(', '))} last time. Refresh to try again.</p></section>` : ''}
@@ -732,13 +781,17 @@ function open(fn) { sheet = fn; paintSheet(); if (!dlg.open) { dlg.showModal(); 
 // If iOS nudges the page anyway (folding, focus, keyboard), put it straight back.
 const settle = () => { const p = document.scrollingElement; if (p && (p.scrollTop || p.scrollLeft)) p.scrollTo(0, 0); };
 for (const [o, e] of [[window, 'scroll'], [window, 'resize'], [window, 'orientationchange'], [window.visualViewport, 'resize']]) o?.addEventListener(e, () => requestAnimationFrame(settle));
+document.addEventListener('input', e => {
+  if (e.target.id !== 'mh' && e.target.id !== 'ms') return;
+  mixed = {h: +$('#mh').value, s: +$('#ms').value / 10}; store.set('mix', mixed); dress(); scene(); $('#ms').style.setProperty('--tr', strength()); $('.themes [data-look=custom] svg').outerHTML = swatch('custom');
+});
 document.addEventListener('change', e => { if (e.target.id === 'sg') { sleepGoal = +e.target.value || null; store.set('sleep', sleepGoal); render(); } });
 dlg.addEventListener('close', () => { if (dlg.open) return; /* already reopened with something new */ sheet = null; dlg.innerHTML = ''; });
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
 /* ---------- render ---------- */
 function render() {
-  if (!dlg.open) reg = {}; ro.disconnect();
+  dress(); if (!dlg.open) reg = {}; ro.disconnect();
   nav.hidden = tools.hidden = false;
   nav.innerHTML = [['today', 'Today', 'day'], ['trends', 'Trends', 'chart'], ['workouts', 'Workouts', 'timer']].map(([k, t, i]) => `<button data-t="${k}" ${tab === k ? 'aria-current="page"' : ''} aria-label="${t}">${icon(i)}${t}</button>`).join('');
   tools.innerHTML = (tab === 'today' ? `<button data-go="-1" aria-label="Previous day" ${diff(today(), sel) >= 364 ? 'disabled' : ''}>${icon('left')}</button><button data-go="1" aria-label="Next day" ${sel === today() ? 'disabled' : ''}>${icon('right')}</button>` : '') + `<button data-a="refresh" aria-label="Refresh from Garmin" ${busy ? 'disabled class="spin"' : ''}>${icon('sync')}</button>` + `<button data-a="settings" aria-label="Settings">${icon('gear')}</button>`;
@@ -756,7 +809,7 @@ document.addEventListener('click', async e => {
   else if (s.w) open(() => sWork(s.w)); else if (s.l) open(() => sLift(s.l));
   else if (s.k) { sheet = () => sWeek(s.k); if (dlg.open) paintSheet(); else open(sheet); }
   else if (s.u) { imperial = s.u === '1'; store.set('units', imperial); paintSheet(true); render(); }
-  else if (s.look) { look = s.look; store.set('look', look); document.documentElement.dataset.look = look; paintSheet(true); render(); }
+  else if (s.look) { look = s.look; store.set('look', look); dress(); render(); paintSheet(true); $(`.themes [data-look=${look}]`)?.focus({preventScroll: true}); }
   else if (s.a === 'settings') open(sSettings); else if (s.a === 'close') dlg.close();
   else if (s.a === 'refresh') { b.disabled = true; if (b.matches('#tools button,.ib')) b.classList.add('spin'); else b.textContent = 'Refreshing'; await load(true); if (dlg.open) dlg.close(); render(); }
   else if (s.a === 'more') { b.disabled = true; b.textContent = 'Loading'; shown += 30; if (!demo && more && acts.length < shown) try { const x = await api(`activities?start=${acts.length}&limit=50`); more = x.length === 50; acts = acts.concat(x.filter(n => !acts.some(o => o.id === n.id))); } catch (err) { error = err.message; } render(); }
