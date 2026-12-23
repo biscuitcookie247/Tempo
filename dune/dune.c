@@ -71,5 +71,5 @@ E(render) int render(void){
   }}
  // valley shadow under the numbers, melting into the page below
  float a=P_[6],b=P_[7],K=P_[8],tl=P_[9],ch=P_[11];
- for(int y=0;y<HH;y++){float cy=(y+.5f)/S;if(cy<a-60&&cy<ch-90)continue;float end=ss(ch-80,ch-2,cy);for(int px=0;px<W;px++){float x=(px+.5f)/W,n=.25f*sinf_(x*6.3f+1)+.25f*sinf_(x*14.1f+2.3f),m=ss(a,b,cy+tl*(x-.5f)+16*n)*K;m=m>end?m:end;if(m<=0)continue;unsigned char*o=out+4*(y*W+px);for(int k=0;k<3;k++)o[k]=o[k]*(1-m)+DK[k]*255*m+.5f;}}
+ for(int y=0;y<HH;y++){float cy=(y+.5f)/S;if(cy<a-60&&cy<ch-90)continue;float end=ss(ch-80,ch-2,cy);for(int px=0;px<W;px++){float x=(px+.5f)/W,n=.25f*sinf_(x*6.3f+1)+.25f*sinf_(x*14.1f+2.3f),m=ss(a,b,cy+tl*(x-.5f)+16*n)*K;m=1-(1-m)*(1-end);if(m<=0)continue;unsigned char*o=out+4*(y*W+px);for(int k=0;k<3;k++)o[k]=o[k]*(1-m)+DK[k]*255*m+.5f;}}
  return 1;}
