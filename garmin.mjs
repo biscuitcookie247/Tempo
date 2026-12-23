@@ -15,8 +15,8 @@ export const newShared = () => ({ token: null, cache: new Map() });
 export const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
 export const addDays = (s, n) => new Date(Date.parse(s) + n * DAY).toISOString().slice(0, 10);
 
-// Garmin timestamps look like "2026-12-22T07:30:00.0" with no zone. Read them as UTC.
-const ts = s => (s ? Date.parse(String(s).replace(' ', 'T').replace(/(\.\d+)?Z?$/, '') + 'Z') : NaN);
+// Garmin timestamps are "2026-12-22T07:30:00.0" with no zone, or plain milliseconds. Read both as UTC.
+const ts = s => (typeof s === 'number' ? s : s ? Date.parse(String(s).replace(' ', 'T').replace(/(\.\d+)?Z?$/, '') + 'Z') : NaN);
 // Garmin uses negative numbers for "no reading", so anything below zero becomes null.
 const pos = v => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null);
 const gt0 = v => (pos(v) ? v : null);
@@ -225,7 +225,7 @@ function night(x) {
     total: Math.round(total / 60), deep: min(x.deepSleepSeconds), rem: min(x.remSleepSeconds),
     light: min(x.lightSleepSeconds), awake: min(x.awakeSleepSeconds), nap: min(x.napTimeSeconds),
     score: gt0(x.sleepScores?.overall?.value), need: gt0(x.sleepNeed?.actual),
-    from: clock(x.sleepStartTimestampLocal), to: clock(x.sleepEndTimestampLocal), hr: gt0(x.avgHeartRate),
+    from: clock(x.sleepStartTimestampLocal ?? x.autoSleepStartTimestampLocal), to: clock(x.sleepEndTimestampLocal ?? x.autoSleepEndTimestampLocal), hr: gt0(x.avgHeartRate),
   };
 }
 

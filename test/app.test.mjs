@@ -17,7 +17,7 @@ test('normalizes a full year and respects Garmin range limits', async () => {
   assert.equal(r.days.length, 365); assert.deepEqual(r.missing, []);
   assert.equal(r.days.at(-1).date, T); assert.equal(r.days.at(-1).weight, 72.5); assert.equal(r.days.at(-1).vo2, 46.3);
   const off = r.days[4]; assert.equal(off.stress, null); assert.equal(off.rhr, null);
-  const n = r.days.find(d => d.sleep); assert.equal(n.sleep.total, 440); assert.equal(n.sleep.score, 81); assert.equal(n.sleep.to, '07:47');
+  const n = r.days.find(d => d.sleep); assert.equal(n.sleep.total, 440); assert.equal(n.sleep.score, 81); assert.equal(n.sleep.to, '07:47'); assert.equal(n.sleep.from, '00:12');
   assert.equal(r.days[0].im, 34);
   assert.equal(r.days.filter(d => d.sleep).length > 200, true);
 });
