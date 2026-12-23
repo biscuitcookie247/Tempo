@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Tempo">
 <!--app-only--><link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png"><!--/app-only-->
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);
 --bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#111113,#f5f5f7);--dim:light-dark(#63636a,#a1a1a8);
 --line:light-dark(#e3e3e8,#323236);--fill:light-dark(#e9e9ee,#2c2c2f);--tab:light-dark(#ffffffd9,#1f1f22d9);
 --energy:light-dark(#0a84c6,#38b0f0);--move:light-dark(#e2560c,#ff7a33);--heart:light-dark(#e0284f,#ff4668);--calm:light-dark(#0d8f82,#2fc4b2);--sleep:light-dark(#4a3aa7,#8b7bf5);
@@ -23,7 +23,9 @@ button,input{font:inherit;color:inherit}button{background:none;border:0;padding:
 :focus-visible{outline:3px solid var(--energy);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-#app{max-width:1180px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+/* iPhone Duo keeps its clock, battery and camera in a strip down one side, so left and right insets differ. */
+main{container-type:inline-size}
+#app{max-width:1240px;margin:auto;padding:calc(18px + var(--st)) calc(16px + var(--sr)) calc(100px + var(--sb)) calc(16px + var(--sl))}
 .top{display:flex;align-items:flex-end;gap:6px;margin-bottom:14px}.top>div{flex:1}
 h1{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
 .sub{color:var(--dim);font-size:15px;margin-top:2px}
@@ -72,12 +74,12 @@ h2{font-size:22px;letter-spacing:-.015em;margin:26px 2px 12px}
 .list .v{text-align:end;min-width:84px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.list .v small{display:block;font-size:13px;font-weight:500;color:var(--dim)}.list .sp{width:clamp(44px,17vw,72px);height:28px;flex:none}
 .news{display:grid;gap:14px}.news button{background:var(--card);border-radius:20px;padding:16px;display:flex;gap:12px;align-items:flex-start}.news svg.i{color:var(--c);flex:none}.news b{display:block;font-weight:600}.news span{color:var(--dim);font-size:15px}
 
-nav{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));background:var(--tab);backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);border-radius:99px;padding:5px;display:flex;box-shadow:0 8px 30px #0003,inset 0 0 0 1px light-dark(#0000000d,#ffffff1a)}
+nav{position:fixed;z-index:5;left:calc(var(--sl) + (100% - var(--sl) - var(--sr))/2);transform:translateX(-50%);bottom:max(14px,var(--sb));background:var(--tab);backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);border-radius:99px;padding:5px;display:flex;box-shadow:0 8px 30px #0003,inset 0 0 0 1px light-dark(#0000000d,#ffffff1a)}
 nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:98px;height:54px;border-radius:99px;font-size:13px;font-weight:500;color:var(--dim)}nav [aria-current=page]{background:light-dark(#0000000f,#ffffff1f);color:var(--ink);font-weight:600}
 
-dialog{border:0;color:inherit;background:var(--bg);padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:92dvh;border-radius:28px 28px 0 0;overflow-y:auto;overscroll-behavior:contain}
+dialog{--bg:light-dark(#f2f2f7,#111113);--card:light-dark(#fff,#1f1f22);border:0;color:inherit;background:var(--bg);box-shadow:0 0 0 1px light-dark(#0000,#ffffff1f);padding:0;inset:auto var(--sr) 0 var(--sl);margin:0 auto;width:auto;max-width:640px;max-height:calc(100dvh - var(--st) - 28px);border-radius:28px 28px 0 0;overflow-y:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#0007}dialog[open]{animation:up .32s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40%);opacity:0}}
-.sheet{padding:20px 18px calc(28px + env(safe-area-inset-bottom))}.sheet .hd{display:flex;align-items:center;margin-bottom:14px}.sheet .hd h2{flex:1;margin:0;font-size:24px}.sheet .hd .ib{background:var(--fill)}
+.sheet{padding:0 18px calc(28px + var(--sb))}.sheet .hd{display:flex;align-items:center;gap:10px;margin:0 -18px 4px;padding:16px 18px 10px;position:sticky;top:0;z-index:3;background:var(--bg)}.sheet .hd h2{flex:1;margin:0;font-size:24px}.sheet .hd .ib{background:var(--fill)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:16px 8px;margin-top:14px}.stats dt{color:var(--dim);font-size:14px}.stats dd{font-size:20px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sheet .card+.card{margin-top:14px}.sheet p.about{color:var(--dim);font-size:15px;line-height:1.5}
 summary{cursor:pointer;font-weight:600;min-height:28px}table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums}td,th{padding:9px 0;border-top:1px solid var(--line);text-align:start;font-weight:400}td:last-child,th:last-child{text-align:end}th{color:var(--dim);font-size:14px;border:0}
@@ -86,18 +88,23 @@ summary{cursor:pointer;font-weight:600;min-height:28px}table{width:100%;border-c
 .gate{max-width:460px;margin:6vh auto 0}.gate h1{margin-bottom:10px}.gate .card{margin-top:18px;display:grid;gap:14px}.gate label{font-weight:600;font-size:15px;display:grid;gap:6px}.gate label span{font-weight:400;color:var(--dim)}
 input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px}.gate ol{margin:0;padding-left:22px;display:grid;gap:6px}a{color:var(--energy)}.bad{color:light-dark(#c11a3c,#ff7a92);font-size:15px}
 .load{height:220px;border-radius:24px;background:var(--card);animation:pulse 1.4s infinite alternate}@keyframes pulse{to{opacity:.45}}
-@media(min-width:700px){
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-column:1/-1}.news{grid-template-columns:repeat(3,1fr)}
-#app{padding-inline:28px}h1{font-size:40px}.week{max-width:520px}
-.hero{display:grid;grid-template-columns:230px 1fr;column-gap:20px;align-items:center}.hero .big{font-size:96px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
-dialog{margin:auto;border-radius:28px}}
-@media(min-width:700px) and (max-width:1039px){.grid>:last-child{grid-column:1/-1}}
-@media(min-width:1040px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles{grid-template-columns:repeat(5,1fr)}}
+/* Sized by the space that is really free, so folding, unfolding and split view all just work. */
+@container(min-width:520px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-column:1/-1}.week{max-width:520px}
+.hero{display:grid;grid-template-columns:200px 1fr;column-gap:20px;align-items:center}.hero .big{font-size:88px}}
+@container(min-width:520px) and (max-width:959px){.grid>:last-child{grid-column:1/-1}}
+@container(min-width:640px){.news{grid-template-columns:repeat(3,1fr)}h1{font-size:38px}}
+@container(min-width:680px){.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}}
+@container(min-width:960px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles{grid-template-columns:repeat(5,1fr)}}
+/* Wide but short, like an open or sideways Duo: tabs move to the side and pop-ups float. */
+@media(min-width:560px) and (max-height:700px){
+nav{flex-direction:column;left:auto;right:calc(var(--sr) + 12px);bottom:auto;top:calc(50% + (var(--st) - var(--sb))/2);transform:translateY(-50%);border-radius:30px}nav button{width:78px;height:58px;border-radius:25px}
+#app{padding:calc(14px + var(--st)) calc(112px + var(--sr)) calc(28px + var(--sb)) calc(20px + var(--sl))}}
+@media(min-width:660px){dialog{inset:var(--st) var(--sr) var(--sb) var(--sl);margin:auto;width:calc(100% - var(--sl) - var(--sr) - 40px);height:fit-content;max-height:calc(100dvh - var(--st) - var(--sb) - 32px);border-radius:28px}.sheet{padding-bottom:24px}}
 </style>
 </head>
 <body>
-<main id="app"><div class="load"></div></main>
+<main><div id="app"><div class="load"></div></div></main>
 <nav id="nav" aria-label="Main" hidden></nav>
 <dialog id="dlg" aria-labelledby="dlgt"></dialog>
 <script>
@@ -377,7 +384,7 @@ function sMetric(k, n) {
 function sWork(id) {
   const a = acts.find(x => String(x.id) === id); if (!a) return '';
   const foot = /run|walk|hik/.test(a.type), pace = a.speed && foot && a.dist > 160 ? (imperial ? 1609.344 : 1000) / a.speed : 0;
-  return `${head(a.name || nice(a.type))}<p class="sub" style="margin:-10px 0 16px">${nice(a.type)}${a.start ? `, ${fd(a.start.slice(0, 10), {weekday: 'long', month: 'long', day: 'numeric'})} at ${clock24(a.start.slice(11))}` : ''}${a.pr ? '. Personal record' : ''}</p>
+  return `${head(a.name || nice(a.type))}<p class="sub" style="margin:0 0 16px">${nice(a.type)}${a.start ? `, ${fd(a.start.slice(0, 10), {weekday: 'long', month: 'long', day: 'numeric'})} at ${clock24(a.start.slice(11))}` : ''}${a.pr ? '. Personal record' : ''}</p>
   <section class="card"><dl class="stats" style="margin:0">${stat('Time', a.secs && hm(a.secs / 60))}${stat('Distance', a.dist > 160 && `${n1(km(a.dist))} ${du()}`)}${stat('Pace', pace > 0 && `${Math.floor(pace / 60)}:${String(Math.floor(pace % 60)).padStart(2, '0')} /${du()}`)}${stat('Average speed', a.speed && !foot && a.dist > 160 && `${n1(km(a.speed * 3600))} ${imperial ? 'mph' : 'km/h'}`)}${stat('Climbed', a.up && a.dist > 160 && (imperial ? `${n0(a.up * 3.28084)} ft` : `${n0(a.up)} m`))}${stat('Sets', a.sets)}${stat('Reps', a.reps)}${stat('Calories', a.kcal && n0(a.kcal))}${stat('Average heart rate', a.hr && `${n0(a.hr)} bpm`)}${stat('Highest heart rate', a.hrMax && `${n0(a.hrMax)} bpm`)}${stat('Cadence', a.cadence && `${n0(a.cadence)} spm`)}${stat('Power', a.power && `${n0(a.power)} W`)}${stat('Training load', a.load && n0(a.load))}${stat('Aerobic effect', a.aero && `${n1(a.aero)} of 5`)}${stat('Anaerobic effect', a.anaero && `${n1(a.anaero)} of 5`)}${stat('Body Battery', a.bb && (a.bb > 0 ? '+' : '−') + Math.abs(a.bb))}</dl></section>
   ${a.exercises.length ? `<section class="card"><b>Exercises</b><table><tr><th>Exercise</th><th>Sets, reps, top weight</th></tr>${a.exercises.map(e => `<tr><td>${esc(nice(e.name))}</td><td>${n0(e.sets)} sets${e.reps ? `, ${n0(e.reps)} reps` : ''}${e.weight ? `, ${n0(lb(e.weight))} ${wu()}` : ''}</td></tr>`).join('')}</table></section>` : ''}`;
 }
