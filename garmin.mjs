@@ -216,6 +216,9 @@ function daily(x) {
   };
 }
 
+// Sleep need is documented without a unit. Real values are minutes; anything over a day's worth must be seconds.
+const need = v => (gt0(v) == null ? null : Math.round(v > 1440 ? v / 60 : v));
+
 function night(x) {
   const total = gt0(x.sleepTimeSeconds);
   if (!total) return null;
@@ -224,7 +227,7 @@ function night(x) {
   return {
     total: Math.round(total / 60), deep: min(x.deepSleepSeconds), rem: min(x.remSleepSeconds),
     light: min(x.lightSleepSeconds), awake: min(x.awakeSleepSeconds), nap: min(x.napTimeSeconds),
-    score: gt0(x.sleepScores?.overall?.value), need: gt0(x.sleepNeed?.actual),
+    score: gt0(x.sleepScores?.overall?.value), need: need(x.sleepNeed?.actual),
     from: clock(x.sleepStartTimestampLocal ?? x.autoSleepStartTimestampLocal), to: clock(x.sleepEndTimestampLocal ?? x.autoSleepEndTimestampLocal), hr: gt0(x.avgHeartRate),
   };
 }
