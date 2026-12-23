@@ -69,7 +69,7 @@ export class Garmin {
     }
   }
 
-  async get(path, ttl = 10 * MIN) {
+  async get(path, ttl = 3 * MIN) {
     const { cache } = this.shared, hit = cache.get(path);
     if (hit && hit.until > Date.now()) return hit.value;
     if (!this.flight.has(path)) this.flight.set(path, this.slot(() => this.request(path)).then(value => {
@@ -123,7 +123,7 @@ export class Garmin {
     const sleepCalls = [];
     for (let to = end; to >= start; to = addDays(to, -31)) {
       const from = addDays(to, -30) < start ? start : addDays(to, -30);
-      const ttl = to === end ? 10 * MIN : 12 * 60 * MIN;
+      const ttl = to === end ? 3 * MIN : 12 * 60 * MIN;
       sleepCalls.push(part('sleep', this.get(`/sleep-service/sleep/dailySleepSummariesByDate?startDate=${from}&endDate=${to}`, ttl)));
     }
     // The main call isn't wrapped: with no daily summaries there is nothing to show.
@@ -158,9 +158,12 @@ export class Garmin {
   /** Minute-level curves for one day. Times are minutes since local midnight. */
   async day(date) {
     const quiet = p => p.catch(e => { if (e.status === 401 || e.status === 429) throw e; return null; });
+    const battery = `/wellness-service/wellness/bodyBattery/reports/daily?startDate=${date}&endDate=${date}`;
+    const some = r => (Array.isArray(r) ? r[0] : r)?.bodyBatteryValuesArray?.some(v => typeof v?.at(-1) === 'number' && v.length > 1);
+    // On its own this report has only about six readings a day. "chunks" asks for the low and high of every 15 minutes.
     const [hr, bb] = await Promise.all([
       quiet(this.get(`/wellness-service/wellness/dailyHeartRate?date=${date}`)),
-      quiet(this.get(`/wellness-service/wellness/bodyBattery/reports/daily?startDate=${date}&endDate=${date}`)),
+      quiet(this.get(`${battery}&chunks=96`)).then(r => (some(r) ? r : quiet(this.get(battery)))),
     ]);
     const b = Array.isArray(bb) ? bb[0] : bb;
     const cols = b?.bodyBatteryValueDescriptorDTOList ?? [];
@@ -241,7 +244,7 @@ function curve(meta, rows, valueCol) {
   return rows.filter(r => Array.isArray(r) && typeof r[0] === 'number').map(r => {
     const v = r[valueCol ?? r.findLastIndex((c, i) => i > 0 && typeof c === 'number')];
     return [Math.round((r[0] + shift - midnight) / MIN), gt0(v)];
-  }).filter(p => p[0] >= 0 && p[0] <= 1500);
+  }).filter(p => p[0] >= 0 && p[0] <= 1500).sort((a, b) => a[0] - b[0]);
 }
 
 function activity(a) {

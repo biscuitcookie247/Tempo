@@ -23,7 +23,7 @@ test('normalizes a full year and respects Garmin range limits', async () => {
 });
 test('day curves use the wearer’s local clock', async () => {
   const d = await new Garmin({ apiKey: 'good-key', base: m.base }).day(T);
-  assert.deepEqual(d.bb, [[0, 40], [420, 88], [1080, 44]]); assert.equal(d.hr[0][0], 0); assert.equal(d.hr[7][1], null);
+  assert.equal(d.bb.length, 144); assert.deepEqual(d.bb[56], [420, 88]); assert.equal(d.hr[0][0], 0); assert.equal(d.hr[7][1], null);
 });
 test('renews an expired token, waits out a rate limit, survives one missing metric', async () => {
   const g = new Garmin({ apiKey: 'good-key', base: m.base }); await g.getToken();
@@ -67,4 +67,8 @@ test('overlapping requests share finished values, never unfinished work', async 
   await Promise.all([mk().days(T, 31), mk().profile(T), mk().day(T)]);
   for (const x of shared.cache.values()) assert.equal(typeof x.value?.then, 'undefined');
   const n = m.log.length; await mk().days(T, 31); assert.equal(m.log.length, n);
+});
+test('falls back to the short Body Battery report', async () => {
+  m.state.noChunks = true; const d = await new Garmin({ apiKey: 'good-key', base: m.base }).day(T); m.state.noChunks = false;
+  assert.deepEqual(d.bb, [[0, 40], [420, 88], [1080, 44]]);
 });

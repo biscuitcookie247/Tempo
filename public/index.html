@@ -242,43 +242,53 @@ function dayCurve(points, m, lo, hi, step, bands, marks) {
   for (const [t, v] of points) { const k = Math.floor(t / step); if (!b.has(k)) b.set(k, []); if (v != null) b.get(k).push(v); }
   const pts = [...b].filter(([, a]) => a.length).map(([k, a]) => [k * step, mean(a)]).sort((a, c) => a[0] - c[0]);
   return (w, h) => {
-    const B = h - 22, X = t => 2 + t / 1440 * (w - 4), Y = v => B - (v - lo) / (hi - lo) * (B - 10);
+    const R = 32, B = h - 22, X = t => 2 + t / 1440 * (w - R - 4), Y = v => B - (v - lo) / (hi - lo) * (B - 10);
+    // Some days Garmin sends only a handful of readings. Join those up; otherwise a long gap means the watch was off.
+    const gaps = pts.slice(1).map((p, i) => p[0] - pts[i][0]).sort((a, b) => a - b), far = (gaps[gaps.length >> 1] ?? 0) > 40 ? 1440 : 45;
     const segs = []; let s;
-    for (const p of pts) { if (!s || p[0] - s.at(-1)[0] > 45) segs.push(s = []); s.push(p); }
+    for (const p of pts) { if (!s || p[0] - s.at(-1)[0] > far) segs.push(s = []); s.push(p); }
     const col = `var(--${m.c})`, gid = 'g' + ++uid;
     let svg = `<defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".3"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>`;
-    if (bands) bands.slice(0, 5).forEach((f, i) => { const a = Math.max(lo, f), z = Math.min(hi, i < 4 ? bands[i + 1] : 999); if (z > a) svg += `<rect x="0" width="${w}" y="${Y(z)}" height="${Y(a) - Y(z)}" fill="${col}" opacity="${.06 + i * .06}"/>${Y(a) - Y(z) > 15 ? `<text x="${w - 4}" y="${Y(z) + 13}" text-anchor="end">Zone ${i + 1}</text>` : ''}`; });
+    if (bands) bands.slice(0, 5).forEach((f, i) => { const a = Math.max(lo, f), z = Math.min(hi, i < 4 ? bands[i + 1] : 999); if (z > a) svg += `<rect x="0" width="${w - R}" y="${Y(z)}" height="${Y(a) - Y(z)}" fill="${col}" opacity="${.06 + i * .06}"/>${Y(a) - Y(z) > 15 ? `<text x="${w - R - 4}" y="${Y(z) + 13}" text-anchor="end">Zone ${i + 1}</text>` : ''}`; });
     svg += [0, 360, 720, 1080].map(t => `<line x1="${X(t)}" x2="${X(t)}" y1="10" y2="${B}" stroke="var(--line)"/><text x="${X(t) + (t ? 0 : -1)}" y="${h - 4}" text-anchor="${t ? 'middle' : 'start'}">${['12 AM', '6 AM', 'Noon', '6 PM'][t / 360]}</text>`).join('');
+    const st = m.top ? 50 : [10, 20, 25, 40, 50].find(x => (Math.min(hi, m.top ?? hi) - lo) / x <= 3.2) ?? 50;
+    for (let v = Math.ceil(lo / st) * st; v <= Math.min(hi, m.top ?? hi); v += st) svg += `<line x1="0" x2="${w - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${w}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+    segs.slice(1).forEach((g, i) => { const a = segs[i].at(-1), z = g[0]; svg += `<path d="M${X(a[0])} ${Y(a[1])}L${X(z[0])} ${Y(z[1])}" stroke="${col}" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round" opacity=".7"/>`; });
     for (const g of segs) {
+      if (g.length === 1) { svg += `<circle cx="${X(g[0][0])}" cy="${Y(g[0][1])}" r="2.5" fill="${col}"/>`; continue; }
       const l = g.map(([t, v]) => `${X(t).toFixed(1)} ${Y(v).toFixed(1)}`).join('L');
-      svg += `<path d="M${X(g[0][0])} ${B}L${l}L${X(g.at(-1)[0])} ${B}Z" fill="url(#${gid})"/><path d="M${l}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+      svg += `<path d="M${X(g[0][0])} ${B}L${l}L${X(g.at(-1)[0])} ${B}Z" fill="url(#${gid})"/><path d="M${l}" fill="none" stroke="${col}" stroke-width="${pts.length > 200 ? 1.6 : 2.5}" stroke-linejoin="round" stroke-linecap="round"/>`;
     }
     if (marks) for (const [t, v] of marks) { const x = X(t), y = Y(v); svg += `<circle cx="${x}" cy="${y}" r="5.5" fill="${col}" stroke="var(--card)" stroke-width="2.5"/><text x="${Math.max(12, Math.min(w - 12, x))}" y="${Math.max(12, y - 12)}" text-anchor="middle" style="font-size:15px;font-weight:700;fill:var(--ink)">${Math.round(v)}</text>`; }
     const z = !marks && pts.at(-1); if (z) svg += `<circle cx="${X(z[0])}" cy="${Y(z[1])}" r="5" fill="${col}" stroke="var(--card)" stroke-width="2.5"/>`;
     return {svg, pts: pts.map(([t, v]) => ({x: X(t), t: `<b>${text(m, v)}</b>${clock(t)}`}))};
   };
 }
+// How many of the last n days to draw: start at the first day with data, so a new watch doesn't leave most of the chart blank.
+function drawn(k, end, n) { const i = span(end, n).findIndex(d => M[k].g(d) != null); return i < 0 ? n : Math.min(n, Math.max(7, n - i)); }
 function spark(k, end, n) {
+  n = drawn(k, end, n);
   const m = M[k], a = span(end, n).map(m.g), ok = a.filter(v => v != null); if (ok.length < 2) return '';
   const lo = m.k === 'bar' ? 0 : Math.min(...ok), hi = Math.max(...ok), r = hi - lo || 1, col = `var(--${m.c})`;
   const step = Math.max(1, Math.ceil(n / 30)), g = [];
-  for (let i = 0; i < n; i += step) g.push(mean(a.slice(i, i + step).filter(v => v != null)));
+  for (let i = n; i > 0; i -= step) g.unshift(mean(a.slice(Math.max(0, i - step), i).filter(v => v != null)));
   if (m.k === 'bar' || m.k === 'stack') { const W = 100 / g.length; return `<svg viewBox="0 0 100 30" preserveAspectRatio="none">${g.map((v, i) => v == null ? '' : `<rect x="${i * W + W * .15}" width="${W * .7}" y="${30 - Math.max(1.5, v / hi * 30)}" height="${Math.max(1.5, v / hi * 30)}" fill="${col}" opacity="${i === g.length - 1 ? 1 : .4}"/>`).join('')}</svg>`; }
-  let d = '', pen = 0, last = -9;
-  g.forEach((v, i) => { if (v == null) return; d += `${pen && i - last <= 7 ? 'L' : 'M'}${(i / Math.max(1, g.length - 1) * 100).toFixed(1)} ${(27 - (v - lo) / r * 24).toFixed(1)}`; pen = 1; last = i; });
+  let d = '', pen = 0;
+  g.forEach((v, i) => { if (v == null) return; d += `${pen ? 'L' : 'M'}${(i / Math.max(1, g.length - 1) * 100).toFixed(1)} ${(27 - (v - lo) / r * 24).toFixed(1)}`; pen = 1; });
   return `<svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
 }
 const ST = [['deep', 'Deep', 'deep'], ['rem', 'REM', 'rem'], ['light', 'Light', 'lite'], ['awake', 'Awake', 'wake']];
 function buckets(end, n, k) {
-  const m = M[k], weekly = n === 365 || (n === 90 && m.k !== 'line'), a = span(end, n), size = weekly ? 7 : 1, out = [];
+  n = drawn(k, end, n);
+  const m = M[k], weekly = n > 140 || (n > 45 && m.k !== 'line'), a = span(end, n), size = weekly ? 7 : 1, out = [];
   for (let i = a.length; i > 0; i -= size) {
     const g = a.slice(Math.max(0, i - size), i), ok = g.filter(d => m.g(d) != null);
     out.unshift({from: g[0].date, to: g.at(-1).date, v: mean(ok.map(m.g)), sum: sum(ok.map(m.g)), lo: m.lo && mean(ok.map(m.lo).filter(v => v != null)), st: m.k === 'stack' && ok.length ? ST.map(([s]) => mean(ok.map(d => d.sleep[s]))) : null});
   }
-  return n === 365 ? out.slice(1) : out; // The first week of a year is a single day
+  return out[0] && diff(out[0].to, out[0].from) + 1 < size && out.length > 2 ? out.slice(1) : out; // Drop a partial first week
 }
 function hist(k, end, n) {
-  const m = M[k], b = buckets(end, n, k), col = `var(--${m.c})`;
+  const m = M[k], b = buckets(end, n, k), col = `var(--${m.c})`, len = diff(end, b[0].from) + 1;
   return (w, h) => {
     const ok = b.filter(x => x.v != null); if (!ok.length) return {svg: `<text x="${w / 2}" y="${h / 2}" text-anchor="middle">Nothing recorded in this period</text>`, pts: []};
     const L = 2, R = 46, B = h - 22, zero = m.k !== 'line', top = x => x.st ? x.st.reduce((p, q) => p + q) : x.v;
@@ -292,11 +302,13 @@ function hist(k, end, n) {
     let svg = '';
     for (let t = Math.ceil(lo / s) * s; t <= hi + 1e-9; t += s) svg += `<line x1="0" x2="${w - R + 4}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${w}" y="${Y(t) + 4}" text-anchor="end">${k === 'sleep' ? t / 60 + 'h' : t >= 10000 ? n1(t / 1000) + 'k' : n0(t)}</text>`;
     const every = n === 7 ? 1 : Math.ceil(b.length / (w < 420 ? 4 : 6));
-    b.forEach((x, i) => { if (i % every === 0) svg += `<text x="${n === 7 ? X(i) : Math.max(0, X(i) - W / 2)}" y="${h - 4}" text-anchor="${n === 7 ? 'middle' : 'start'}">${n === 7 ? fd(x.from, {weekday: 'short'}) : n === 365 ? fd(x.from, {month: 'short'}) : short(x.from)}</text>`; });
+    b.forEach((x, i) => { if (i % every === 0) svg += `<text x="${n === 7 ? X(i) : Math.max(0, X(i) - W / 2)}" y="${h - 4}" text-anchor="${n === 7 ? 'middle' : 'start'}">${n === 7 ? fd(x.from, {weekday: 'short'}) : len > 200 ? fd(x.from, {month: 'short'}) : short(x.from)}</text>`; });
     const bw = Math.min(26, Math.max(2, W - Math.max(1.5, W * .28)));
     const box = (i, y0, y1, r, f) => { const x = X(i) - bw / 2, H = Math.max(1, y0 - y1), q = Math.min(r, bw / 2, H); return `<path d="M${x} ${y0}V${y1 + q}q0 ${-q} ${q} ${-q}h${bw - 2 * q}q${q} 0 ${q} ${q}V${y0}Z" fill="${f}"/>`; };
     if (m.k === 'line') {
-      let d = '', last = -99; b.forEach((x, i) => { if (x.v == null) return; d += `${i - last <= (n > 7 ? 7 : 1) ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(x.v).toFixed(1)}`; last = i; });
+      let d = '', q = null; b.forEach((x, i) => { if (x.v == null) return; const near = q != null && i - q <= (b.length > 31 ? 3 : 1), at = `${X(i).toFixed(1)} ${Y(x.v).toFixed(1)}`;
+        if (q != null && !near) svg += `<path d="M${X(q)} ${Y(b[q].v)}L${at}" stroke="${col}" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round" opacity=".7"/>`;
+        d += `${near ? 'L' : 'M'}${at}`; if (b.length > 31 && !near) svg += `<circle cx="${X(i)}" cy="${Y(x.v)}" r="2.2" fill="${col}"/>`; q = i; });
       svg += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
       if (b.length <= 31) b.forEach((x, i) => { if (x.v != null) svg += `<circle cx="${X(i)}" cy="${Y(x.v)}" r="4" fill="${col}" stroke="var(--card)" stroke-width="2"/>`; });
     } else b.forEach((x, i) => {
@@ -349,18 +361,25 @@ function energy(d) {
   let a = p[0], woke = false;
   if (wake != null && Math.abs(near(wake)[0] - wake) <= 45) { a = near(wake); woke = true; }
   else if (a[0] < 300) a = p.filter(x => x[0] <= 720).reduce((x, y) => y[1] > x[1] ? y : x); // worn overnight, wake time unknown: take the morning's fullest point
-  const z = p.at(-1); return z[0] > a[0] ? {a, z, woke} : {a: null, z, woke: false};
+  let z = p.at(-1), late = false;
+  if (d === today() && !demo) {
+    // The curve can trail Garmin's own "latest" value, for example right after waking. Trust the latest value unless the curve is current.
+    const t = new Date(), m = t.getHours() * 60 + t.getMinutes(), age = m - z[0], v = rec(d).bbNow;
+    if (age > 20 && v != null && Math.abs(v - z[1]) > 1) return {a: null, z: [null, v], woke: false, tail: z};
+    late = age > 60;
+  }
+  return z[0] > a[0] ? {a, z, woke, late} : {a: null, z, woke: false, late};
 }
 function vEnergy(d, now) {
   const e = energy(d.date), c = curves[d.date], n = Math.round;
   const one = (t, v, sub) => `<span><small>${t}</small><b>${v}</b><small>${sub}</small></span>`;
   const g = e?.a ? n(e.z[1]) - n(e.a[1]) : 0;
-  const nums = e ? `<span class="fromto">${e.a ? one('Started', n(e.a[1]), clock(e.a[0])) + icon('go') : ''}${one(now ? 'Now' : 'Ended', n(e.z[1]), clock(e.z[0]))}</span>`
+  const nums = e ? `<span class="fromto">${e.a ? one('Started', n(e.a[1]), clock(e.a[0])) + icon('go') : ''}${one(!now ? 'Ended' : e.late ? 'Last reading' : 'Now', n(e.z[1]), e.z[0] == null ? 'Garmin’s latest' : clock(e.z[0]))}</span>`
     : d.bbHigh != null ? `<span class="fromto">${one('Highest', d.bbHigh, '')}${d.bbLow != null ? one('Lowest', d.bbLow, '') : ''}</span>` : '';
   const move = g < 0 ? `Down ${-g}` : g > 0 ? `Up ${g}` : 'No change';
-  const note = e?.a ? `${move} ${e.woke ? (now ? 'since you woke up' : 'after you woke up') : now ? 'since your first reading' : 'over the day'}` : e ? 'Only one reading so far' : c && d.bbHigh == null ? 'No reading for this day' : '';
+  const note = e?.a ? `${move} ${e.woke ? (now ? 'since you woke up' : 'after you woke up') : now ? 'since your first reading' : 'over the day'}` : e?.tail ? `The curve below has only synced up to ${clock(e.tail[0])}` : e ? 'Only one reading so far' : c && d.bbHigh == null ? 'No reading for this day' : '';
   return `<section class="card hero"><div><button data-m="bb" style="width:100%">${cap(M.bb)}${nums}</button>${note ? `<p class="meta">${note}</p>` : ''}</div>
-  ${e ? chart(dayCurve(c.bb, M.bb, 0, 112, 10, null, [e.a, e.z].filter(Boolean)), 184, `Body Battery through the day${e.a ? `, from ${n(e.a[1])} to ${n(e.z[1])}` : ''}`) : `<p class="empty">${c ? 'There is no Body Battery curve for this day.' : 'Loading the day’s readings'}</p>`}</section>`;
+  ${e ? chart(dayCurve(c.bb, {...M.bb, top: 100}, 0, 112, 5, null, (e.tail ? [e.tail] : [e.a, e.z]).filter(Boolean)), 184, `Body Battery through the day${e.a ? `, from ${n(e.a[1])} to ${n(e.z[1])}` : ''}`) : `<p class="empty">${c ? 'There is no Body Battery curve for this day.' : 'Loading the day’s readings'}</p>`}</section>`;
 }
 function zones(hr) {
   if (!Z()) return ''; const t = zoneTime(hr), on = t.slice(1).map((m, i) => [i + 1, m]).filter(x => x[1] >= 1);
@@ -382,7 +401,7 @@ function vToday() {
   ${vEnergy(d, now)}
   <section class="card"><span class="cap" style="--c:var(--move)">${icon('walk')}Movement</span><div class="rows">${row('steps', d.steps, d.stepGoal)}${row('active', d.active)}${row('im', imv, d.imGoal, 'this week')}${row('dist', M.dist.g(d))}</div></section>
   <section class="card"><button data-m="rhr" style="width:100%">${cap(M.rhr, 'Heart rate')}<span class="big" style="display:block;margin-top:10px">${val(M.rhr, d.rhr)}</span></button><p class="meta">Resting${d.hrMin && d.hrMax ? `. Ranged from ${d.hrMin} to ${d.hrMax}` : ''}</p>
-  ${hrs.length ? chart(dayCurve(c.hr, {...M.rhr}, Math.max(30, Math.min(...hrs) - 8), Math.max(...hrs) + 6, 8, Z()), 184, 'Heart rate through the day') + zones(c.hr) : wait || '<p class="empty">There is no heart rate curve for this day.</p>'}</section>
+  ${hrs.length ? chart(dayCurve(c.hr, {...M.rhr}, Math.max(30, Math.min(...hrs) - 8), Math.max(...hrs) + 6, 2, Z()), 184, 'Heart rate through the day') + zones(c.hr) : wait || '<p class="empty">There is no heart rate curve for this day.</p>'}</section>
   <section class="card"><button data-m="sleep" style="width:100%">${cap(M.sleep)}${s ? `<span class="big" style="display:block;margin-top:10px">${hm(s.total)}</span>` : ''}</button>${s ? `<p class="meta">${[s.score && `Score ${s.score}`, s.from && s.to && `${clock24(s.from)} to ${clock24(s.to)}`].filter(Boolean).join('. ')}</p><span class="bar" style="--c:var(--sleep);margin-top:12px"><i style="width:${Math.min(100, s.total / target(d) * 100)}%"></i></span><p class="meta" style="font-size:14px">${onTarget(d) ? `Reached your ${hm(target(d))} target` : `${hm(target(d) - s.total)} short of your ${hm(target(d))} target`}</p>
   <div class="stages">${ST.map(([k, , v]) => s[k] ? `<i style="flex:${s[k]};background:var(--${v})"></i>` : '').join('')}</div><div class="key">${ST.map(([k, n, v]) => `<div><i class="dot" style="background:var(--${v})"></i>${n}<b>${hm(s[k])}</b></div>`).join('')}</div>`
     : `<p class="lead" style="margin:14px 0 4px">No sleep recorded</p><p class="empty" style="margin-top:0">The watch wasn’t worn overnight${now ? ' or hasn’t synced yet' : ''}. This night is left out of your averages.</p>`}</section>
@@ -489,7 +508,7 @@ function sMetric(k, n) {
   ${adds(k) && ok.length ? `<p class="tot"><b>${text(m, c.t)}</b> total, ${short(a[0].date)} to ${short(end)}</p>` : ''}
   <p class="meta">${c.x != null ? (/^0m?$/.test(m.f(Math.abs(c.x))) ? `Same as ${prior[n]}` : `${text(m, Math.abs(c.x))} ${way(k, c.x)} than ${prior[n]}`) : adds(k) && ok.length ? `Across ${ok.length} recorded ${ok.length === 1 ? 'day' : 'days'}` : `${short(a[0].date)} to ${short(end)}`}</p>
   ${chart(hist(k, end, n), 220, `${m.n} over ${n} days`)}
-  ${m.k === 'range' ? '<p class="meta">Each bar runs from the day’s lowest reading to its highest.</p>' : ''}${m.k === 'stack' ? `<div class="key" style="margin-top:14px">${ST.map(([s, t, c]) => `<div><i class="dot" style="background:var(--${c})"></i>${t}<b>${ok.length ? hm(mean(ok.map(d => d.sleep[s]))) : '–'}</b></div>`).join('')}</div>${ok.length ? `<p class="meta dash">Target ${hm(mean(ok.map(target)))}. Reached on ${ok.filter(onTarget).length} of ${ok.length} ${ok.length === 1 ? 'night' : 'nights'}</p>` : ''}` : ''}</section>
+  ${n > 7 && ok.length && drawn(k, end, n) < n - 6 ? `<p class="meta">The chart starts on ${short(ok[0].date)}, your first recorded day in this period.</p>` : ''}${m.k === 'range' ? '<p class="meta">Each bar runs from the day’s lowest reading to its highest.</p>' : ''}${m.k === 'stack' ? `<div class="key" style="margin-top:14px">${ST.map(([s, t, c]) => `<div><i class="dot" style="background:var(--${c})"></i>${t}<b>${ok.length ? hm(mean(ok.map(d => d.sleep[s]))) : '–'}</b></div>`).join('')}</div>${ok.length ? `<p class="meta dash">Target ${hm(mean(ok.map(target)))}. Reached on ${ok.filter(onTarget).length} of ${ok.length} ${ok.length === 1 ? 'night' : 'nights'}</p>` : ''}` : ''}</section>
   ${ok.length ? `<section class="card"><dl class="stats" style="margin:0">${stat('Lowest', m.f(Math.min(...lows)))}${stat('Highest', m.f(best))}${stat('Recorded', `${ok.length} of ${n}`)}${goal?.length ? stat('Goal reached', `${hit} ${hit === 1 ? 'day' : 'days'}`) : ''}</dl></section>` : ''}
   <section class="card"><p class="about">${esc(m.about)}</p></section>
   ${ok.length ? `<section class="card"><details><summary>All values</summary><table><tr><th>Date</th><th>${m.n}</th></tr>${ok.slice().reverse().map(d => `<tr><td>${fd(d.date, {weekday: 'short', month: 'short', day: 'numeric'})}</td><td>${m.lo ? `${n0(m.lo(d) ?? 0)} to ` : ''}${text(m, m.g(d))}</td></tr>`).join('')}</table></details></section>` : ''}`;
@@ -517,7 +536,7 @@ function open(fn) { sheet = fn; paintSheet(); if (!dlg.open) dlg.showModal(); se
 const settle = () => { const p = document.scrollingElement; if (p && (p.scrollTop || p.scrollLeft)) p.scrollTo(0, 0); };
 for (const [o, e] of [[window, 'scroll'], [window, 'resize'], [window, 'orientationchange'], [window.visualViewport, 'resize']]) o?.addEventListener(e, () => requestAnimationFrame(settle));
 document.addEventListener('change', e => { if (e.target.id === 'sg') { sleepGoal = +e.target.value || null; store.set('sleep', sleepGoal); render(); } });
-dlg.addEventListener('close', () => { sheet = null; dlg.innerHTML = ''; });
+dlg.addEventListener('close', () => { if (dlg.open) return; /* already reopened with something new */ sheet = null; dlg.innerHTML = ''; });
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
 /* ---------- render ---------- */
@@ -596,7 +615,7 @@ function start() {
   if (c?.days) { keep(c.days); acts = c.acts ?? []; more = c.more ?? true; prof = c.prof ?? {}; at = c.at; full = !!c.full; fullDay = c.fullDay ?? ''; if (store.get('units') == null && prof.metric != null) imperial = !prof.metric; render(); }
   load();
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !demo && at && Date.now() - at > 6e5) { if (sel === iso(new Date(at))) sel = today(); load(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !demo && at && Date.now() - at > 18e4) { if (sel === iso(new Date(at))) sel = today(); load(); } });
 
 function gate() {
   if (dlg.open) dlg.close(); nav.hidden = tools.hidden = true; const setup = !status.configured;
