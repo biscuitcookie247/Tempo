@@ -45,6 +45,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .cap{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}.cap svg.i{width:19px;height:19px;color:var(--c)}.cap .go{margin-left:auto;color:var(--dim);width:16px;height:16px;opacity:.7}
 .big{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}.big small{font-size:18px;font-weight:600;letter-spacing:0;color:var(--dim);margin-left:4px}
 .hero .big{font-size:76px;font-weight:600;letter-spacing:-.045em;margin-top:6px}
+.tot{font-size:17px;color:var(--dim);margin-top:6px}.tot b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 .meta{color:var(--dim);font-size:15px;margin-top:4px}
 .rows{margin-top:6px}.rows button{display:block;width:100%;padding:11px 0;min-height:44px}.rows button+button{border-top:1px solid var(--line)}
 .rows span{display:flex;align-items:baseline;gap:6px;font-size:15px;color:var(--dim)}.rows span b{margin-left:auto;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -68,7 +69,7 @@ h2{font-size:22px;letter-spacing:-.015em;margin:26px 2px 12px}
 .list{background:var(--card);border-radius:22px;overflow:hidden}
 .list li>button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;min-height:64px}.list li+li>button{border-top:1px solid var(--line)}.list button:hover{background:light-dark(#fafafc,#232326)}
 .list .ic{color:var(--c);flex:none}.list .t{flex:1}.list .t b{display:block;font-weight:600}.list .t span{color:var(--dim);font-size:14px;display:block}
-.list .v{text-align:end;min-width:84px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.list .sp{width:72px;height:28px;flex:none}
+.list .v{text-align:end;min-width:84px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.list .v small{display:block;font-size:13px;font-weight:500;color:var(--dim)}.list .sp{width:clamp(44px,17vw,72px);height:28px;flex:none}
 .news{display:grid;gap:14px}.news button{background:var(--card);border-radius:20px;padding:16px;display:flex;gap:12px;align-items:flex-start}.news svg.i{color:var(--c);flex:none}.news b{display:block;font-weight:600}.news span{color:var(--dim);font-size:15px}
 
 nav{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));background:var(--tab);backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);border-radius:99px;padding:5px;display:flex;box-shadow:0 8px 30px #0003,inset 0 0 0 1px light-dark(#0000000d,#ffffff1a)}
@@ -164,6 +165,9 @@ const unit = m => typeof m.u === 'function' ? m.u() : m.u;
 const val = (m, v, tag = 'small') => v == null ? '–' : `${m.f(v)}${unit(m) ? `<${tag}>${unit(m)}</${tag}>` : ''}`;
 const text = (m, v) => v == null ? 'No data' : `${m.f(v)}${unit(m) ? (unit(m) === '%' ? '%' : ' ' + unit(m)) : ''}`;
 const has = k => [...days.values()].some(d => M[k].g(d) != null);
+const sum = a => a.reduce((x, y) => x + y, 0);
+// Only things that add up get a total. A total heart rate would mean nothing.
+const adds = k => M[k].k === 'bar';
 const vals = (k, end, n) => span(end, n).map(M[k].g).filter(v => v != null);
 
 /* ---------- charts ---------- */
@@ -224,7 +228,7 @@ function buckets(end, n, k) {
   const m = M[k], weekly = n === 365 || (n === 90 && m.k !== 'line'), a = span(end, n), size = weekly ? 7 : 1, out = [];
   for (let i = a.length; i > 0; i -= size) {
     const g = a.slice(Math.max(0, i - size), i), ok = g.filter(d => m.g(d) != null);
-    out.unshift({from: g[0].date, to: g.at(-1).date, v: mean(ok.map(m.g)), lo: m.lo && mean(ok.map(m.lo).filter(v => v != null)), st: m.k === 'stack' && ok.length ? ST.map(([s]) => mean(ok.map(d => d.sleep[s]))) : null});
+    out.unshift({from: g[0].date, to: g.at(-1).date, v: mean(ok.map(m.g)), sum: sum(ok.map(m.g)), lo: m.lo && mean(ok.map(m.lo).filter(v => v != null)), st: m.k === 'stack' && ok.length ? ST.map(([s]) => mean(ok.map(d => d.sleep[s]))) : null});
   }
   return n === 365 ? out.slice(1) : out; // The first week of a year is a single day
 }
@@ -255,7 +259,7 @@ function hist(k, end, n) {
       else if (m.k === 'range') { const y1 = Y(x.v), y0 = Y(x.lo ?? 0); svg += `<rect x="${X(i) - bw / 2}" width="${bw}" y="${y1}" height="${Math.max(3, y0 - y1)}" rx="${Math.min(bw / 2, 6)}" fill="${col}"/>`; }
       else svg += box(i, B, Y(x.v), 4, col);
     });
-    return {svg, pts: b.map((x, i) => ({x: X(i), v: x.v, t: x.v == null ? '' : `<b>${m.k === 'range' ? `${n0(x.lo ?? 0)} to ${n0(x.v)}` : text(m, x.v)}</b>${x.from === x.to ? fd(x.from, {weekday: 'short', month: 'short', day: 'numeric'}) : `${short(x.from)} to ${short(x.to)}, daily average`}`})).filter(p => p.v != null)};
+    return {svg, pts: b.map((x, i) => ({x: X(i), v: x.v, t: x.v == null ? '' : `<b>${m.k === 'range' ? `${n0(x.lo ?? 0)} to ${n0(x.v)}` : text(m, x.v)}</b>${x.from === x.to ? fd(x.from, {weekday: 'short', month: 'short', day: 'numeric'}) : `${short(x.from)} to ${short(x.to)}<br>Daily average${adds(k) ? `, ${text(m, x.sum)} total` : ''}`}`})).filter(p => p.v != null)};
   };
 }
 
@@ -322,20 +326,20 @@ const prior = {7: 'the week before', 30: 'the month before', 90: 'the 3 months b
 // Today isn't over, so its totals would drag every average down.
 const last = k => ['bar'].includes(M[k].k) ? add(today(), -1) : today();
 function compare(k, n) {
-  const a = vals(k, last(k), n), v = mean(a); if (n === 365) return {v, n: a.length};
+  const a = vals(k, last(k), n), v = mean(a), t = sum(a); if (n === 365) return {v, t, n: a.length};
   const b = vals(k, add(last(k), -n), n), need = Math.max(3, n * .2);
-  if (a.length < need || b.length < need) return {v, n: a.length};
-  const u = mean(b), sd = Math.sqrt(mean(b.map(x => (x - u) ** 2))) || 1; return {v, n: a.length, x: v - u, z: (v - u) / sd, was: u};
+  if (a.length < need || b.length < need) return {v, t, n: a.length};
+  const u = mean(b), sd = Math.sqrt(mean(b.map(x => (x - u) ** 2))) || 1; return {v, t, n: a.length, x: v - u, z: (v - u) / sd, was: u};
 }
 function vTrends() {
   const G = [['Movement', ['steps', 'active', 'burned', 'im', 'dist', 'floors']], ['Heart and recovery', ['bb', 'rhr', 'hrMax', 'hrv', 'stress', 'resp', 'spo2']], ['Sleep', ['sleep', 'score']], ['Body', ['vo2', 'weight', 'fat', 'water', 'eaten']]];
   const all = Object.fromEntries(Object.keys(M).map(k => [k, compare(k, range)]));
   const news = ['steps', 'im', 'rhr', 'hrv', 'stress', 'sleep', 'weight', 'bb'].filter(k => all[k].x != null && Math.abs(all[k].z) > .15 && M[k].f(Math.abs(all[k].x)) !== '0').sort((a, b) => Math.abs(all[b].z) - Math.abs(all[a].z)).slice(0, 3);
   const line = k => { const {x} = all[k], m = M[k]; return `${m.k === 'bar' || k === 'sleep' ? `${text(m, Math.abs(x))} ${x > 0 ? 'more' : 'less'} a ${k === 'sleep' ? 'night' : 'day'}` : `${x > 0 ? 'Up' : 'Down'} ${text(m, Math.abs(x))}`} than ${prior[range]}`.replace(/^(Up|Down) (.*) than/, '$1 $2 from'); };
-  return `<header class="top"><div><h1>Trends</h1><p class="sub">Daily averages</p></div></header>${bar()}${seg(range, 'data-r')}
+  return `<header class="top"><div><h1>Trends</h1><p class="sub">Daily averages, with totals below</p></div></header>${bar()}${seg(range, 'data-r')}
   ${!full && !demo && !error ? '<p class="empty" style="margin-bottom:14px">Older history is still loading. Averages will settle when it finishes.</p>' : ''}
   ${news.length ? `<div class="news">${news.map(k => `<button data-m="${k}" style="--c:var(--${M[k].c})">${icon(M[k].i)}<span><b style="color:var(--ink)">${M[k].n}</b>${line(k)}</span></button>`).join('')}</div>` : ''}
-  <div class="two">${G.map(([t, ks]) => { const on = ks.filter(k => all[k].n); return on.length ? `<section><h2>${t}</h2><ul class="list">${on.map(k => { const m = M[k], a = all[k]; return `<li><button data-m="${k}" style="--c:var(--${m.c})"><span class="t"><b>${m.n}</b><span>${a.x != null ? (m.f(Math.abs(a.x)) === '0' || m.f(Math.abs(a.x)) === '0m' ? 'No change' : `${m.f(Math.abs(a.x))} ${way(k, a.x)}`) : `${a.n} ${a.n === 1 ? 'day' : 'days'} recorded`}</span></span><span class="sp">${spark(k, last(k), range)}</span><span class="v">${text(m, a.v)}</span></button></li>`; }).join('')}</ul></section>` : ''; }).join('')}</div>`;
+  <div class="two">${G.map(([t, ks]) => { const on = ks.filter(k => all[k].n); return on.length ? `<section><h2>${t}</h2><ul class="list">${on.map(k => { const m = M[k], a = all[k]; return `<li><button data-m="${k}" style="--c:var(--${m.c})"><span class="t"><b>${m.n}</b><span>${a.x != null ? (m.f(Math.abs(a.x)) === '0' || m.f(Math.abs(a.x)) === '0m' ? 'No change' : `${m.f(Math.abs(a.x))} ${way(k, a.x)}`) : `${a.n} ${a.n === 1 ? 'day' : 'days'}`}</span></span><span class="sp">${spark(k, last(k), range)}</span><span class="v">${text(m, a.v)}${adds(k) ? `<small>${m.f(a.t)} total</small>` : ''}</span></button></li>`; }).join('')}</ul></section>` : ''; }).join('')}</div>`;
 }
 
 /* ---------- workouts ---------- */
@@ -361,8 +365,9 @@ const stat = (t, v) => !v && v !== 0 || v === false ? '' : `<div><dt>${t}</dt><d
 function sMetric(k, n) {
   const m = M[k], end = last(k), a = span(end, n), ok = a.filter(d => m.g(d) != null), c = compare(k, n), v = ok.map(m.g);
   const lows = m.lo ? ok.map(m.lo).filter(x => x != null) : v, best = Math.max(...v), goal = m.goal && ok.filter(d => m.goal(d)), hit = goal?.filter(d => m.g(d) >= m.goal(d)).length;
-  return `${head(m.n)}${seg(n, 'data-p')}<section class="card"><p class="meta" style="margin:0">${m.k === 'range' ? 'Average daily peak' : 'Average'}</p><div class="big">${val(m, c.v)}</div>
-  <p class="meta">${c.x != null ? (/^0m?$/.test(m.f(Math.abs(c.x))) ? `Same as ${prior[n]}` : `${text(m, Math.abs(c.x))} ${way(k, c.x)} than ${prior[n]}`) : `${short(a[0].date)} to ${short(end)}`}</p>
+  return `${head(m.n)}${seg(n, 'data-p')}<section class="card"><p class="meta" style="margin:0">${m.k === 'range' ? 'Average daily peak' : adds(k) ? 'Daily average' : 'Average'}</p><div class="big">${val(m, c.v)}</div>
+  ${adds(k) && ok.length ? `<p class="tot"><b>${text(m, c.t)}</b> total, ${short(a[0].date)} to ${short(end)}</p>` : ''}
+  <p class="meta">${c.x != null ? (/^0m?$/.test(m.f(Math.abs(c.x))) ? `Same as ${prior[n]}` : `${text(m, Math.abs(c.x))} ${way(k, c.x)} than ${prior[n]}`) : adds(k) && ok.length ? `Across ${ok.length} recorded ${ok.length === 1 ? 'day' : 'days'}` : `${short(a[0].date)} to ${short(end)}`}</p>
   ${chart(hist(k, end, n), 220, `${m.n} over ${n} days`)}
   ${m.k === 'stack' ? `<div class="key" style="margin-top:14px">${ST.map(([s, t, c]) => `<div><i class="dot" style="background:var(--${c})"></i>${t}<b>${ok.length ? hm(mean(ok.map(d => d.sleep[s]))) : '–'}</b></div>`).join('')}</div>` : ''}</section>
   ${ok.length ? `<section class="card"><dl class="stats" style="margin:0">${stat('Lowest', m.f(Math.min(...lows)))}${stat('Highest', m.f(best))}${stat('Recorded', `${ok.length} of ${n}`)}${goal?.length ? stat('Goal reached', `${hit} ${hit === 1 ? 'day' : 'days'}`) : ''}</dl></section>` : ''}
