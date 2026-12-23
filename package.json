@@ -1,0 +1,23 @@
+{
+  "name": "tempo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/app.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "cloudflare": {
+    "bindings": {
+      "GARMIN_API_KEY": {
+        "description": "Your personal key from [Garmin Connect](https://connect.garmin.com/app/settings/personalApiToken)."
+      },
+      "PASSCODE": {
+        "description": "A passcode you make up, 12 or more characters. It protects your health data."
+      }
+    }
+  }
+}
