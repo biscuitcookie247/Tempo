@@ -130,7 +130,7 @@ const paths = {
 const icon = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[n] || paths.star}"/></svg>`;
 
 /* ---------- state ---------- */
-let demo = !!window.DEMO, tab = 'today', sel, days = new Map(), acts = [], prof = {}, curves = {}, missing = [], at = 0, error = '', full = false, range = 30, more = true, shown = 30, status = {}, imperial = true;
+let demo = !!window.DEMO, tab = 'today', sel, days = new Map(), acts = [], prof = {}, curves = {}, missing = [], at = 0, error = '', full = false, fullDay = '', range = 30, more = true, shown = 30, status = {}, imperial = true;
 const today = () => iso(new Date());
 const rec = d => days.get(d) ?? {date: d};
 const span = (end, n) => Array.from({length: n}, (_, i) => rec(add(end, i - n + 1)));
@@ -333,7 +333,7 @@ function vTrends() {
   const news = ['steps', 'im', 'rhr', 'hrv', 'stress', 'sleep', 'weight', 'bb'].filter(k => all[k].x != null && Math.abs(all[k].z) > .15 && M[k].f(Math.abs(all[k].x)) !== '0').sort((a, b) => Math.abs(all[b].z) - Math.abs(all[a].z)).slice(0, 3);
   const line = k => { const {x} = all[k], m = M[k]; return `${m.k === 'bar' || k === 'sleep' ? `${text(m, Math.abs(x))} ${x > 0 ? 'more' : 'less'} a ${k === 'sleep' ? 'night' : 'day'}` : `${x > 0 ? 'Up' : 'Down'} ${text(m, Math.abs(x))}`} than ${prior[range]}`.replace(/^(Up|Down) (.*) than/, '$1 $2 from'); };
   return `<header class="top"><div><h1>Trends</h1><p class="sub">Daily averages</p></div></header>${bar()}${seg(range, 'data-r')}
-  ${!full && !demo ? '<p class="empty" style="margin-bottom:14px">Older history is still loading. Averages will settle when it finishes.</p>' : ''}
+  ${!full && !demo && !error ? '<p class="empty" style="margin-bottom:14px">Older history is still loading. Averages will settle when it finishes.</p>' : ''}
   ${news.length ? `<div class="news">${news.map(k => `<button data-m="${k}" style="--c:var(--${M[k].c})">${icon(M[k].i)}<span><b style="color:var(--ink)">${M[k].n}</b>${line(k)}</span></button>`).join('')}</div>` : ''}
   <div class="two">${G.map(([t, ks]) => { const on = ks.filter(k => all[k].n); return on.length ? `<section><h2>${t}</h2><ul class="list">${on.map(k => { const m = M[k], a = all[k]; return `<li><button data-m="${k}" style="--c:var(--${m.c})"><span class="t"><b>${m.n}</b><span>${a.x != null ? (m.f(Math.abs(a.x)) === '0' || m.f(Math.abs(a.x)) === '0m' ? 'No change' : `${m.f(Math.abs(a.x))} ${way(k, a.x)}`) : `${a.n} ${a.n === 1 ? 'day' : 'days'} recorded`}</span></span><span class="sp">${spark(k, last(k), range)}</span><span class="v">${text(m, a.v)}</span></button></li>`; }).join('')}</ul></section>` : ''; }).join('')}</div>`;
 }
@@ -436,16 +436,28 @@ async function load(fresh) {
   if (demo || busy) return; busy = true; error = ''; const T = today();
   try {
     const first = await api(`days?date=${T}&count=31${fresh ? '&fresh=1' : ''}`); keep(first.days); missing = first.missing; at = Date.now(); render();
-    const [p, a] = await Promise.all([api('profile?date=' + T), api('activities?start=0&limit=50'), curve(true)]);
-    prof = p; acts = a; more = a.length === 50; if (store.get('units') == null && p.metric != null) imperial = !p.metric; render();
-    const rest = await api(`days?date=${T}&count=365`); keep(rest.days); full = true; missing = rest.missing;
-    store.set('data', {days: [...days.values()].slice(-365), acts: acts.slice(0, 100), prof, at});
+    // Each part stands alone: if one fails, the rest still shows.
+    const fail = [], part = (name, p) => p.catch(e => { if (e.signIn) throw e; fail.push([name, e.message]); return null; });
+    const [p, a] = await Promise.all([part('your profile', api('profile?date=' + T)), part('workouts', api('activities?start=0&limit=50')), curve(true)]);
+    if (p) { prof = p; if (store.get('units') == null && p.metric != null) imperial = !p.metric; }
+    if (a) { acts = a; more = a.length === 50; } render();
+    // Older days rarely change, so fetch them about once a day, two months at a time.
+    if (fresh || !full || fullDay !== T) {
+      let ok = true;
+      for (let back = 31; back < 365 && ok; back += 62) {
+        const x = await part('older history', api(`days?date=${add(T, -back)}&count=${Math.min(62, 365 - back)}`));
+        if (x) { keep(x.days); missing = [...new Set(missing.concat(x.missing))]; if (tab === 'trends' && !dlg.open) render(); } else ok = false;
+      }
+      if (ok) { full = true; fullDay = T; }
+    }
+    if (fail.length) error = `Couldn’t load ${fail.map(f => f[0]).join(' or ')}. ${fail[0][1]}`;
+    store.set('data', {days: [...days.values()].sort((x, y) => x.date < y.date ? -1 : 1).slice(-365), acts: acts.slice(0, 100), prof, at, full, fullDay});
     curves = {[sel]: curves[sel]}; render(); paintSheet(true);
   } catch (e) { if (!e.signIn) { error = e.message; render(); } } finally { busy = false; }
 }
 function start() {
   sel = today(); const c = store.get('data'); if (store.get('units') != null) imperial = store.get('units');
-  if (c?.days) { keep(c.days); acts = c.acts ?? []; prof = c.prof ?? {}; at = c.at; full = true; if (store.get('units') == null && prof.metric != null) imperial = !prof.metric; render(); }
+  if (c?.days) { keep(c.days); acts = c.acts ?? []; prof = c.prof ?? {}; at = c.at; full = !!c.full; fullDay = c.fullDay ?? ''; if (store.get('units') == null && prof.metric != null) imperial = !prof.metric; render(); }
   load();
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !demo && at && Date.now() - at > 6e5) { if (sel === iso(new Date(at))) sel = today(); load(); } });

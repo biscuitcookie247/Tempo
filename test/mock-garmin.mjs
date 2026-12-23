@@ -1,10 +1,10 @@
 // A stand-in for Garmin's servers, shaped like the documented responses, for testing without a key.
 import http from 'node:http';
-export function mock({ port = 0, now = Date.now() } = {}) {
+export function mock({ port = 0, now = Date.now(), delay = 0 } = {}) {
   const log = [], state = { tokens: 0, expireOnce: false, limitOnce: false, breakHrv: false };
   const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
   const range = (a, b) => { const o = []; for (let t = Date.parse(a); t <= Date.parse(b); t += 864e5) o.push(new Date(t).toISOString().slice(0, 10)); return o; };
-  const s = http.createServer((q, r) => {
+  const s = http.createServer((q, r) => setTimeout(() => {
     const u = new URL(q.url, 'http://x'), p = u.pathname, g = k => u.searchParams.get(k); log.push(p + u.search);
     const send = (o, c = 200) => { r.writeHead(c, { 'content-type': 'application/json' }); r.end(o === undefined ? '' : JSON.stringify(o)); };
     if (p.endsWith('/personal-api-key/token')) {
@@ -30,7 +30,7 @@ export function mock({ port = 0, now = Date.now() } = {}) {
     if (p === '/biometric-service/heartRateZones/v2') return send([{ sport: 'DEFAULT', zone1Floor: 98, zone2Floor: 117, zone3Floor: 137, zone4Floor: 156, zone5Floor: 176, maxHeartRateUsed: 196 }]);
     if (p.startsWith('/fitnessage-service/')) { r.writeHead(204); return r.end(); }
     send({}, 404);
-  });
+  }, delay));
   return new Promise(ok => s.listen(port, '127.0.0.1', () => ok({ base: `http://127.0.0.1:${s.address().port}`, log, state, close: () => s.close() })));
 }
-if (process.argv[1]?.endsWith('mock-garmin.mjs')) mock({ port: 4999 }).then(m => console.log('mock at', m.base));
+if (process.argv[1]?.endsWith('mock-garmin.mjs')) mock({ port: 4999, delay: 150 }).then(m => console.log('mock at', m.base));

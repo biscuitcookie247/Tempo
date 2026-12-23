@@ -10,6 +10,8 @@ export class GarminError extends Error {
   constructor(status, message) { super(message); this.status = status; }
 }
 
+export const newShared = () => ({ token: null, cache: new Map() });
+
 export const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
 export const addDays = (s, n) => new Date(Date.parse(s) + n * DAY).toISOString().slice(0, 10);
 
@@ -20,14 +22,19 @@ const pos = v => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : nu
 const gt0 = v => (pos(v) ? v : null);
 
 export class Garmin {
-  constructor({ apiKey, base = 'https://personal.connectapi.garmin.com', fetcher = (...a) => fetch(...a) }) {
-    this.apiKey = apiKey; this.base = base; this.fetcher = fetcher;
-    this.token = null; this.pending = null; this.cache = new Map();
+  /**
+   * Make one of these per incoming request. Cloudflare cancels a request that waits on another
+   * request's promise, so only finished values (the token, past responses) live in `shared`.
+   */
+  constructor({ apiKey, base = 'https://personal.connectapi.garmin.com', fetcher = (...a) => fetch(...a), shared = newShared() }) {
+    this.apiKey = apiKey; this.base = base; this.fetcher = fetcher; this.shared = shared;
+    this.pending = null; this.flight = new Map();
     this.active = 0; this.queue = [];
   }
 
   async getToken(force) {
-    if (!force && this.token && this.token.exp - Date.now() > 60 * MIN) return this.token.value;
+    const t = this.shared.token;
+    if (!force && t && t.exp - Date.now() > 60 * MIN) return t.value;
     // Several requests can arrive together; they share one exchange.
     this.pending ??= this.exchange().finally(() => { this.pending = null; });
     return this.pending;
@@ -48,7 +55,7 @@ export class Garmin {
     let exp;
     try { exp = JSON.parse(atob(value.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).exp * 1000; } catch { /* below */ }
     if (!exp) throw new GarminError(502, 'Garmin sent back something unexpected instead of an access token.');
-    this.token = { value, exp };
+    this.shared.token = { value, exp };
     return value;
   }
 
@@ -63,13 +70,14 @@ export class Garmin {
   }
 
   async get(path, ttl = 10 * MIN) {
-    const hit = this.cache.get(path);
+    const { cache } = this.shared, hit = cache.get(path);
     if (hit && hit.until > Date.now()) return hit.value;
-    const value = this.slot(() => this.request(path));
-    if (this.cache.size > 400) this.cache.delete(this.cache.keys().next().value);
-    this.cache.set(path, { value, until: Date.now() + ttl });
-    value.catch(() => this.cache.delete(path));
-    return value;
+    if (!this.flight.has(path)) this.flight.set(path, this.slot(() => this.request(path)).then(value => {
+      if (cache.size > 200) cache.delete(cache.keys().next().value);
+      cache.set(path, { value, until: Date.now() + ttl });
+      return value;
+    }).finally(() => this.flight.delete(path)));
+    return this.flight.get(path);
   }
 
   async request(path) {
@@ -99,7 +107,7 @@ export class Garmin {
     }
   }
 
-  clear() { this.cache.clear(); }
+  clear() { this.shared.cache.clear(); }
 
   /** One tidy record per calendar day, oldest first. */
   async days(end, count) {

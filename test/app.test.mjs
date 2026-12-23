@@ -62,3 +62,9 @@ test('cloud version serves nothing without a strong passcode', async () => {
   const r = await worker.fetch(new Request('https://t.example/api/days'), { GARMIN_API_KEY: 'good-key', PASSCODE: 'short' }); assert.equal(r.status, 503);
   const e = { GARMIN_API_KEY: 'good-key', PASSCODE: 'a much longer one', GARMIN_BASE: m.base }; assert.equal((await worker.fetch(new Request('https://t.example/api/days'), e)).status, 401);
 });
+test('overlapping requests share finished values, never unfinished work', async () => {
+  const { newShared } = await import('../garmin.mjs'), shared = newShared(), mk = () => new Garmin({ apiKey: 'good-key', base: m.base, shared });
+  await Promise.all([mk().days(T, 31), mk().profile(T), mk().day(T)]);
+  for (const x of shared.cache.values()) assert.equal(typeof x.value?.then, 'undefined');
+  const n = m.log.length; await mk().days(T, 31); assert.equal(m.log.length, n);
+});

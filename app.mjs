@@ -1,5 +1,5 @@
 // Request handler shared by the desktop server (server.mjs) and the Cloudflare version (worker.mjs).
-import { Garmin, GarminError, isDate, addDays } from './garmin.mjs';
+import { Garmin, GarminError, newShared, isDate, addDays } from './garmin.mjs';
 
 const WEEK = 7 * 864e5;
 const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body), {
@@ -22,11 +22,11 @@ const same = (a, b) => {
  * setup:    optional { allowed(request), save({apiKey, passcode}) }, desktop only
  */
 export function createApp({ config, setup }) {
-  let client = null, clientKey = null, fails = 0, lockedUntil = 0;
+  let shared = null, sharedKey = null, fails = 0, lockedUntil = 0;
 
   const garmin = c => {
-    if (!client || clientKey !== c.apiKey) { client = new Garmin(c); clientKey = c.apiKey; }
-    return client;
+    if (!shared || sharedKey !== c.apiKey) { shared = newShared(); sharedKey = c.apiKey; }
+    return new Garmin({ ...c, shared });
   };
   // Changing the key or the passcode changes this secret, which signs out every device.
   const secretOf = c => `tempo:${c.passcode}:${c.apiKey}`;
