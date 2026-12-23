@@ -13,11 +13,11 @@ async function run() {
       // A quick rough pass first, then the sharp one, unless something newer was asked for meanwhile.
       for (const s of j.scales) {
         if (want.has(at)) break;
-        const k = Math.min(s, Math.sqrt(m.maxpx() / (j.w * j.h)) * .99), W = Math.round(j.w * k), H = Math.round(j.h * k), P = new Float32Array(m.memory.buffer, m.params(), 512);
+        const k = Math.min(s, Math.sqrt(m.maxpx() / (j.w * j.h)) * .99, 2190 / j.w), W = Math.round(j.w * k), H = Math.round(j.h * k), P = new Float32Array(m.memory.buffer, m.params(), 512);
         P.fill(0); P.set([W, H, j.w, j.yh, j.sun, j.layers.length, ...j.shade, j.sky || 0, j.h]);
         let i = 12; for (const l of j.layers) { const a = [l.haze || 0, l.spur, l.drop || 0, l.pts.length, l.peak, ...l.pts.flat()]; if (i + a.length > 499) throw new Error('too many points'); P.set(a, i); i += a.length; }
         P[500] = j.front || 0; new Float32Array(m.memory.buffer, m.colors(), 31).set(j.pal);
-        const t = performance.now(); if (!m.render()) throw new Error('too big');
+        const t = performance.now(); if (!(j.city ? m.city() : m.render())) throw new Error('too big');
         const px = new Uint8ClampedArray(m.memory.buffer, m.pixels(), W * H * 4).slice();
         postMessage({at, id: j.id, W, H, px, sharp: s === j.scales.at(-1), ms: performance.now() - t}, [px.buffer]);
         await new Promise(r => setTimeout(r));

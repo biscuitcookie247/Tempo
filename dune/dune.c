@@ -77,3 +77,52 @@ E(render) int render(void){
  float a=P_[6],b=P_[7],K=P_[8],tl=P_[9],ch=P_[11];
  for(int y=0;y<HH;y++){float cy=(y+.5f)/S;if(cy<a-60&&cy<ch-90)continue;float end=ss(ch-80,ch-2,cy);for(int px=0;px<W;px++){float x=(px+.5f)/W,n=.25f*sinf_(x*6.3f+1)+.25f*sinf_(x*14.1f+2.3f),m=ss(a,b,cy+tl*(x-.5f)+16*n)*K;m=1-(1-m)*(1-end);if(m<=0)continue;unsigned char*o=out+4*(y*W+px);for(int k=0;k<3;k++)o[k]=o[k]*(1-m)+DK[k]*255*m+.5f;}}
  return 1;}
+
+// ---- Cyberpunk: the same curves as a city. Rooftops follow the readings and a neon line marks them exactly.
+// Colours here: 0 sky top, 1 horizon, 2 neon A, 3 building, 4 neon B, 5 warm window, 6 haze, 7 page.
+typedef struct{float x,w,y,h;int id;}Bld; static Bld B_[11][260]; static int BN[11],TY[11]; static float YL[11][2200],SL[11][2200],HZL[11]; static short BI[11][2200];
+E(city) int city(void){
+ int W=P_[0],HH=P_[1];float cw=P_[2],S=W/cw,ch=P_[11],G=P_[3];int NL=P_[5];if(W*HH>MAXPX||W>2200)return 0;if(NL>7)NL=7;
+ // Rows from back to front: two of faint giants for depth (only behind a single curve), one per curve, then a nearer block below the line.
+ float*q=P_+12;int far=NL==1?2:0,NR=far+NL+1;
+ for(int l=0;l<NR;l++){int ty=l<far?2:l==NR-1?1:0;TY[l]=ty;float hz=ty==2?(l?.80f:1.f):0;
+  if(ty==0){hz=*q++;q+=2;KN=*q++;PKI=*q++;for(int i=0;i<KN;i++){KX[i]=*q++;KY[i]=-*q++;}PKI=-9;}HZL[l]=hz;
+  if(ty!=2){for(int px=0;px<W;px++)YL[l][px]=-en((px+.5f)/S);for(int px=0;px<W;px++){int a=px?px-1:0,b=px<W-1?px+1:px;SL[l][px]=(YL[l][b]-YL[l][a])*S/(b-a);}}
+  int n=0;float x=-34,k=1-.3f*(ty?0:hz);while(x<cw+10&&n<259){float r=hsh(n*7+l*131,l*17+3),h1=hsh(n*3+1,l+5),w=ty==2?26+58*r*r:ty==1?20+46*r*r:(11+34*r*r*r)*k;Bld*b=&B_[l][n];b->x=x;b->w=w;b->id=n+l*1000;
+    float e=-en(x+w*.5f),e0=-en(x+1),e1=-en(x+w-1);if(e0>e)e=e0;if(e1>e)e=e1;
+    b->y=ty==2?G*(l?.80f:.72f)-G*.46f*h1*h1:ty==1?e+(G-e)*(.30f+.62f*h1):e+2+(hsh(n,l+31)<.3f?14:5)*h1;
+    x+=w+(ty==2?6+30*hsh(n,l+9):ty==1&&hsh(n,l+9)<.35f?14:0);n++;}
+  BN[l]=n;int j=0;for(int px=0;px<W;px++){float xx=(px+.5f)/S;while(j<n-1&&B_[l][j+1].x<=xx)j++;BI[l][px]=xx<B_[l][j].x+B_[l][j].w?j:-1;}}
+ float*A=P[2],*Bc=P[4],*Wm=P[5],*Hz=P[6]; int gp=G*S;
+ for(int y=0;y<HH&&y<=gp;y++){float cy=(y+.5f)/S,v=cy/G,g=v*v*v;
+  for(int px=0;px<W;px++){float cx=(px+.5f)/S,c[3],add[3]={0,0,0};
+   // smoggy sky, lit from below
+   float n=ns(cx*.011f+3,cy*.022f)*.6f+ns(cx*.03f,cy*.05f+9)*.4f,sm=g*(.65f+.7f*n);for(int k=0;k<3;k++)c[k]=P[0][k]*(1-sm)+P[1][k]*sm+(A[k]*(1-cx/cw)+Bc[k]*cx/cw)*.13f*g*ss(.35f,.85f,n);
+   int hit=0;
+   for(int l=NR-1;l>=0&&!hit;l--){float hz=HZL[l],m=cx/cw,pw=1-.55f*hz;int ty=TY[l];if(ty==0){float d=(cy-YL[l][px])/sq(1+SL[l][px]*SL[l][px]);if(d<0)d=-d;float core=expf_(-d*d/(.9f*.9f))*pw,gl=(expf_(-d*.55f)*.42f+expf_(-d*.13f)*.16f)*pw;
+    for(int k=0;k<3;k++){float nc=A[k]*(1-m)+Bc[k]*m;add[k]+=nc*gl+(nc*.35f+.65f)*core;}}
+    int bi=BI[l][px];if(bi<0)continue;Bld*b=&B_[l][bi];
+    float top=b->y;int id=b->id;
+    // a few thin masts with a lamp
+    if(cy<top){if(ty==0&&hsh(id,41)<.10f){float mx=b->x+b->w*(.3f+.4f*hsh(id,42)),mh=5+9*hsh(id,43),dx=cx-mx;if(dx<0)dx=-dx;if(cy>top-mh&&dx<.45f){hit=1;for(int k=0;k<3;k++)c[k]=P[3][k]*1.4f;}float ly=cy-(top-mh);float ld=dx*dx+ly*ly;add[0]+=.8f*expf_(-ld*.9f)*pw;add[1]+=.08f*expf_(-ld*.9f);}continue;}
+    hit=1; float ux=cx-b->x,uy=cy-top,side=ux>b->w*.72f?.55f:1,tn=.75f+.6f*hsh(id,5),dep=(cy-top)/(G-top+1),mist=ty==1?dep*dep*.10f:ty==2?(l?.62f:.80f)+.2f*dep:dep*dep*(.62f-.1f*hz)+hz*.42f;if(mist>.96f)mist=.96f;if(ty==1){tn*=.55f;}
+    float rim=expf_(-uy*.35f)*.22f+ (ux<.8f?.10f:0);
+    for(int k=0;k<3;k++){float base=P[3][k]*tn*side+rim*(A[k]*(1-m)+Bc[k]*m)*pw;c[k]=base*(1-mist)+(ty==2?c[k]*.82f:Hz[k]*(.7f+.5f*n))*mist;}
+    // windows
+    float gw=3.4f+1.4f*hsh(id,11),gh=4.6f+2.f*hsh(id,12);int wx=flo(ux/gw),wy=flo(uy/gh);float fx=ux/gw-wx,fy=uy/gh-wy;float dens=.08f+.34f*hsh(id,13)*hsh(id,15)*1.6f;if(ty==1){gw*=1.35f;gh*=1.3f;wx=flo(ux/gw);wy=flo(uy/gh);fx=ux/gw-wx;fy=uy/gh-wy;dens*=.8f;}if(ty==2)dens*=.35f;int band=hsh(id,16)<.16f;
+    if(uy>3&&fx>.24f&&fx<.78f&&fy>.28f&&fy<.76f&&b->w-ux>1){float r=band?hsh(id,wy)*.55f:hsh(wx+id*37,wy*3+7);if(r<dens){float t=hsh(id,14),t2=hsh(wx+id,wy+91),br=(.22f+.78f*t2*t2)*side*(1-.62f*hz)*(ty==2?.30f:.95f);float*C=t<.45f?Wm:t<.72f?Bc:A;if(t2>.9f)C=Wm;for(int k=0;k<3;k++)c[k]+=(C[k]*.8f+.12f)*br;}}
+    // upright neon signs
+    if(ty!=2&&hsh(id,21)<.15f&&G-top>46&&hz<.7f){float sx=ux-b->w*(.2f+.3f*hsh(id,22)),sy0=8+14*hsh(id,23),sh=22+34*hsh(id,24),dy=uy<sy0?sy0-uy:uy>sy0+sh?uy-sy0-sh:0,ax=sx<0?-sx:sx;float dd=sq(ax*ax+dy*dy);float*C=hsh(id,25)<.5f?A:Bc;float seg=dy==0&&ax<1.5f?(hsh(id,(int)flo((uy-sy0)/4.2f))<.86f&&(uy-sy0)/4.2f-flo((uy-sy0)/4.2f)<.74f?1:.15f):0;for(int k=0;k<3;k++)add[k]+=C[k]*(seg*.95f+expf_(-dd*.32f)*.30f)*(1-hz)+seg*.18f;}
+   }
+   if(!hit&&v>.55f){}
+   // rain
+   float rx=cx+cy*.16f;int ri=flo(rx*1.6f);float rr=hsh(ri,5);if(rr<.10f){float ph=cy/(34+50*hsh(ri,6))+hsh(ri,7)*9;float f=ph-flo(ph);if(f>.72f){float a=.055f*(f-.72f)/.28f;for(int k=0;k<3;k++)add[k]+=a*(.6f+.4f*Bc[k]);}}
+   unsigned char*o=out+4*(y*W+px);float gn=(hsh(px*5+3,y*3+1)-.5f)*.016f;for(int k=0;k<3;k++){float t=c[k]+gn;t=t<0?0:t;t=1-(1-(t>1?1:t))*(1-(add[k]>1?1:add[k]));o[k]=(t>1?1:t)*255+.5f;}o[3]=255;}}
+ // wet street: the city upside down, smeared and rippled
+ for(int y=gp+1;y<HH;y++){float cy=(y+.5f)/S,d=cy-G,fd=expf_(-d*.011f)*1.05f;
+  for(int px=0;px<W;px++){float cx=(px+.5f)/S,rp=(ns(cx*.05f,cy*.55f)-.5f)*(2+d*.10f)+(ns(cx*.3f,cy*1.7f)-.5f)*1.6f;int X=px+rp*S;X=X<0?0:X>=W?W-1:X;float c[3]={0,0,0},wt=0;
+   for(int t=0;t<7;t++){int Y=gp-(int)((d*(.8f+t*.16f)+t*1.5f)*S);if(Y<0)Y=0;unsigned char*s=out+4*(Y*W+X);float w=1;for(int k=0;k<3;k++)c[k]+=s[k]*w;wt+=w;}
+   float gloss=.72f+.56f*ns(cx*.02f+5,cy*.09f),e=expf_(-d*.5f)*.10f;unsigned char*o=out+4*(y*W+px);for(int k=0;k<3;k++){float v=c[k]/wt*fd*gloss+P[7][k]*255*.6f+e*Bc[k]*255;o[k]=(v>255?255:v)+.5f;}o[3]=255;}}
+ float a=P_[6],b=P_[7],K=P_[8];
+ for(int y=0;y<HH;y++){float cy=(y+.5f)/S;if(cy<a&&cy<ch-90)continue;float m=ss(a,b,cy)*K,end=ss(ch-80,ch-2,cy);m=1-(1-m)*(1-end);for(int px=0;px<W;px++){unsigned char*o=out+4*(y*W+px);for(int k=0;k<3;k++)o[k]=o[k]*(1-m)+DK[k]*255*m+.5f;}}
+ return 1;}
