@@ -46,5 +46,8 @@ The last two ask you to paste the value. Use a passcode of 12 or more characters
 - `app.mjs` handles sign-in and requests
 - `server.mjs` runs it on a computer, `worker.mjs` on Cloudflare
 - `public/index.html` is the whole interface
+- `public/dune.js` and `public/dune.wasm` draw the dunes in the Dusk look, from `dune/dune.c` (run `dune/build.sh` to rebuild)
+
+Settings > Look switches between Dusk and Classic. The version from before Dusk is kept in the `backup-before-dusk` branch.
 
 Not made or endorsed by Garmin.

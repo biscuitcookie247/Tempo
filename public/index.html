@@ -123,10 +123,39 @@ html:not([data-rail]) #app{padding:calc(14px + var(--st)) calc(112px + var(--sr)
 @media(max-height:559px){[data-rail] #tools [data-go]{display:none}[data-rail] #tools button{height:46px}[data-rail] nav button{height:48px}[data-rail] nav{bottom:18px}}
 .spin svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
 @media(min-width:660px){dialog{inset:var(--st) var(--sr) var(--sb) var(--sl);margin:auto;width:calc(100% - var(--sl) - var(--sr) - 40px);height:fit-content;max-height:calc(100dvh - var(--st) - var(--sb) - 32px);border-radius:28px}.sheet{padding-bottom:24px}}
+
+/* ---------- Dusk ---------- */
+:root[data-look=dusk]{color-scheme:dark;--bg:#16120f;--card:#231c17;--ink:#fdf7ee;--dim:#c9b7a2;--line:#3b3028;--fill:#33291f;--tab:#33291fd9;
+--energy:#e8bd8c;--move:#e58a4e;--heart:#e2745c;--calm:#a8b48a;--sleep:#b7a0cf;--deep:#8c78b4;--rem:#cf8398;--lite:#86a5c0;--wake:#e0a552}
+#scene{display:none}
+[data-look=dusk] #scene:not([hidden]){display:block;position:relative;overflow:hidden;background:linear-gradient(#463d36,#6b5d4e 62%,#16120f)}
+#scene>canvas,#scene>img{position:absolute;pointer-events:none}#scene .sand{inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s}#scene .sand.on{opacity:1}
+#thop{width:170px;height:100px;transition:opacity .4s}#thop.fly{animation:fly 3.6s linear infinite}
+@keyframes fly{0%{transform:none}45%{transform:translate(110vw,-46px)}45.01%{transform:translate(-110vw,30px)}100%{transform:none}}
+#so>*{position:absolute;margin:0;white-space:nowrap}#so{font-size:15px;color:#fdf7ee}
+#so h1,#so .cp{font-size:16px;font-weight:400;letter-spacing:0;color:#f3e8d8;line-height:24px}#so .cp{font-size:17px}
+#so .no{font-weight:200;letter-spacing:-.055em;line-height:1.1;font-variant-numeric:tabular-nums}
+#so .hair{width:1px;background:#fdf7ee;opacity:.55}#so .pt{border-radius:50%;background:#fff}#so .lb{font-weight:500;line-height:20px;text-shadow:0 0 6px #2a221b80}#so .lb span{font-weight:400;color:#f3e8d8}
+.scr{display:grid;color:#f6eadb}.scr button{white-space:nowrap}.scr small{font-size:15px;color:#c9b7a2}.scr b{font-weight:300;font-variant-numeric:tabular-nums}.scr b small{margin-left:4px;color:inherit}
+.scr.l button{display:flex;align-items:baseline;justify-content:space-between;min-height:34px;font-size:15px}.scr.l b{font-size:21px}
+.scr.t button{display:grid;grid-template-columns:78px 1fr auto;align-items:baseline;min-height:36px}.scr.t b{font-size:21px}.scr.t small:last-child{font-size:14px}
+.scr.e button{display:flex;align-items:center;justify-content:space-between;min-height:54px;gap:14px}.scr.e span{display:grid;min-width:0}.scr.e span+span{text-align:right}.scr.e i{font-style:normal;font-size:17px;overflow:hidden;text-overflow:ellipsis}.scr.e b{font-size:23px;line-height:1.15}.scr.e small{font-size:14px}
+.scr.w{grid-auto-flow:column;grid-auto-columns:1fr;gap:18px}.scr.w button{display:grid;align-content:end}.scr.w b{font-size:26px;line-height:1.25}.scr.w small:last-child{font-size:14px}.scr.w i{font-style:normal;font-size:15px;color:#c9b7a2;overflow:hidden;text-overflow:ellipsis}
+#so .sg{display:flex;gap:16px}#so .sg button{min-height:44px;margin:-10px 0;color:#f3e8d8;font-size:16px;opacity:.82}#so .sg [aria-pressed=true]{color:#fdf7ee;font-weight:600;opacity:1}
+#so .st{display:flex}[data-rail] #so .st{display:none}#so .st .ib{width:42px}#so .st .ib:hover{background:#0003}
+#so>div:not(.scr,.sg,.st){pointer-events:none}.sn{border-radius:50%}
+[data-look=dusk] #app{padding-top:22px}[data-look=dusk] h1{font-weight:500}[data-look=dusk] h2{font-weight:500}[data-look=dusk] .lead{font-weight:400;font-size:21px}
+[data-look=dusk] .big,[data-look=dusk] .fromto b,[data-look=dusk] .rows span b{font-weight:300}[data-look=dusk] .big small{font-weight:400}[data-look=dusk] .stats dd{font-weight:400}[data-look=dusk] .list .v{font-weight:500}
+[data-look=dusk] .list button:hover{background:#2b231c}[data-look=dusk] .seg [aria-pressed=true]{background:#5a493a}
+[data-look=dusk] dialog{--bg:#1b1612;--card:#28201a;box-shadow:0 0 0 1px #ffffff14}
+[data-look=dusk][data-rail] #tools,[data-look=dusk][data-rail] nav{background:#1e1610a6;box-shadow:none}[data-look=dusk][data-rail] nav{background:#54483dbf}
+[data-look=dusk] nav [aria-current=page],[data-look=dusk][data-rail] nav [aria-current=page]{background:#f3e6d2;color:#2a1e16}[data-look=dusk][data-rail] nav [aria-current=page] svg.i{stroke-width:1.9}
+.ridge{position:relative;margin:14px -18px -18px;height:310px;border-radius:0 0 24px 24px;overflow:hidden;background:linear-gradient(#4a4038,#16120f)}.ridge canvas{position:absolute;inset:0;width:100%;height:100%}
+.ridge>span,.ridge>i{position:absolute;transform:translateX(-50%);font-size:14px;line-height:18px;font-weight:500;white-space:nowrap}.ridge>i{border-radius:50%;background:#fff;width:6px;height:6px}.ridge>span.d{color:#f3e8d8;font-weight:400}.ridge svg{position:absolute;transform:translateX(-50%)}
 </style>
 </head>
 <body>
-<main><div id="app"><div class="load"></div></div></main>
+<main><div id="scene" hidden><canvas class="sand"></canvas><canvas class="sand"></canvas><canvas id="sun"></canvas><img id="thop" src="/thopter.png" alt=""><div id="so"></div></div><div id="app"><div class="load"></div></div></main>
 <div id="tools" role="toolbar" aria-label="Page actions" hidden></div>
 <nav id="nav" aria-label="Main" hidden></nav>
 <dialog id="dlg" aria-labelledby="dlgt"></dialog>
@@ -202,6 +231,8 @@ const adds = k => M[k].k === 'bar';
 const vals = (k, end, n) => span(end, n).map(M[k].g).filter(v => v != null);
 
 /* ---------- sleep target ---------- */
+let look = store.get('look') === 'classic' ? 'classic' : 'dusk'; document.documentElement.dataset.look = look;
+const dusk = () => look === 'dusk';
 let sleepGoal = null; // minutes, or null to follow Garmin's nightly suggestion
 const target = d => sleepGoal || d.sleep?.need || 420;
 const onTarget = d => d.sleep.total >= target(d) - 5;
@@ -370,14 +401,17 @@ function energy(d) {
   }
   return z[0] > a[0] ? {a, z, woke, late} : {a: null, z, woke: false, late};
 }
+function eNote(d, now) {
+  const e = energy(d.date), c = curves[d.date], n = Math.round, g = e?.a ? n(e.z[1]) - n(e.a[1]) : 0;
+  const move = g < 0 ? `Down ${-g}` : g > 0 ? `Up ${g}` : 'No change';
+  return e?.a ? `${move} ${e.woke ? (now ? 'since you woke up' : 'after you woke up') : now ? 'since your first reading' : 'over the day'}` : e?.tail ? `The curve has only synced up to ${clock(e.tail[0])}` : e ? (c.bb.length > 3 ? 'Right where you woke up' : 'Only one reading so far') : c && d.bbHigh == null ? 'No reading for this day' : '';
+}
 function vEnergy(d, now) {
   const e = energy(d.date), c = curves[d.date], n = Math.round;
   const one = (t, v, sub) => `<span><small>${t}</small><b>${v}</b><small>${sub}</small></span>`;
-  const g = e?.a ? n(e.z[1]) - n(e.a[1]) : 0;
   const nums = e ? `<span class="fromto">${e.a ? one('Started', n(e.a[1]), clock(e.a[0])) + icon('go') : ''}${one(!now ? 'Ended' : e.late ? 'Last reading' : 'Now', n(e.z[1]), e.z[0] == null ? 'Garmin’s latest' : clock(e.z[0]))}</span>`
     : d.bbHigh != null ? `<span class="fromto">${one('Highest', d.bbHigh, '')}${d.bbLow != null ? one('Lowest', d.bbLow, '') : ''}</span>` : '';
-  const move = g < 0 ? `Down ${-g}` : g > 0 ? `Up ${g}` : 'No change';
-  const note = e?.a ? `${move} ${e.woke ? (now ? 'since you woke up' : 'after you woke up') : now ? 'since your first reading' : 'over the day'}` : e?.tail ? `The curve below has only synced up to ${clock(e.tail[0])}` : e ? 'Only one reading so far' : c && d.bbHigh == null ? 'No reading for this day' : '';
+  const note = eNote(d, now);
   return `<section class="card hero"><div><button data-m="bb" style="width:100%">${cap(M.bb)}${nums}</button>${note ? `<p class="meta">${note}</p>` : ''}</div>
   ${e ? chart(dayCurve(c.bb, {...M.bb, top: 100}, 0, 112, 5, null, (e.tail ? [e.tail] : [e.a, e.z]).filter(Boolean)), 184, `Body Battery through the day${e.a ? `, from ${n(e.a[1])} to ${n(e.z[1])}` : ''}`) : `<p class="empty">${c ? 'There is no Body Battery curve for this day.' : 'Loading the day’s readings'}</p>`}</section>`;
 }
@@ -394,8 +428,8 @@ function vToday() {
   const did = acts.filter(a => a.start?.slice(0, 10) === sel);
   const imv = weekIm(sel), quiet = ['hrv', 'stress', 'rhr', 'resp', 'spo2', 'vo2', 'floors', 'weight', 'fat', 'water', 'eaten'];
   const none = quiet.filter(k => !has(k)).map(k => (M[k].s ?? M[k].n));
-  return `<header class="top"><div><h1>${now ? 'Today' : sel === add(T, -1) ? 'Yesterday' : fd(sel, {weekday: 'long'})}</h1><p class="sub">${fd(sel, {weekday: now || sel === add(T, -1) ? 'long' : undefined, month: 'long', day: 'numeric'})}</p></div>
-  <button class="ib" data-go="-1" aria-label="Previous day" ${diff(T, sel) >= 364 ? 'disabled' : ''}>${icon('left')}</button><button class="ib" data-go="1" aria-label="Next day" ${now ? 'disabled' : ''}>${icon('right')}</button>${acti()}</header>
+  return `${dusk() ? '' : `<header class="top"><div><h1>${now ? 'Today' : sel === add(T, -1) ? 'Yesterday' : fd(sel, {weekday: 'long'})}</h1><p class="sub">${fd(sel, {weekday: now || sel === add(T, -1) ? 'long' : undefined, month: 'long', day: 'numeric'})}</p></div>
+  <button class="ib" data-go="-1" aria-label="Previous day" ${diff(T, sel) >= 364 ? 'disabled' : ''}>${icon('left')}</button><button class="ib" data-go="1" aria-label="Next day" ${now ? 'disabled' : ''}>${icon('right')}</button>${acti()}</header>`}
   ${bar()}<div class="week">${week}</div><p class="lead">${esc(lead(sel))}</p>
   <div class="grid">
   ${vEnergy(d, now)}
@@ -430,7 +464,7 @@ function vTrends() {
   const all = Object.fromEntries(Object.keys(M).map(k => [k, compare(k, range)]));
   const news = ['steps', 'im', 'rhr', 'hrv', 'stress', 'sleep', 'weight', 'bb'].filter(k => all[k].x != null && Math.abs(all[k].z) > .15 && M[k].f(Math.abs(all[k].x)) !== '0').sort((a, b) => Math.abs(all[b].z) - Math.abs(all[a].z)).slice(0, 3);
   const line = k => { const {x} = all[k], m = M[k]; return `${m.k === 'bar' || k === 'sleep' ? `${text(m, Math.abs(x))} ${x > 0 ? 'more' : 'less'} a ${k === 'sleep' ? 'night' : 'day'}` : `${x > 0 ? 'Up' : 'Down'} ${text(m, Math.abs(x))}`} than ${prior[range]}`.replace(/^(Up|Down) (.*) than/, '$1 $2 from'); };
-  return `<header class="top"><div><h1>Trends</h1><p class="sub">Daily averages, with totals below</p></div>${acti()}</header>${bar()}${seg(range, 'data-r')}
+  return `${dusk() ? bar() : `<header class="top"><div><h1>Trends</h1><p class="sub">Daily averages, with totals below</p></div>${acti()}</header>${bar()}${seg(range, 'data-r')}`}
   ${!full && !demo && !error ? '<p class="empty" style="margin-bottom:14px">Older history is still loading. Averages will settle when it finishes.</p>' : ''}
   <button class="card wkbtn" data-k="${add(monday(today()), -7)}"><span class="cap" style="--c:var(--calm)">${icon('star')}Weekly recap${icon('right', 'go')}</span><span class="meta" style="display:block">${short(add(monday(today()), -7))} to ${short(add(monday(today()), -1))}</span></button>
   ${news.length ? `<div class="news">${news.map(k => `<button data-m="${k}" style="--c:var(--${M[k].c})">${icon(M[k].i)}<span><b style="color:var(--ink)">${M[k].n}</b>${line(k)}</span></button>`).join('')}</div>` : ''}
@@ -447,7 +481,7 @@ function vWork() {
   const by = new Map(); for (const a of acts.slice(0, shown)) { const k = a.start?.slice(0, 7) ?? ''; by.set(k, [...(by.get(k) ?? []), a]); }
   const cur = W[7], max = Math.max(60, ...W.map(x => x.m));
   const ch = (w, h) => { const B = h - 22, s = w / 8, bw = Math.min(40, s * .62); return {svg: W.map((x, i) => { const H = x.m / max * (B - 26), X = s * (i + .5); return `<rect x="${X - bw / 2}" width="${bw}" y="${B - Math.max(3, H)}" height="${Math.max(3, H)}" rx="${x.m ? 5 : 1.5}" fill="var(--${x.m ? 'move' : 'line'})" opacity="${i === 7 || !x.m ? 1 : .55}"/>${x.m ? `<text x="${X}" y="${B - H - 7}" text-anchor="middle">${Math.round(x.m) < 60 ? Math.round(x.m) + 'm' : n1(x.m / 60) + 'h'}</text>` : ''}<text x="${X}" y="${h - 4}" text-anchor="middle">${i === 7 ? 'Now' : +x.from.slice(5, 7) + '/' + +x.from.slice(8)}</text>`; }).join(''), pts: W.map((x, i) => ({x: s * (i + .5), t: `<b>${hm(x.m)}</b>${x.n} ${x.n === 1 ? 'workout' : 'workouts'}, week of ${short(x.from)}`}))}; };
-  return `<header class="top"><div><h1>Workouts</h1><p class="sub">${cur.n ? `${cur.n} this week, ${hm(cur.m)} in total` : 'None yet this week'}</p></div>${acti()}</header>${bar()}
+  return `${dusk() ? `${bar()}<p class="lead" style="margin-top:0">${cur.n ? `${cur.n} ${cur.n === 1 ? 'workout' : 'workouts'} this week, ${hm(cur.m)} in total` : 'No workouts yet this week'}</p>` : `<header class="top"><div><h1>Workouts</h1><p class="sub">${cur.n ? `${cur.n} this week, ${hm(cur.m)} in total` : 'None yet this week'}</p></div>${acti()}</header>${bar()}`}
   ${acts.length ? `<section class="card"><span class="cap" style="--c:var(--move)">${icon('timer')}Time per week</span>${chart(ch, 190, 'Workout time per week for the last 8 weeks')}</section>` : `<p class="lead">${at || demo ? 'Workouts you record on the watch will show up here.' : 'Loading your workouts'}</p>`}
   ${vLifts()}
   <div class="two">${[...by].map(([k, a]) => `<section><h2>${k ? fd(k + '-01', {month: 'long', year: 'numeric'}) : 'Undated'}</h2><ul class="list">${a.map(item).join('')}</ul></section>`).join('')}</div>
@@ -497,6 +531,168 @@ function sWeek(from) {
   <section class="card"><table style="margin:0" class="wk"><tr><th>${now ? 'So far' : 'Total or average'}</th><th>${now ? '' : 'Compared with the week before'}</th></tr>${rows}</table></section>${a.w.length ? `<h2>Workouts</h2><ul class="list">${a.w.map(item).join('')}</ul>` : ''}` : '<section class="card"><p class="about">Nothing was recorded this week.</p></section>'}`;
 }
 
+/* ---------- Dusk scenes ---------- */
+// Each tab opens on a dune whose ridge is a real curve: the day's Body Battery, the week's days one behind another,
+// or the heart rate of the last workout. A worker draws the sand; numbers and labels are ordinary text on top.
+let wcurve = null, wbusy = '';
+const inset = (() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)'; document.body.append(d); return () => { const c = getComputedStyle(d); return ['Top', 'Right', 'Bottom', 'Left'].map(s => parseFloat(c['padding' + s]) || 0); }; })();
+const sand = (() => {
+  let w = null, dead = false; const cache = new Map(), asked = new Map();
+  const plain = j => { // No worker or no WebAssembly: the same ridges as flat shapes.
+    const c = document.createElement('canvas'), k = 2; c.width = j.w * k; c.height = j.h * k; const x = c.getContext('2d'); x.scale(k, k);
+    const g = x.createLinearGradient(0, 0, 0, j.h); g.addColorStop(0, '#463d36'); g.addColorStop(.6, '#857461'); x.fillStyle = g; x.fillRect(0, 0, j.w, j.h);
+    j.layers.forEach((l, i) => { const t = (i + 1) / j.layers.length, f = x.createLinearGradient(0, 0, 0, j.h); f.addColorStop(.3, `rgb(${150 - 60 * t},${120 - 55 * t},${92 - 45 * t})`); f.addColorStop(1, '#16120f'); x.fillStyle = f; x.beginPath(); x.moveTo(-60, j.h); l.pts.forEach(p => x.lineTo(...p)); x.lineTo(j.w + 60, j.h); x.fill(); });
+    return x.getImageData(0, 0, c.width, c.height);
+  };
+  const show = (at, im) => { const f = asked.get(at); if (f && f.key === im.key) f.put(im); };
+  const fail = () => { dead = true; for (const [at, f] of asked) show(at, {key: f.key, img: plain(f.job)}); };
+  return (at, job, put) => {
+    const key = JSON.stringify(job); if (asked.get(at)?.key === key && asked.get(at).put === put) return;
+    asked.set(at, {key, put, job});
+    const hit = cache.get(key); if (hit) { cache.delete(key); cache.set(key, hit); show(at, hit); return; }
+    if (dead) { show(at, {key, img: plain(job)}); return; }
+    if (!w) { try { w = new Worker('/dune.js'); } catch { fail(); return; }
+      w.onerror = fail;
+      w.onmessage = ({data: d}) => { if (d.error) { fail(); return; } const im = {key: d.id, img: new ImageData(d.px, d.W, d.H)}; if (d.sharp) { cache.set(d.id, im); if (cache.size > 5) cache.delete(cache.keys().next().value); } show(d.at, im); }; }
+    w.postMessage({...job, at, id: key, scales: [.45, Math.min(2, Math.max(1.5, devicePixelRatio || 1))]});
+  };
+})();
+const putSand = ({img}) => { const [a, b] = document.querySelectorAll('#scene .sand'), c = a.classList.contains('on') ? b : a, o = c === a ? b : a; c.width = img.width; c.height = img.height; c.getContext('2d').putImageData(img, 0, 0); c.style.zIndex = 1; o.style.zIndex = 0; c.classList.add('on'); clearTimeout(putSand.t); putSand.t = setTimeout(() => o.classList.remove('on'), 480); };
+// Keep the few points that carry the shape: start with the ones that must be exact, then add whichever reading is furthest off the line.
+function shape(p, must, max, tol, gap) {
+  const on = new Set([0, p.length - 1, ...must.map(m => p.indexOf(m)).filter(i => i >= 0)]);
+  while (on.size < max) {
+    const k = [...on].sort((a, b) => a - b); let bi = -1, bd = tol;
+    for (let s = 1; s < k.length; s++) for (let i = k[s - 1] + 1, a = p[k[s - 1]], b = p[k[s]]; i < k[s]; i++) {
+      if (p[i][0] - a[0] < gap || b[0] - p[i][0] < gap) continue;
+      const d = Math.abs(p[i][1] - (a[1] + (b[1] - a[1]) * (p[i][0] - a[0]) / (b[0] - a[0]))); if (d > bd) { bd = d; bi = i; }
+    }
+    if (bi < 0) break; on.add(bi);
+  }
+  return [...on].sort((a, b) => a - b).map(i => p[i]);
+}
+const crest = pts => pts.reduce((b, p, i) => p[1] < pts[b][1] ? i : b, 0);
+const tidy = pts => pts.filter((p, i) => !i || p[0] - pts[i - 1][0] >= 1).map(p => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10]);
+// Straight-line height of the ridge at x, good enough for keeping labels and aircraft clear of it.
+const ridgeAt = (pts, x) => { let i = 1; while (i < pts.length - 1 && pts[i][0] < x) i++; const [a, b] = [pts[i - 1], pts[i]]; return a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (x - a[0]) / (b[0] - a[0]))); };
+
+function sun(x, y, r, p) {
+  // The step goal as an eclipse: the moon slides across as you walk, and covers the sun when you get there.
+  const c = $('#sun'), R = r * 5, K = 2, key = `${r}|${Math.round(p * 50)}`; c.style.cssText = `left:${x - R}px;top:${y - R}px;width:${2 * R}px;height:${2 * R}px;z-index:2`;
+  if (c.dataset.k === key) return; c.dataset.k = key; p = Math.round(p * 50) / 50;
+  const N = c.width = c.height = Math.round(2 * R * K), g = c.getContext('2d'), im = g.createImageData(N, N), D = im.data, q = r * K, full = p >= 1, off = 2 * (1 - p), ox = -off * .86, oy = off * .51, bx = Math.cos(-.72), by = Math.sin(-.72);
+  const amp = full ? 1 : .55;
+  for (let j = 0, o = 0; j < N; j++) for (let i = 0; i < N; i++, o += 4) {
+    const dx = (i + .5 - N / 2) / q, dy = (j + .5 - N / 2) / q, d = Math.hypot(dx, dy); if (d > 5) continue;
+    const e = Math.max(0, d - 1), a = Math.atan2(dy, dx), edge = Math.max(0, 1 - (d - 1) / 4) ** 1.5, st = Math.max(.1, .55 + .3 * Math.cos(2 * (a - .35)) + .14 * Math.cos(3 * a + 1) + .1 * Math.cos(5 * a + 2.4));
+    let glow = Math.min(1, (Math.exp(-e * 1.55) * st * .34 * edge + Math.exp(-e * 5.5) * .4) * amp + (full ? Math.exp(-e * 26) * .95 : Math.exp(-e * 12) * .5)), hot = Math.min(1, Math.exp(-e * 20) + (full ? 0 : .3));
+    const inside = Math.max(0, Math.min(1, (1 - d) * q + .5));
+    if (full) { const b2 = (dx - bx) ** 2 + (dy - by) ** 2, f = Math.min(1, Math.exp(-b2 / .0042) * 1.2 + Math.exp(-b2 / .1) * .3 * (d < 1 ? Math.exp(-(1 - d) * 16) : 1)); glow = 1 - (1 - glow) * (1 - f); hot = Math.max(hot, f);
+      const A = 1 - (1 - glow) * (1 - inside), dark = inside * (1 - f); D[o] = (255 * (A - dark) + 19 * dark) / A; D[o + 1] = ((219 + 28 * hot) * (A - dark) + 15 * dark) / A; D[o + 2] = ((168 + 67 * hot) * (A - dark) + 13 * dark) / A; D[o + 3] = 255 * A; }
+    else { const m = Math.max(0, Math.min(1, (1 - Math.hypot(dx - ox, dy - oy)) * q + .5)), dark = inside * m, A = Math.max(glow * (1 - m * .5), inside); D[o] = 255 * (1 - dark) + 34 * dark; D[o + 1] = (235 - 12 * (1 - inside)) * (1 - dark) + 28 * dark; D[o + 2] = (205 - 25 * (1 - inside)) * (1 - dark) + 23 * dark; D[o + 3] = 255 * A; }
+  }
+  g.putImageData(im, 0, 0);
+}
+const put = (x, y, cls, html, more = '', tag = 'div') => `<${tag} class="${cls}" style="left:${Math.round(x)}px;top:${Math.round(y)}px;${more}">${html}</${tag}>`;
+const hairline = (x, y, h) => put(x, y, 'hair', '', `height:${Math.round(h)}px`), spot = (x, y, r) => put(x - r, y - r, 'pt', '', `width:${2 * r}px;height:${2 * r}px`);
+let sceneT = 0, sceneW = '';
+function scene() {
+  const el = $('#scene'); el.hidden = !dusk() || nav.hidden || !(at || demo || days.size); if (el.hidden) { $('#thop').classList.remove('fly'); return; }
+  const m = $('main'), w = m.clientWidth, h = m.clientHeight, [st, sr, sb, sl] = inset(), rail = document.documentElement.dataset.rail, side = !rail && w >= 560 && h <= 700, wide = w - sl - sr > 640, low = h - st < 560;
+  const H = Math.min(880, h - (rail || side ? 34 : 16)), xl = sl + (wide ? 34 : 24), xr = w - sr - (rail === 'right' ? 6 : side ? 112 : 24), T0 = st + (rail || side ? 26 : 22), bot = rail || side ? 14 : h - (h - Math.max(14, sb) - 64) - 16 + 16;
+  const G = {w, H, xl, xr, T0, wide, low, bot, tight: !low && !wide && H - bot - T0 < 520, fs: low ? 84 : wide ? 150 : 128};
+  el.style.height = H + 'px';
+  const v = (tab === 'today' ? scToday : tab === 'trends' ? scTrends : scWork)(G);
+  const ex = wide ? xl + (xr - xl) * .77 : xr - 92, r = low ? 34 : wide ? 58 : 40, ey = T0 + (low ? 62 : wide ? 124 : 84) + (rail || side ? 0 : 14);
+  sun(ex, ey, r, v.cover ?? 1);
+  const acts_ = `<div class="st" style="right:${w - xr - 8}px;top:${st + 4}px">${tab === 'today' ? `<button class="ib" data-go="-1" aria-label="Previous day" ${diff(today(), sel) >= 364 ? 'disabled' : ''}>${icon('left')}</button><button class="ib" data-go="1" aria-label="Next day" ${sel === today() ? 'disabled' : ''}>${icon('right')}</button>` : ''}${acti()}</div>`;
+  $('#so').innerHTML = v.html + `${tab === 'today' ? `<button class="sn" data-m="steps" aria-label="${esc(v.sun)}" style="left:${ex - r}px;top:${ey - r}px;width:${2 * r}px;height:${2 * r}px"></button>` : ''}` + acts_;
+  $('#so').style.cssText = 'position:absolute;inset:0;z-index:4';
+  // Aircraft only on Today, wherever the sky is emptiest. They leave and come back while Garmin is being read.
+  const th = $('#thop'), fits = tab === 'today' && !low && v.free, at_ = fits && [xr - 176, xl + (xr - xl) * .5 - 85, xl - 6].map(x => ({x, y: v.free.top + 14, room: Math.min(...[30, 60, 100, 150].map(q => ridgeAt(v.free.pts, x + q))) - v.free.top - 14 - (v.free.tags.some(t => [[24, 4, 78, 44], [46, 24, 156, 86]].some(([a, b, c, d]) => t[0] < x + c && t[0] + t[2] > x + a && t[1] < v.free.top + 14 + d && t[1] + 20 > v.free.top + 14 + b)) ? 200 : 0)})).find(q => q.room > 84);
+  th.style.cssText = at_ ? `left:${at_.x}px;top:${at_.y}px;z-index:3` : `left:${xr - 176}px;top:${T0 + 150}px;z-index:3;opacity:0`; th.classList.toggle('fly', busy && tab === 'today' && !!at_);
+  const job = {w, h: H, sun: .3, front: 0, sky: 0, shade: [9999, 10099, 0, 0], ...v.job, layers: v.job.layers.map(l => ({...l, pts: tidy(l.pts)})).filter(l => l.pts.length > 1)};
+  job.layers.forEach(l => l.peak = crest(l.pts));
+  clearTimeout(sceneT); const go = () => sand('page', job, putSand), size = w + 'x' + H; if (size !== sceneW && sceneW) sceneT = setTimeout(go, 120); else go(); sceneW = size;
+}
+const title = (G, label, num, cap, small) => { const s = String(num), fs = G.fs * (small ? .5 : s.length > 2 && !G.wide ? .84 : 1), ny = G.T0 + 16 + (G.fs * 1.1 - fs * 1.1) * (small ? .5 : 1), cy = G.T0 + 16 + G.fs * 1.1 + 5;
+  return {cy, html: label + put(G.xl - fs * .04, ny, 'no', esc(s), `font-size:${fs}px`) + (error ? `<button class="cp" data-a="refresh" style="left:${G.xl}px;top:${cy}px;text-decoration:underline;text-underline-offset:3px">Couldn’t refresh. Try again</button>` : put(G.xl, cy, 'cp', esc(cap)))}; };
+function scToday(G) {
+  const {w, H, xl, xr, T0, wide, low, bot} = G, d = rec(sel), now = sel === today(), e = energy(sel), n = Math.round, stat = [['sleep', 'Sleep'], ['steps', 'Steps'], ['rhr', 'Resting'], ...(wide ? [['hrv', 'HRV'], ['stress', 'Stress']] : [])];
+  const flat = wide || low, rh = flat ? 58 : 102, top = H - bot - rh - 10, num = e ? n(e.z[1]) : d.bbNow != null && now ? d.bbNow : d.bbHigh ?? '–';
+  const t = title(G, put(xl, T0, '', `Body Battery${now ? '' : `, ${fd(sel, {weekday: 'short', month: 'short', day: 'numeric'})}`}`, '', 'h1'), num, eNote(d, now) || (!curves[sel] ? 'Loading the day’s readings' : e ? '' : now && d.bbNow != null ? 'Garmin’s latest reading' : d.bbHigh != null ? 'Highest of the day' : 'No reading for this day'));
+  const y0 = top - 4, y1 = Math.min(y0 - 70, Math.max(t.cy + 84, y0 - (wide ? 250 : 235))), Y = v => y0 - (y0 - y1) * v / 100, xn = xl + (xr - xl) * .93;
+  let p = curves[sel]?.bb.filter(x => x[1] != null) ?? [], html = t.html, tags = [], pts;
+  if (p.length > 1) {
+    p = p.map(x => [...x]); const z0 = p.at(-1);
+    if (e?.tail) { const q = new Date(), mm = q.getHours() * 60 + q.getMinutes(); p.push([Math.max(z0[0] + 5, mm), e.z[1]]); }
+    const tn = p.at(-1)[0], ta = Math.min(p[0][0], tn - 240), X = q => xn * (q - ta) / (tn - ta);
+    const start = e?.a && p.reduce((a, b) => Math.abs(b[0] - e.a[0]) < Math.abs(a[0] - e.a[0]) ? b : a), hi = p.reduce((a, b) => b[1] > a[1] ? b : a);
+    const k = shape(p, [hi, start].filter(Boolean), 13, 2.4, (tn - ta) / 26).map(([q, v]) => [X(q), Y(v)]), last_ = k.at(-1);
+    pts = [[k[0][0] - 70, Math.min(y0 + 20, k[0][1] + 16)], ...k, [last_[0] + (w - last_[0]) * .45, last_[1] + 8 + (y0 - last_[1]) * .16], [w + 60, last_[1] + 16 + (y0 - last_[1]) * .5]];
+    html += spot(last_[0], last_[1], 5) + hairline(last_[0], last_[1] - 38, 30) + put(last_[0] - 45, last_[1] - 60, 'lb', !now ? 'Ended' : e?.late ? 'Last' : 'Now', 'width:90px;text-align:center'); tags.push([last_[0] - 34, last_[1] - 60, 68]);
+    if (start) { const x = X(start[0]), y = Y(start[1]), room = last_[0] - x; if (room > 46) { const left = room < 150 && x > 125, yl = Math.max(t.cy + 28, y - 52); html += hairline(x, yl + 4, Math.max(6, y - yl - 10)) + put(left ? x - 118 : x + 9, yl, 'lb', `${n(start[1])} <span>${clock(start[0])}</span>`, left ? 'width:110px;text-align:right' : ''); tags.push([left ? x - 118 : x, yl, 112]); } }
+  } else { const a = d.bbHigh, b = now ? d.bbNow : d.bbLow; pts = a != null && curves[sel] ? [[-60, Y(a * .6)], [w * .3, Y(a)], [xn, Y(b ?? a * .5)], [w + 60, y0]] : [[-60, y0 - 26], [w * .32, y0 - 74], [w * .7, y0 - 34], [w + 60, y0 - 10]]; }
+  html += `<div class="scr ${flat ? 'w' : 'l'}" style="${flat ? `left:${xl}px;width:${xr - xl - (wide ? 20 : 0)}px` : `left:${xr - 200}px;width:200px`};bottom:${bot}px">${stat.map(([k, a]) => `<button data-m="${k}"><small>${a}</small><b>${val(M[k], M[k].g(d))}</b></button>`).join('')}</div>`;
+  const goal = d.stepGoal, c = goal ? Math.min(1, (d.steps ?? 0) / goal) : d.steps == null ? 0 : 1;
+  return {html, cover: c, sun: goal ? `Step goal: ${n0(d.steps ?? 0)} of ${n0(goal)}` : 'Steps', free: {top: t.cy + 26, pts, tags}, job: {yh: y0 - (y0 - y1) * .38, layers: [{spur: .2, drop: .07, pts}], shade: flat ? [top - 26, top + 50, .8, -40] : [top - 22, top + 62, .84, -50]}};
+}
+function scTrends(G) {
+  const {w, H, xl, xr, T0, wide, low, bot, tight} = G, flat = wide || low, rows = low ? 74 : wide ? 80 : tight ? 108 : 144, top = H - bot - rows - 8, sgm = `<div class="sg" role="group" aria-label="Period" style="left:${xl}px;top:${T0}px">${[[7, 'Week'], [30, 'Month'], [90, '3 months'], [365, 'Year']].map(([n, t]) => `<button data-r="${n}" aria-pressed="${n === range}">${t}</button>`).join('')}</div>`;
+  const all = compare('bb', range), t = title(G, sgm, all.v == null ? '–' : Math.round(all.v), all.v == null ? 'No Body Battery yet' : wide ? 'Average daily peak, Body Battery' : 'Average peak Body Battery');
+  // One ridge per day for a week; longer periods share the same handful of ridges, each an average.
+  const N = range === 7 ? 7 : 6, size = Math.round(range / N), end = today(), L = [];
+  for (let i = 0; i < N; i++) {
+    const to = add(end, -(N - 1 - i) * size), a = span(to, size).filter(d => d.bbHigh != null); if (!a.length) continue;
+    const av = g => { const v = a.map(g).filter(x => x != null); return v.length ? mean(v) : null; }, hi = av(d => d.bbHigh), lo = av(d => d.date === end ? d.bbNow ?? d.bbLow : d.bbLow) ?? hi * .4, wk = av(d => d.sleep?.to ? +d.sleep.to.slice(0, 2) * 60 + +d.sleep.to.slice(3) : null);
+    L.push({hi, lo: Math.min(lo, hi), up: Math.max(5, hi - (av(d => d.bbUp) ?? hi * .5)), wake: Math.max(300, Math.min(690, wk ?? 450)), name: size === 1 ? (to === end ? 'Today' : fd(to, {weekday: 'short'})) : i === N - 1 ? 'Latest' : range > 200 ? fd(to, {month: 'short'}) : short(add(to, 1 - size))});
+  }
+  const y0 = top + 2, av = Math.max(90, y0 - t.cy - 34), per = av * (L.length > 1 ? .0046 : .0075), gap = L.length > 1 ? (av - per * 88) / (L.length - 1) : 0, X = q => q / 1440 * w * .945; let html = t.html, prev = 1e9;
+  const layers = L.map((l, i) => { const k = L.length - 1 - i, f = q => l.hi - (l.hi - l.lo) * q, b = [[0, l.up], [l.wake * .3, l.up + (l.hi - l.up) * .36], [l.wake * .65, l.up + (l.hi - l.up) * .76], [l.wake, l.hi], [l.wake + 140, f(.09)], [l.wake + 300, f(.26 + .03 * (i % 3))], [1010 + 15 * (i % 2), f(.52)], [1130, f(.8)], [1308, f(.95)], [1440, f(1)]].map(([q, v]) => [X(q), y0 - per * v - k * gap]); return {haze: L.length > 1 ? k / (L.length - 1) : 0, spur: .16 + .03 * (i % 3), drop: .02, pts: b}; });
+  for (let i = L.length - 1; i >= 0; i--) { const p = layers[i].pts, y = Math.min(ridgeAt(p, xr - 24), prev - 20), c = p[3]; prev = y; html += put(xr - 124, y - 19, 'lb', `<span>${esc(L[i].name)}</span>&ensp;${Math.round(L[i].hi)}`, 'width:130px;text-align:right;font-size:14px;line-height:17px'); if (layers.slice(i + 1).every(q => ridgeAt(q.pts, c[0]) > c[1] + 3)) html += spot(c[0], c[1], i === L.length - 1 ? 4 : 2.5); }
+  const cell = [['steps', 'Steps'], ['sleep', 'Sleep'], ['rhr', 'Resting'], ['hrv', 'HRV']].filter(([k]) => has(k)).slice(0, tight ? 3 : 4).map(([k, a]) => { const c = compare(k, range), m = M[k], s = c.v == null ? 'No data' : adds(k) || k === 'sleep' ? `${m.f(c.t)} total` : c.x == null ? `${c.n} ${c.n === 1 ? 'day' : 'days'}` : m.f(Math.abs(c.x)) === '0' ? 'No change' : `${m.f(Math.abs(c.x))} ${c.x > 0 ? 'above' : 'below'} before`; return `<button data-m="${k}"><small>${a}</small><b>${val(m, c.v)}</b><small>${s}</small></button>`; }).join('');
+  html += `<div class="scr ${flat ? 'w' : 't'}" style="left:${xl}px;width:${xr - xl - (wide ? 20 : 0)}px;bottom:${bot}px">${cell}</div>`;
+  const fr = layers.at(-1)?.pts[3][1] ?? y0 - 80;
+  return {html, job: {yh: y0 - per * 55, sun: .22, front: fr, sky: layers.length > 1 ? layers[0].pts[3][1] + 12 : 0, layers: layers.length ? layers : [{spur: .2, pts: [[-60, y0 - 26], [w * .32, y0 - 74], [w * .7, y0 - 34], [w + 60, y0 - 10]]}], shade: [top - 50, top + 34, .86, -30]}};
+}
+function scWork(G) {
+  const {w, H, xl, xr, T0, wide, low, bot, tight} = G, a = acts.find(x => x.start && x.secs) ?? null, day = a?.start.slice(0, 10), flat = wide || low;
+  if (!a) { const t = title(G, put(xl, T0, '', 'Workouts', '', 'h1'), '–', at || demo ? 'Nothing recorded yet' : 'Loading your workouts'), y = H - bot - 60; return {html: t.html, job: {yh: y - 60, layers: [{spur: .2, pts: [[-60, y - 26], [w * .32, y - 90], [w * .7, y - 40], [w + 60, y - 10]]}]}}; }
+  const mins = Math.round(a.secs / 60), T = today(), when = `${day === T ? 'Today' : day === add(T, -1) ? 'Yesterday' : fd(day, diff(T, day) < 7 ? {weekday: 'long'} : {month: 'short', day: 'numeric'})} at ${clock24(a.start.slice(11))}`;
+  const t = title(G, put(xl, T0, '', esc(a.name || nice(a.type)), `max-width:${xr - xl - (document.documentElement.dataset.rail ? 0 : 90)}px;overflow:hidden;text-overflow:ellipsis`, 'h1'), mins < 100 ? mins : hm(mins), mins < 100 ? `${mins === 1 ? 'Minute' : 'Minutes'}, ${when[0] === 'T' || when[0] === 'Y' ? when[0].toLowerCase() + when.slice(1) : when}` : when, mins >= 100);
+  const id = String(a.id); let cells;
+  if (a.exercises?.length) { const hist_ = lifts(); cells = a.exercises.filter(e => !/^unknown$/i.test(e.name)).slice(0, tight ? 2 : 3).map(e => { const x = hist_.find(l => l.name === e.name), P = x ? liftPts(x) : [], i = P.findLastIndex(q => q.date === day), g = i > 0 ? P[i].v - P[i - 1].v : null; return [nice(e.name), `${n0(e.sets)} sets${e.reps ? `, ${n0(e.reps)} reps` : ''}`, e.weight ? `${lw(lb(e.weight))}<small>${wu()}</small>` : `${n0(e.reps ?? 0)}<small>reps</small>`, g == null ? '' : lw(Math.abs(g)) === '0' ? 'No change' : `${lw(Math.abs(g))} ${x.wt ? wu() : 'reps'} ${g > 0 ? 'up' : 'down'}`]; }); if (!cells.length) cells = null; }
+  cells ??= [a.dist > 160 && ['Distance', '', `${n1(km(a.dist))}<small>${du()}</small>`, ''], a.hr && ['Average heart rate', '', `${n0(a.hr)}<small>bpm</small>`, ''], a.kcal && ['Calories', '', n0(a.kcal), ''], a.sets && ['Sets', '', n0(a.sets), '']].filter(Boolean).slice(0, tight ? 2 : 3);
+  if (wide && a.hr && a.exercises?.length) cells = cells.concat([['Heart rate', 'Average', `${n0(a.hr)}<small>bpm</small>`, '']]);
+  const rows = flat ? 80 : cells.length * 54, top = H - bot - rows - 8;
+  let html = t.html + `<div class="scr ${flat ? 'w' : 'e'}" style="left:${xl}px;width:${xr - xl - (wide ? 20 : 0)}px;bottom:${bot}px">${cells.map(([n, s, v, u]) => flat ? `<button data-w="${esc(id)}"><i>${esc(n)}</i><b>${v}</b><small>${[s, xr - xl > 760 || !s ? u.toLowerCase() : ''].filter(Boolean).join(', ') || '&nbsp;'}</small></button>` : `<button data-w="${esc(id)}"><span><i>${esc(n)}</i>${s ? `<small>${s}</small>` : ''}</span><span><b>${v}</b>${u ? `<small>${u}</small>` : ''}</span></button>`).join('')}</div>`;
+  // The ridge is heart rate from the first minute to the last.
+  if (wcurve?.id !== id && wbusy !== id) { if (demo || curves[day]) wcurve = {id, hr: (curves[day] ?? demoDay(day)).hr}; else { wbusy = id; api('day?date=' + day).then(c => { wcurve = {id, hr: c.hr}; }, () => { wcurve = {id, hr: []}; }).finally(() => { wbusy = ''; if (tab === 'workouts') scene(); }); } }
+  const s0 = +a.start.slice(11, 13) * 60 + +a.start.slice(14, 16), hr = (wcurve?.id === id ? wcurve.hr : []).filter(p => p[1] != null && p[0] >= s0 - 2 && p[0] <= s0 + a.secs / 60 + 2);
+  const yb = top - (low ? 2 : 12), yt = Math.min(yb - 50, Math.max(t.cy + 84, yb - 190)); let pts;
+  if (hr.length > 4) {
+    const hi = hr.reduce((x, y) => y[1] > x[1] ? y : x), lo = Math.min(...hr.map(p => p[1])), xa = 20, xb = Math.max(xl + (xr - xl) * .97, w * .8), X = q => xa + (xb - xa) * (q - hr[0][0]) / (hr.at(-1)[0] - hr[0][0]), Y = v => yb - (yb - yt) * (v - lo) / Math.max(15, hi[1] - lo);
+    const k = shape(hr, [hi], wide ? 16 : 13, Math.max(2, (hi[1] - lo) * .06), (hr.at(-1)[0] - hr[0][0]) / (wide ? 22 : 17)).map(([q, v]) => [X(q), Y(v)]);
+    pts = [[k[0][0] - 80, k[0][1] + 24], ...k, [w + 70, Math.max(k.at(-1)[1] + 20, yb)]]; const x = X(hi[0]), y = Y(hi[1]), left = x > xr - 130;
+    const yl = Math.max(y - 50, t.cy + 27); html += spot(x, y, 4) + hairline(x, yl + 4, Math.max(5, y - yl - 9)) + put(left ? x - 159 : x + 9, yl, 'lb', `${n0(hi[1])} <span>highest bpm</span>`, left ? 'width:150px;text-align:right' : '');
+  } else pts = [[-60, yb - 10], [w * .35, yb - (yb - yt) * .55], [w * .7, yb - 30], [w + 60, yb]];
+  return {html, job: {yh: yb - (yb - yt) * .32, sun: .35, layers: [{spur: wide ? .10 : .03, drop: wide ? .13 : .2, pts}], shade: [top - 62, top + 22, .92, -10]}};
+}
+// A week of steps, distance or calories as one ridge. Each point is that day's exact total.
+const phase = (p, r = 8) => p >= 1 ? `<circle cx="16" cy="16" r="${r}" fill="#15100d" stroke="#ffe9c9" stroke-width="1.6"/>` : (() => { const d = 2 * r * (1 - p), i = 'm' + ++uid; return `<mask id="${i}"><rect width="32" height="32" fill="#fff"/><circle cx="${16 - d * .97}" cy="${16 + d * .25}" r="${r}" fill="#000"/></mask><circle cx="16" cy="16" r="${r}" fill="#ffe9c9" mask="url(#${i})"/>`; })();
+const ridgeJobs = {};
+function ridge(k, a) { const id = 'r' + ++uid; ridgeJobs[id] = {k, a}; const m = M[k]; return `<div class="ridge" id="${id}" role="img" aria-label="${esc(`${m.n} by day: ${a.map(d => `${fd(d.date, {weekday: 'long'})} ${text(m, m.g(d))}`).join(', ')}`)}"></div>`; }
+function ridges() {
+  for (const el of document.querySelectorAll('.ridge')) {
+    const {k, a} = ridgeJobs[el.id] ?? {}, w = el.clientWidth, h = el.clientHeight; if (!k || !w) continue; const m = M[k], v = a.map(m.g), hi = Math.max(...v.filter(x => x != null)) || 1, g = a.some(d => m.goal?.(d)), yb = h - (g ? 88 : 62), yt = 48, X = i => (i + .5) * w / 7, Y = x => yb - (yb - yt) * x / hi;
+    const f = x => x >= 1000 ? `${(x / 1000).toFixed(1)}k` : m.f(x), p = v.map((x, i) => x == null ? null : [X(i), Y(x)]).filter(Boolean);
+    el.innerHTML = '<canvas></canvas>' + a.map((d, i) => `${v[i] == null ? '' : `<i style="left:${X(i)}px;top:${Y(v[i]) - 3}px"></i><span style="left:${X(i)}px;top:${Y(v[i]) - 26}px">${f(v[i])}</span>`}<span class="d" style="left:${X(i)}px;top:${h - (g ? 62 : 36)}px">${fd(d.date, {weekday: 'short'})}</span>${g && v[i] != null && m.goal(d) ? `<svg aria-hidden="true" width="32" height="32" style="left:${X(i)}px;top:${h - 40}px">${phase(v[i] / m.goal(d))}</svg>` : ''}`).join('');
+    const pts = tidy([[-50, Math.min(yb, p[0][1] + 14)], ...p, [w + 50, Math.min(yb + 10, p.at(-1)[1] + 18)]]), c = el.firstChild;
+    sand('sheet', {w, h, sun: .34, front: 0, sky: 0, yh: yb - (yb - yt) * .45, shade: [yb - 26, yb + 30, .9, 0], layers: [{spur: -.09, drop: .24, pts, peak: crest(pts)}]}, ({img}) => { c.width = img.width; c.height = img.height; c.getContext('2d').putImageData(img, 0, 0); });
+  }
+}
+new ResizeObserver(() => { if (!nav.hidden) scene(); if (sheet) ridges(); }).observe($('main'));
+
 /* ---------- sheets ---------- */
 let sheet = null;
 const head = t => `<div class="hd"><h2 id="dlgt">${esc(t)}</h2><button class="ib" data-a="close" aria-label="Close">${icon('x')}</button></div>`;
@@ -507,7 +703,7 @@ function sMetric(k, n) {
   return `${head(m.n)}${seg(n, 'data-p')}<section class="card"><p class="meta" style="margin:0">${m.k === 'range' ? 'Average daily peak' : adds(k) ? 'Daily average' : 'Average'}</p><div class="big">${val(m, c.v)}</div>
   ${adds(k) && ok.length ? `<p class="tot"><b>${text(m, c.t)}</b> total, ${short(a[0].date)} to ${short(end)}</p>` : ''}
   <p class="meta">${c.x != null ? (/^0m?$/.test(m.f(Math.abs(c.x))) ? `Same as ${prior[n]}` : `${text(m, Math.abs(c.x))} ${way(k, c.x)} than ${prior[n]}`) : adds(k) && ok.length ? `Across ${ok.length} recorded ${ok.length === 1 ? 'day' : 'days'}` : `${short(a[0].date)} to ${short(end)}`}</p>
-  ${chart(hist(k, end, n), 220, `${m.n} over ${n} days`)}
+  ${dusk() && n === 7 && m.k === 'bar' && ok.length > 2 ? ridge(k, a) : chart(hist(k, end, n), 220, `${m.n} over ${n} days`)}
   ${n > 7 && ok.length && drawn(k, end, n) < n - 6 ? `<p class="meta">The chart starts on ${short(ok[0].date)}, your first recorded day in this period.</p>` : ''}${m.k === 'range' ? '<p class="meta">Each bar runs from the day’s lowest reading to its highest.</p>' : ''}${m.k === 'stack' ? `<div class="key" style="margin-top:14px">${ST.map(([s, t, c]) => `<div><i class="dot" style="background:var(--${c})"></i>${t}<b>${ok.length ? hm(mean(ok.map(d => d.sleep[s]))) : '–'}</b></div>`).join('')}</div>${ok.length ? `<p class="meta dash">Target ${hm(mean(ok.map(target)))}. Reached on ${ok.filter(onTarget).length} of ${ok.length} ${ok.length === 1 ? 'night' : 'nights'}</p>` : ''}` : ''}</section>
   ${ok.length ? `<section class="card"><dl class="stats" style="margin:0">${stat('Lowest', m.f(Math.min(...lows)))}${stat('Highest', m.f(best))}${stat('Recorded', `${ok.length} of ${n}`)}${goal?.length ? stat('Goal reached', `${hit} ${hit === 1 ? 'day' : 'days'}`) : ''}</dl></section>` : ''}
   <section class="card"><p class="about">${esc(m.about)}</p></section>
@@ -524,14 +720,15 @@ function sSettings() {
   const y = span(today(), 30), worn = y.filter(d => d.steps || d.rhr).length, nights = y.filter(d => d.sleep).length;
   return `${head('Settings')}<section class="card"><div class="set"><span>Units</span><div class="seg" role="group" aria-label="Units"><button data-u="1" aria-pressed="${imperial}">Miles</button><button data-u="0" aria-pressed="${!imperial}">Km</button></div></div>
   <div class="set"><label for="sg">Sleep target</label><select id="sg">${[null, 360, 390, 420, 450, 480, 510, 540].map(v => `<option value="${v ?? ''}" ${v === sleepGoal ? 'selected' : ''}>${v ? hm(v) : 'Garmin’s suggestion'}</option>`).join('')}</select></div>
+  <div class="set"><span>Look</span><div class="seg" role="group" aria-label="Look"><button data-look="dusk" aria-pressed="${dusk()}">Dusk</button><button data-look="classic" aria-pressed="${!dusk()}">Classic</button></div></div>
   <div class="set"><span>Updated</span><span class="sub">${demo ? 'Sample data' : at ? new Date(at).toLocaleString('en-US', {weekday: 'short', hour: 'numeric', minute: '2-digit'}) : 'Not yet'}</span></div></section>
   <section class="card"><b>Last 30 days</b><dl class="stats">${stat('Days worn', worn)}${stat('Nights recorded', nights)}</dl><p class="about" style="margin-top:12px">Sleep, HRV and Body Battery work best with the watch on overnight. Days and nights without it are skipped, never counted as zero.</p></section>
   ${missing.length ? `<section class="card"><p class="about">Garmin didn’t return ${esc(missing.map(k => M[k]?.n ?? k).join(', '))} last time. Refresh to try again.</p></section>` : ''}
   ${demo ? '' : `<section class="card" style="display:grid;gap:10px"><button class="btn" data-a="refresh">Refresh from Garmin</button>${status.passcode ? '<button class="btn alt" data-a="logout">Sign out</button>' : ''}</section>`}
   <section class="card"><p class="about">Garmin’s Personal API doesn’t include training readiness, training status, race predictions, records or badges, so those stay in Garmin Connect. Tempo is a personal project and isn’t made or endorsed by Garmin. It isn’t a medical device.</p></section>`;
 }
-function paintSheet(keep) { if (!sheet) return; const y = dlg.scrollTop; dlg.innerHTML = `<div class="sheet">${sheet()}</div>`; mount(dlg); dlg.scrollTop = keep ? y : 0; }
-function open(fn) { sheet = fn; paintSheet(); if (!dlg.open) dlg.showModal(); settle(); }
+function paintSheet(keep) { if (!sheet) return; const y = dlg.scrollTop; dlg.innerHTML = `<div class="sheet">${sheet()}</div>`; mount(dlg); dlg.scrollTop = keep ? y : 0; ridges(); }
+function open(fn) { sheet = fn; paintSheet(); if (!dlg.open) { dlg.showModal(); ridges(); } settle(); }
 // If iOS nudges the page anyway (folding, focus, keyboard), put it straight back.
 const settle = () => { const p = document.scrollingElement; if (p && (p.scrollTop || p.scrollLeft)) p.scrollTo(0, 0); };
 for (const [o, e] of [[window, 'scroll'], [window, 'resize'], [window, 'orientationchange'], [window.visualViewport, 'resize']]) o?.addEventListener(e, () => requestAnimationFrame(settle));
@@ -547,6 +744,7 @@ function render() {
   tools.innerHTML = (tab === 'today' ? `<button data-go="-1" aria-label="Previous day" ${diff(today(), sel) >= 364 ? 'disabled' : ''}>${icon('left')}</button><button data-go="1" aria-label="Next day" ${sel === today() ? 'disabled' : ''}>${icon('right')}</button>` : '') + `<button data-a="refresh" aria-label="Refresh from Garmin" ${busy ? 'disabled class="spin"' : ''}>${icon('sync')}</button>` + `<button data-a="settings" aria-label="Settings">${icon('gear')}</button>`;
   app.innerHTML = tab === 'today' ? vToday() : tab === 'trends' ? vTrends() : vWork();
   mount(app); if (dlg.open) mount(dlg);
+  scene();
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; const s = b.dataset;
@@ -558,6 +756,7 @@ document.addEventListener('click', async e => {
   else if (s.w) open(() => sWork(s.w)); else if (s.l) open(() => sLift(s.l));
   else if (s.k) { sheet = () => sWeek(s.k); if (dlg.open) paintSheet(); else open(sheet); }
   else if (s.u) { imperial = s.u === '1'; store.set('units', imperial); paintSheet(true); render(); }
+  else if (s.look) { look = s.look; store.set('look', look); document.documentElement.dataset.look = look; paintSheet(true); render(); }
   else if (s.a === 'settings') open(sSettings); else if (s.a === 'close') dlg.close();
   else if (s.a === 'refresh') { b.disabled = true; if (b.matches('#tools button,.ib')) b.classList.add('spin'); else b.textContent = 'Refreshing'; await load(true); if (dlg.open) dlg.close(); render(); }
   else if (s.a === 'more') { b.disabled = true; b.textContent = 'Loading'; shown += 30; if (!demo && more && acts.length < shown) try { const x = await api(`activities?start=${acts.length}&limit=50`); more = x.length === 50; acts = acts.concat(x.filter(n => !acts.some(o => o.id === n.id))); } catch (err) { error = err.message; } render(); }
@@ -607,7 +806,7 @@ async function load(fresh) {
     }
     if (fail.length) error = `Couldn’t load ${fail.map(f => f[0]).join(' or ')}. ${fail[0][1]}`;
     store.set('data', {days: [...days.values()].sort((x, y) => x.date < y.date ? -1 : 1).slice(-365), acts: acts.slice(0, 300), more, prof, at, full, fullDay});
-    curves = {[sel]: curves[sel]}; render(); paintSheet(true);
+    curves = {[sel]: curves[sel]}; wcurve = null; render(); paintSheet(true);
   } catch (e) { if (!e.signIn) { error = e.message; render(); } } finally { busy = false; if (!nav.hidden) render(); }
 }
 function start() {
@@ -618,7 +817,7 @@ function start() {
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !demo && at && Date.now() - at > 18e4) { if (sel === iso(new Date(at))) sel = today(); load(); } });
 
 function gate() {
-  if (dlg.open) dlg.close(); nav.hidden = tools.hidden = true; const setup = !status.configured;
+  if (dlg.open) dlg.close(); nav.hidden = tools.hidden = $('#scene').hidden = true; const setup = !status.configured;
   if (setup && !status.canSetup) { app.innerHTML = '<div class="gate"><h1>Add your Garmin key</h1><p class="sub">In Cloudflare, open this Worker’s settings and find Variables and Secrets. Add a secret named GARMIN_API_KEY, then reload this page.</p></div>'; return; }
   app.innerHTML = setup ? `<form class="gate"><h1>Connect your Garmin</h1><p class="sub">Garmin gives every account a personal key for reading its own data. It takes about a minute.</p>
   <div class="card"><ol><li>Open <a href="https://connect.garmin.com/app/settings/personalApiToken" target="_blank" rel="noopener">Garmin Connect’s key page</a> and sign in.</li><li>Choose Create Key and pick one year.</li><li>Copy the key. Garmin shows it only once.</li></ol>
@@ -677,7 +876,7 @@ function demoDay(d) {
 {
   const box = side => { const d = document.createElement('div'); d.style.cssText = `position:fixed;top:0;left:0;height:1px;visibility:hidden;pointer-events:none;width:env(safe-area-inset-${side},0px)`; document.body.append(d); return d; };
   const L = box('left'), R = box('right');
-  const check = () => { const l = L.offsetWidth, r = R.offsetWidth, side = r >= 66 && l < 40 ? 'right' : l >= 66 && r < 40 ? 'left' : ''; if (side) document.documentElement.dataset.rail = side; else delete document.documentElement.dataset.rail; };
+  const check = () => { const l = L.offsetWidth, r = R.offsetWidth, side = r >= 66 && l < 40 ? 'right' : l >= 66 && r < 40 ? 'left' : ''; if (side) document.documentElement.dataset.rail = side; else delete document.documentElement.dataset.rail; if (!nav.hidden) scene(); };
   const strip = new ResizeObserver(check); strip.observe(L); strip.observe(R); check();
 }
 
