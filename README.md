@@ -46,8 +46,8 @@ The last two ask you to paste the value. Use a passcode of 12 or more characters
 - `app.mjs` handles sign-in and requests
 - `server.mjs` runs it on a computer, `worker.mjs` on Cloudflare
 - `public/index.html` is the whole interface
-- `public/dune.js` and `public/dune.wasm` draw the dunes in the Dusk look, from `dune/dune.c` (run `dune/build.sh` to rebuild)
+- `public/dune.js` and `public/dune.wasm` draw the scenes (dunes, cities, mountains, water and the rest), from `dune/dune.c` (run `dune/build.sh` to rebuild)
 
-Settings > Theme groups the looks into folders: Dune, Cyberpunk and Classic. To add one, give it a line in `THEMES` and `NAMES` and list it in `FOLDERS`, all in `public/index.html`. The version from before Dusk is kept in the `backup-before-dusk` branch.
+Settings > Theme groups the looks into folders. To add one, give it a line in `THEMES` and list it in `FOLDERS`, both in `public/index.html`, and add its picture to `public/themes.webp` (184x128 each, stacked in the order of `THEMES`). The version from before Dusk is kept in the `backup-before-dusk` branch.
 
 Not made or endorsed by Garmin.

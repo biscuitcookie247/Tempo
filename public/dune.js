@@ -1,4 +1,4 @@
-// Background worker: turns a day's readings into a picture of a dune. See dune/dune.c.
+// Background worker: turns a day's readings into a picture: a dune, a city, a mountain. See dune/dune.c.
 let ready;
 const load = () => ready ??= fetch('/dune.wasm').then(r => { if (!r.ok) throw new Error('dune ' + r.status); return r.arrayBuffer(); }).then(b => WebAssembly.instantiate(b, {})).then(x => x.instance.exports);
 // The newest request for each picture wins; older ones are dropped.
@@ -17,7 +17,7 @@ async function run() {
         P.fill(0); P.set([W, H, j.w, j.yh, j.sun, j.layers.length, ...j.shade, j.sky || 0, j.h]);
         let i = 12; for (const l of j.layers) { const a = [l.haze || 0, l.spur, l.drop || 0, l.pts.length, l.peak, ...l.pts.flat()]; if (i + a.length > 499) throw new Error('too many points'); P.set(a, i); i += a.length; }
         P[500] = j.front || 0; new Float32Array(m.memory.buffer, m.colors(), 31).set(j.pal);
-        const t = performance.now(); if (!(j.city ? m.city() : m.render())) throw new Error('too big');
+        const t = performance.now(); P[509] = j.rk || 0; P[508] = j.stars || 0; if (!m[j.fn || 'render']()) throw new Error('too big');
         const px = new Uint8ClampedArray(m.memory.buffer, m.pixels(), W * H * 4).slice();
         postMessage({at, id: j.id, W, H, px, sharp: s === j.scales.at(-1), ms: performance.now() - t}, [px.buffer]);
         await new Promise(r => setTimeout(r));

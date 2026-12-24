@@ -33,8 +33,8 @@ const app = createApp({
   },
 });
 
-const types = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.js': 'text/javascript; charset=utf-8', '.wasm': 'application/wasm' };
-const files = new Set(['index.html', 'icon-180.png', 'icon-512.png', 'dune.js', 'dune.wasm', 'thopter.png', 'car.svg', 'app.webmanifest']);
+const types = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.js': 'text/javascript; charset=utf-8', '.wasm': 'application/wasm' };
+const files = new Set(['index.html', 'icon-180.png', 'icon-512.png', 'dune.js', 'dune.wasm', 'thopter.png', 'car.svg', 'birds.svg', 'probe.svg', 'plane.svg', 'themes.webp', 'app.webmanifest']);
 
 async function listener(req, res) {
   try {

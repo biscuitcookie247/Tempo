@@ -155,10 +155,10 @@ html:not([data-rail]) #app{padding:calc(14px + var(--st)) calc(112px + var(--sr)
 .ridge{position:relative;margin:14px -18px -18px;height:310px;border-radius:0 0 24px 24px;overflow:hidden;background:linear-gradient(var(--k-4a4038),var(--k-16120f))}.ridge canvas{position:absolute;inset:0;width:100%;height:100%}
 .ridge>span,.ridge>i{position:absolute;transform:translateX(-50%);font-size:14px;line-height:18px;font-weight:500;white-space:nowrap}.ridge>i{border-radius:50%;background:#fff;width:6px;height:6px}.ridge>span.d{color:var(--k-f3e8d8);font-weight:400}.ridge svg{position:absolute;transform:translateX(-50%)}
 .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px 10px;margin-top:12px}.themes button{display:grid;gap:6px;font-size:14px;text-align:center;border-radius:16px}
-.themes svg{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px light-dark(#0002,#ffffff24)}.themes [aria-pressed=true]{font-weight:600}.themes [aria-pressed=true] svg{box-shadow:0 0 0 2px var(--card),0 0 0 4.5px var(--ink)}
+.themes .sw{aspect-ratio:92/64;background:url(/themes.webp) 0 0/100% auto}.themes svg,.themes .sw{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px light-dark(#0002,#ffffff24)}.themes [aria-pressed=true]{font-weight:600}.themes [aria-pressed=true] svg,.themes [aria-pressed=true] .sw{box-shadow:0 0 0 2px var(--card),0 0 0 4.5px var(--ink)}
 .themes small{display:block;font-size:13px;font-weight:400;color:var(--dim)}.themes .stack{position:relative;z-index:0;padding-top:7px;margin-top:-7px}.themes .stack::before,.themes .stack::after{content:"";position:absolute;z-index:-1;left:12%;right:12%;top:0;height:20px;border-radius:10px;background:color-mix(in srgb,var(--ink) 20%,var(--card))}.themes .stack::after{left:6%;right:6%;top:3.5px;background:color-mix(in srgb,var(--ink) 34%,var(--card))}.themes .stack[aria-pressed=true]::before,.themes .stack[aria-pressed=true]::after{display:none}
 .fold{display:flex;align-items:center;gap:6px;margin:-8px 0 -4px -10px;font-size:17px}
-[data-scene=city][data-look=dusk] #so .no{text-shadow:0 0 22px color-mix(in srgb,var(--na) 60%,transparent)}[data-scene=city][data-look=dusk] #so .lb{background:color-mix(in srgb,var(--bg) 72%,transparent);width:auto!important;padding:0 7px;border-radius:8px;text-shadow:none}[data-scene=city][data-look=dusk] #so .lb.r{transform:translateX(-100%)}[data-scene=city][data-look=dusk] #so .lb.c{transform:translateX(-50%)}
+[data-glow='1'][data-look=dusk] #so .no{text-shadow:0 0 22px color-mix(in srgb,var(--na) 60%,transparent)}[data-chip='1'][data-look=dusk] #so .lb{background:color-mix(in srgb,var(--bg) 72%,transparent);width:auto!important;padding:0 7px;border-radius:8px;text-shadow:none}[data-chip='1'][data-look=dusk] #so .lb.r{transform:translateX(-100%)}[data-chip='1'][data-look=dusk] #so .lb.c{transform:translateX(-50%)}
 .mix{display:grid;gap:4px;margin-top:16px}.mix label{font-size:15px;color:var(--dim)}.mix input{appearance:none;-webkit-appearance:none;width:100%;height:44px;min-height:44px;margin:0;padding:0;border:0;background:none;touch-action:pan-y}
 .mix input::-webkit-slider-runnable-track{height:14px;border-radius:14px;background:var(--tr)}.mix input::-moz-range-track{height:14px;border-radius:14px;background:var(--tr)}
 .mix input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-8px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0007}.mix input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff}
@@ -252,16 +252,43 @@ const THEMES = {
   blacksun: {n: 'Black sun', h: 30, s: 0, pal: [[.200,.200,.205],[.480,.480,.485],[.860,.860,.855],[.030,.030,.032],[.400,.400,.405],[.560,.560,.560],[.330,.330,.335],null,[.410,.410,.415],[.450,.450,.455]]},
   storm: {n: 'Storm', h: 205, s: 1.1, pal: [[.130,.185,.235],[.330,.430,.490],[.590,.660,.680],[.045,.065,.082],[.290,.380,.440],[.430,.530,.580],[.230,.310,.365],null,[.300,.390,.450],[.320,.415,.475]]},
   night: {n: 'Night', h: 218, s: .9, dark: .55, pal: [[.020,.026,.038],[.105,.130,.160],[.560,.540,.510],[.016,.018,.025],[.085,.105,.130],[.190,.190,.190],[.060,.075,.095],null,[.110,.130,.155],[.105,.130,.160]]},
+  rose: {n: 'Rose', h: 345, s: 1.1},
+  jade: {n: 'Jade', h: 158, s: .85},
   // Cities reuse the slots: sky top, horizon, neon one, buildings, neon two, warm windows, haze, page.
   neon: {n: 'Neon', city: 1, h: 262, s: 1.5, dark: .8, pal: city_([.030,.022,.075], [.38,.11,.38], [1,.18,.62], [.050,.040,.095], [.15,.88,1], [1,.72,.38], [.38,.13,.44], [.042,.032,.074])},
   toxic: {n: 'Toxic', city: 1, h: 150, s: 1.1, dark: .8, pal: city_([.012,.040,.042], [.10,.29,.20], [.20,1,.42], [.030,.060,.062], [.92,1,.20], [.80,1,.62], [.10,.32,.24], [.022,.048,.046])},
+  ultra: {n: 'Ultraviolet', city: 1, h: 255, s: 1.7, dark: .8, pal: city_([.028,.018,.085], [.24,.09,.46], [.62,.30,1], [.046,.036,.105], [.38,.55,1], [.86,.76,1], [.26,.12,.50], [.036,.026,.082])},
+  ice: {n: 'Ice', city: 1, h: 205, s: 1, dark: .8, pal: city_([.016,.034,.058], [.13,.26,.36], [.35,.70,1], [.036,.054,.078], [.80,.97,1], [.90,.96,1], [.15,.29,.40], [.026,.042,.062])},
   redline: {n: 'Redline', city: 1, h: 2, s: 1.4, dark: .8, pal: city_([.050,.012,.020], [.42,.08,.07], [1,.10,.16], [.075,.034,.044], [1,.52,.12], [1,.78,.50], [.44,.11,.09], [.062,.026,.032])},
+  // rk picks the ground the 3D engine models (1 rock and snow, 2 craters, 3 water); art picks a flat scene [kind, variant]. See dune/dune.c.
+  // orb is what fills up with the step goal, fly is what crosses the sky, acc are the two accent colours.
+  alpine: {n: 'Alpine', h: 212, s: .9, orb: 'moon', fly: 'birds', chip: 1, rk: 1, fog: 0.1, lift: 0.42, pal: [[.13, .22, .36], [.46, .58, .7], [.42, .39, .38], [.075, .095, .145], [.4, .5, .62], [.86, .88, .93], [.24, .32, .43], [.042, .056, .082], [.36, .46, .58], [.44, .55, .67]]},
+  blueridge: {n: 'Blue Ridge', h: 208, s: .9, orb: 'moon', fly: 'birds', art: [1, 0], pal: [[.16, .22, .34], [.66, .6, .58], [1, .9, .8], [.045, .085, .11], [.5, .5, .5], [.95, .8, .66], [.44, .53, .64], [.026, .048, .064], [.3, .4, .5], [.5, .5, .5]]},
+  autumn: {n: 'Autumn', h: 16, s: 1.6, orb: 'moon', light: [1, .84, .62], fly: 'birds', art: [1, 0], pal: [[.2, .15, .24], [.86, .48, .26], [1, .9, .8], [.11, .045, .03], [.5, .5, .5], [1, .72, .4], [.6, .32, .24], [.06, .028, .022], [.3, .4, .5], [.5, .5, .5]]},
+  aurora: {n: 'Aurora', h: 170, s: 1.1, dark: .75, orb: 'moon', light: [.90, .97, 1], fly: 'birds', tone: 'invert(.75)', acc: [[.62, .50, 1], [.36, .96, .64]], art: [1, 3], pal: [[.012, .022, .05], [.03, .11, .13], [.16, 1, .58], [.016, .052, .064], [.46, .28, .95], [.34, .82, .72], [.075, .27, .275], [.007, .018, .026], [.03, .1, .1], [.03, .1, .1]]},
+  deepsea: {n: 'Open sea', h: 196, s: 1.2, orb: 'moon', fly: 'birds', tone: 'invert(.9)', rk: 3, fog: 0.05, pal: [[.1, .2, .32], [.5, .64, .72], [.05, .4, .46], [.01, .07, .115], [.36, .5, .58], [1, .96, .86], [.3, .4, .5], [.012, .042, .066], [.3, .44, .52], [.44, .58, .66]]},
+  sunsetsea: {n: 'Sunset', h: 335, s: 1, light: [1, .80, .55], fly: 'birds', rk: 3, fog: 0.05, pal: [[.2, .14, .3], [.95, .5, .3], [.38, .2, .28], [.06, .035, .09], [.7, .38, .32], [1, .78, .46], [.3, .4, .5], [.05, .03, .062], [.55, .3, .32], [.8, .42, .32]]},
+  moonsea: {n: 'Moonlight', h: 214, s: 1, dark: .7, orb: 'moon', fly: 'birds', tone: 'invert(.7)', rk: 3, fog: 0.05, stars: 1, pal: [[.012, .02, .045], [.1, .15, .23], [.05, .14, .2], [.008, .018, .036], [.08, .12, .18], [.8, .88, 1], [.1, .1, .1], [.01, .018, .034], [.07, .11, .17], [.09, .14, .21]]},
+  moon: {n: 'Moon', h: 220, s: .15, dark: .8, orb: 'earth', fly: 'probe', chip: 1, rk: 2, fog: 0, stars: 1, lift: 0.34, pal: [[.008, .009, .013], [.014, .015, .02], [.8, .79, .77], [.03, .031, .036], [.05, .05, .05], [.02, .02, .02], [.1, .1, .1], [.018, .018, .022], [.16, .16, .17], [.03, .031, .036]]},
+  mars: {n: 'Mars', h: 14, s: 1.5, light: [.86, .92, 1], fly: 'probe', chip: 1, rk: 2, fog: 0.12, lift: 0.34, pal: [[.2, .125, .095], [.7, .44, .29], [.86, .46, .26], [.105, .045, .032], [.56, .34, .23], [.6, .62, .66], [.1, .1, .1], [.06, .03, .024], [.5, .3, .21], [.62, .38, .25]]},
+  europa: {n: 'Ice moon', h: 200, s: 1.1, dark: .8, orb: 'giant', fly: 'probe', chip: 1, rk: 2, fog: 0.02, stars: 1, lift: 0.3, pal: [[.01, .016, .034], [.025, .055, .085], [.7, .86, .92], [.03, .07, .11], [.05, .1, .14], [.05, .1, .15], [.1, .1, .1], [.016, .032, .052], [.12, .2, .27], [.03, .06, .09]]},
+  nightrace: {n: 'Night race', h: 232, s: .5, dark: .9, orb: 'lights', acc: [[1, .45, .38], [1, .36, .30]], chip: 1, art: [2, 0], pal: [[.018, .022, .045], [.09, .105, .17], [1, .12, .1], [.04, .044, .06], [.1, .24, .14], [1, .95, .84], [.07, .08, .13], [.022, .024, .036], [.05, .06, .1], [.06, .07, .1]]},
+  rainrace: {n: 'Wet race', h: 198, s: .7, orb: 'lights', acc: [[1, .52, .36], [.62, .90, 1]], chip: 1, art: [2, 1], pal: [[.03, .045, .06], [.13, .2, .25], [1, .25, .12], [.04, .052, .062], [.08, .17, .16], [.8, .95, 1], [.1, .16, .2], [.022, .032, .04], [.05, .06, .1], [.06, .07, .1]]},
+  dawnrace: {n: 'Golden hour', h: 340, s: .9, orb: 'lights', acc: [[1, .48, .40], [1, .74, .42]], chip: 1, art: [2, 0], pal: [[.13, .09, .2], [.8, .38, .24], [1, .2, .16], [.07, .045, .07], [.24, .19, .1], [1, .86, .62], [.3, .15, .17], [.042, .026, .042], [.05, .06, .1], [.06, .07, .1]]},
+  blueprint: {n: 'Blueprint', h: 216, s: 2.6, orb: 'ring', acc: [[.58, .78, 1], [.80, .90, 1]], fly: 'plane', chip: 1, art: [3, 0], pal: [[.055, .155, .33], [.86, .93, 1], [.55, .74, .96], [.05, .1, .2], [.5, .7, 1], [1, 1, 1], [.1, .2, .4], [.034, .095, .21], [.1, .2, .4], [.1, .2, .4]]},
+  chalk: {n: 'Chalkboard', h: 150, s: .9, orb: 'ring', acc: [[.95, .80, .52], [.95, .92, .78]], fly: 'plane', chip: 1, art: [3, 2], pal: [[.12, .175, .15], [.95, .94, .88], [.88, .86, .7], [.05, .1, .08], [.9, .8, .5], [1, 1, 1], [.1, .2, .2], [.07, .105, .09], [.1, .2, .2], [.1, .2, .2]]},
+  terminal: {n: 'Terminal', h: 135, s: 1.6, dark: .8, orb: 'ring', acc: [[.20, .85, .42], [.40, 1, .58]], glow: 1, fly: 'plane', tone: 'sepia(1) hue-rotate(70deg) saturate(5)', chip: 1, art: [3, 1], pal: [[.012, .03, .018], [.8, 1, .84], [.18, .95, .42], [.01, .04, .02], [.2, 1, .4], [1, 1, 1], [.05, .2, .1], [.008, .022, .013], [.02, .08, .04], [.02, .08, .04]]},
 };
 const FOLDERS = {
-  dune: {n: 'Dune', ids: ['dusk', 'spice', 'blacksun', 'storm', 'night', 'auto', 'custom']},
-  cyber: {n: 'Cyberpunk', ids: ['neon', 'toxic', 'redline']},
+  dune: {n: 'Dune', ids: ['dusk', 'spice', 'blacksun', 'storm', 'night', 'rose', 'jade', 'auto', 'custom']},
+  cyber: {n: 'Cyberpunk', ids: ['neon', 'toxic', 'redline', 'ultra', 'ice']},
+  mount: {n: 'Mountains', ids: ['alpine', 'blueridge', 'autumn', 'aurora']},
+  ocean: {n: 'Ocean', ids: ['deepsea', 'sunsetsea', 'moonsea']},
+  space: {n: 'Space', ids: ['moon', 'mars', 'europa']},
+  race: {n: 'Race', ids: ['nightrace', 'rainrace', 'dawnrace']},
+  sketch: {n: 'Sketch', ids: ['blueprint', 'chalk', 'terminal']},
 };
-const NAMES = {dusk: 'Dusk', spice: 'Spice', blacksun: 'Black sun', storm: 'Storm', night: 'Night', auto: 'Auto', custom: 'Custom', neon: 'Neon', toxic: 'Toxic', redline: 'Redline', classic: 'Classic'};
+const NAMES = {...Object.fromEntries(Object.entries(THEMES).map(([k, t]) => [k, t.n])), auto: 'Auto', custom: 'Custom', daily: 'Daily', classic: 'Classic'};
 let look = store.get('look'), mixed = store.get('mix'); if (!Object.hasOwn(NAMES, look ?? '')) look = 'dusk'; if (!(mixed?.h >= 0 && mixed.s >= 0)) mixed = {h: 285, s: 1.2};
 const dusk = () => look !== 'classic';
 const lum = c => .2126 * c[0] ** 2.2 + .7152 * c[1] ** 2.2 + .0722 * c[2] ** 2.2;
@@ -272,27 +299,30 @@ function tint(c, h, s) {
 }
 const hex = c => '#' + c.map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join(''), rgb = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16) / 255);
 // Auto is Dusk through the day and Night from 9 PM to 6 AM.
-const lookNow = () => { if (look !== 'auto') return look; const h = new Date().getHours(); return h >= 21 || h < 6 ? 'night' : 'dusk'; };
+// Daily steps through every theme, a new one each morning.
+const lookNow = () => { if (look === 'daily') { const k = Object.keys(THEMES), d = new Date(); return k[Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) * 11) % k.length]; } if (look !== 'auto') return look; const h = new Date().getHours(); return h >= 21 || h < 6 ? 'night' : 'dusk'; };
 function skin(id = lookNow()) {
   const t = id === 'custom' ? mixed : THEMES[id] ?? THEMES.dusk, plain_ = id === 'dusk' || id === 'classic', k = c => { let o = plain_ ? c : tint(c, t.h, t.s); return t.dark && lum(c) < .06 ? o.map(v => v * t.dark) : o; };
-  return {id, k, city: !!t.city, pal: DUSK.map((c, i) => t.pal?.[i] ?? k(c)), sun: id === 'blacksun' ? [1, 1, 1] : id === 'night' ? [.93, .95, 1] : t.city ? t.pal[4] : k([1, .92, .80]), fog: id === 'blacksun' ? .1 : .2};
+  return {id, k, city: !!t.city, flat: !!(t.city || t.art), art: t.art, rk: t.rk ?? 0, stars: t.stars ?? 0, lift: t.lift, orb: t.city ? 'ring' : t.orb ?? 'eclipse', fly: t.city ? 'car' : t.art?.[0] === 2 ? '' : t.fly ?? 'thopter', tone: t.tone, chip: !!(t.city || t.chip), glow: !!(t.city || t.glow), acc: t.acc ?? (t.city ? [t.pal[2], t.pal[4]] : null), pal: DUSK.map((c, i) => t.pal?.[i] ?? k(c)), sun: id === 'blacksun' ? [1, 1, 1] : id === 'night' ? [.93, .95, 1] : t.light ?? (t.city ? t.pal[4] : t.pal && (t.rk || t.art) ? (t.acc?.[1] ?? [.95, .96, .98]) : k([1, .92, .80])), fog: t.fog ?? (id === 'blacksun' ? .1 : .2)};
 }
 const BROWNS = [...document.styleSheets].flatMap(s => [...s.cssRules]).filter(r => r.selectorText === ':root').flatMap(r => [...r.style]).filter(n => n.startsWith('--k-'));
 let sk = null;
 function dress() {
   const id = lookNow(), key = id + (id === 'custom' ? mixed.h + '/' + mixed.s : ''), root = document.documentElement; if (sk?.key === key) return;
-  sk = skin(id); sk.key = key; root.dataset.look = dusk() ? 'dusk' : 'classic'; root.dataset.scene = sk.city ? 'city' : 'dune';
+  sk = skin(id); sk.key = key; root.dataset.look = dusk() ? 'dusk' : 'classic'; root.dataset.glow = sk.glow ? 1 : 0; root.dataset.chip = sk.chip ? 1 : 0;
   for (const n of BROWNS) sk.id === 'dusk' || !dusk() ? root.style.removeProperty(n) : root.style.setProperty(n, hex(sk.k(rgb('#' + n.slice(4)))));
-  // In a city the page, the accents and the lit tab take the neon colours.
-  const A = sk.pal[2], B = sk.pal[4], mix = (a, b, t) => hex(a.map((v, i) => v * (1 - t) + b[i] * t)), set = {'--energy': hex(B), '--move': mix(A, [1, 1, 1], .18), '--k-f3e6d2': hex(B), '--k-2a1e16': hex(sk.pal[7]), '--k-16120f': hex(sk.pal[7]), '--na': hex(A), '--nb': hex(B)};
-  for (const [n, v] of Object.entries(set)) if (sk.city) root.style.setProperty(n, v); else if (!n.startsWith('--k-')) root.style.removeProperty(n);
-  $('#thop').src = sk.city ? '/car.svg' : '/thopter.png';
+  if (dusk() && sk.id !== 'dusk') root.style.setProperty('--k-16120f', hex(sk.pal[7]));
+  // Some scenes bring two accent colours of their own, for charts and the lit tab.
+  const [A, B] = sk.acc ?? [], set = {'--energy': B, '--move': A && A.map(v => v * .82 + .18), '--k-f3e6d2': B, '--k-2a1e16': sk.pal[7], '--na': A, '--nb': B};
+  for (const [n, v] of Object.entries(set)) if (A) root.style.setProperty(n, hex(v)); else if (!n.startsWith('--k-')) root.style.removeProperty(n);
+  $('#thop').src = {car: '/car.svg', birds: '/birds.svg', probe: '/probe.svg', plane: '/plane.svg'}[sk.fly] ?? '/thopter.png';
 }
 dress();
 // A small picture of each theme for the picker.
 function swatch(id) {
   if (id === 'classic') return '<svg viewBox="0 0 92 64" aria-hidden="true"><path fill="#f2f2f7" d="M0 0h92v64H0z"/><path fill="#000" d="M92 0v64H34z"/><rect x="12" y="12" width="68" height="17" rx="6" fill="#0a84c6"/><rect x="12" y="35" width="31" height="17" rx="6" fill="#e2560c"/><rect x="49" y="35" width="31" height="17" rx="6" fill="#8b7bf5"/></svg>';
-  if (THEMES[id]?.city) { const [a, b, na, wall, nb, , hz] = THEMES[id].pal.map(hex), g = 'w' + ++uid, R = [[0, 44, 9], [9, 36, 8], [17, 29, 10], [27, 24, 8], [35, 27, 12], [47, 33, 9], [56, 41, 11], [67, 45, 8], [75, 47, 17]]; return `<svg viewBox="0 0 92 64" aria-hidden="true"><defs><linearGradient id="${g}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="${g}n"><stop stop-color="${na}"/><stop offset="1" stop-color="${nb}"/></linearGradient></defs><path fill="url(#${g})" d="M0 0h92v64H0z"/><path fill="${hz}" opacity=".5" d="M6 24h13v40H6zM40 16h12v48H40zM60 26h16v38H60z"/>${R.map(([x, y, w], i) => `<path fill="${wall}" d="M${x} ${y}h${w}v40h-${w}z"/><path fill="${[na, nb, '#ffcf8a'][i % 3]}" d="M${x + 2} ${y + 6}h2v2h-2zM${x + 5} ${y + 12}h2v2h-2zM${x + 2} ${y + 17}h2v2h-2z"/>`).join('')}<path d="M0 42C12 36 18 22 30 21s20 10 30 17 22 6 32 7" fill="none" stroke="url(#${g}n)" stroke-width="2"/><circle cx="72" cy="15" r="7.5" fill="none" stroke="${nb}" stroke-width="1.8"/></svg>`; }
+  if (id === 'daily') id = (l => { look = 'daily'; const x = lookNow(); look = l; return x; })(look);
+  const at = Object.keys(THEMES).indexOf(id); if (at >= 0) return `<i class="sw" style="background-position:0 ${(at / (Object.keys(THEMES).length - 1) * 100).toFixed(3)}%"></i>`;
   const one = (s, g) => { const [a, b, l, d] = s.pal.map(hex); return `<defs><linearGradient id="${g}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".75" stop-color="${b}"/></linearGradient></defs><path fill="url(#${g})" d="M0 0h92v64H0z"/><circle cx="66" cy="18" r="8" fill="#0f0c0a" stroke="${hex(s.sun)}" stroke-width="1.6"/><path fill="${d}" d="M30 28C46 34 56 40 68 48c8 4 16 5 24 5v11H0V52z"/><path fill="${l}" d="M30 28C44 38 32 48 24 64H0V52c12-4 20-16 30-24z"/>`; };
   const g = 'w' + ++uid; if (id !== 'auto') return `<svg viewBox="0 0 92 64" aria-hidden="true">${one(skin(id), g)}</svg>`;
   return `<svg viewBox="0 0 92 64" aria-hidden="true">${one(skin('dusk'), g)}<clipPath id="${g}c"><path d="M58 0h34v64H34z"/></clipPath><g clip-path="url(#${g}c)">${one(skin('night'), g + 'n')}</g></svg>`;
@@ -301,7 +331,7 @@ let folder = '', lastIn = store.get('last') ?? {};
 const inFolder = id => Object.keys(FOLDERS).find(f => FOLDERS[f].ids.includes(id));
 const tile_ = (id, on) => `<button data-look="${id}" aria-pressed="${on}">${swatch(id)}${NAMES[id]}</button>`;
 // Families of themes are folders, so the first screen stays short however many there are.
-const vThemes = () => folder ? `<section class="card"><div class="fold"><button class="ib" data-folder="" aria-label="All themes">${icon('left')}</button><b>${FOLDERS[folder].n}</b></div><div class="themes" role="group" aria-label="${FOLDERS[folder].n} themes">${FOLDERS[folder].ids.map(id => tile_(id, id === look)).join('')}</div>${look === 'auto' ? '<p class="about" style="margin-top:14px">Dusk through the day, Night from 9 PM to 6 AM.</p>' : ''}${look === 'custom' ? `<div class="mix"><label for="mh">Color</label><input id="mh" type="range" min="0" max="359" value="${mixed.h}" style="--tr:linear-gradient(90deg,${Array.from({length: 13}, (_, i) => hex(tint([.69, .545, .405], i * 30, 1.8))).join(',')})"><label for="ms">Strength</label><input id="ms" type="range" min="0" max="25" value="${Math.round(mixed.s * 10)}" style="--tr:${strength()}"></div>` : ''}</section>` : `<section class="card"><b>Theme</b><div class="themes" role="group" aria-label="Theme">${Object.entries(FOLDERS).map(([f, {n, ids}]) => { const on = ids.includes(look), id = on ? look : ids.includes(lastIn[f]) ? lastIn[f] : ids[0]; return `<button data-folder="${f}" class="stack" aria-pressed="${on}" aria-label="${n}, ${ids.length} themes${on ? `, using ${NAMES[id]}` : ''}">${swatch(id)}<span>${n} <span aria-hidden="true">›</span><small>${on ? NAMES[id] : `${ids.length} themes`}</small></span></button>`; }).join('')}<button data-look="classic" aria-pressed="${look === 'classic'}">${swatch('classic')}<span>Classic<small>No scene</small></span></button></div></section>`;
+const vThemes = () => folder ? `<section class="card"><div class="fold"><button class="ib" data-folder="" aria-label="All themes">${icon('left')}</button><b>${FOLDERS[folder].n}</b></div><div class="themes" role="group" aria-label="${FOLDERS[folder].n} themes">${FOLDERS[folder].ids.map(id => tile_(id, id === look)).join('')}</div>${look === 'auto' ? '<p class="about" style="margin-top:14px">Dusk through the day, Night from 9 PM to 6 AM.</p>' : ''}${look === 'custom' ? `<div class="mix"><label for="mh">Color</label><input id="mh" type="range" min="0" max="359" value="${mixed.h}" style="--tr:linear-gradient(90deg,${Array.from({length: 13}, (_, i) => hex(tint([.69, .545, .405], i * 30, 1.8))).join(',')})"><label for="ms">Strength</label><input id="ms" type="range" min="0" max="25" value="${Math.round(mixed.s * 10)}" style="--tr:${strength()}"></div>` : ''}</section>` : `<section class="card"><b>Theme</b><div class="themes" role="group" aria-label="Theme">${Object.entries(FOLDERS).map(([f, {n, ids}]) => { const on = ids.includes(look), id = on ? look : ids.includes(lastIn[f]) ? lastIn[f] : ids[0]; return `<button data-folder="${f}" class="stack" aria-pressed="${on}" aria-label="${n}, ${ids.length} themes${on ? `, using ${NAMES[id]}` : ''}">${swatch(id)}<span>${n} <span aria-hidden="true">›</span><small>${on ? NAMES[id] : `${ids.length} themes`}</small></span></button>`; }).join('')}<button data-look="daily" aria-pressed="${look === 'daily'}">${swatch('daily')}<span>Daily<small>A new one each day</small></span></button><button data-look="classic" aria-pressed="${look === 'classic'}">${swatch('classic')}<span>Classic<small>No scene</small></span></button></div></section>`;
 const strength = () => `linear-gradient(90deg,${[0, 1.2, 2.5].map(s => hex(tint([.69, .545, .405], mixed.h, s))).join(',')})`;
 let sleepGoal = null; // minutes, or null to follow Garmin's nightly suggestion
 const target = d => sleepGoal || d.sleep?.need || 420;
@@ -646,14 +676,42 @@ const tidy = pts => pts.filter((p, i) => !i || p[0] - pts[i - 1][0] >= 1).map(p 
 // Straight-line height of the ridge at x, good enough for keeping labels and aircraft clear of it.
 const ridgeAt = (pts, x) => { let i = 1; while (i < pts.length - 1 && pts[i][0] < x) i++; const [a, b] = [pts[i - 1], pts[i]]; return a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (x - a[0]) / (b[0] - a[0]))); };
 
+const vn = (() => { const h = (x, y, s) => { const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453; return n - Math.floor(n); }, n = (x, y, s) => { const a = Math.floor(x), b = Math.floor(y), u = x - a, v = y - b, U = u * u * (3 - 2 * u), V = v * v * (3 - 2 * v); return (h(a, b, s) * (1 - U) + h(a + 1, b, s) * U) * (1 - V) + (h(a, b + 1, s) * (1 - U) + h(a + 1, b + 1, s) * U) * V; }; return (x, y, s) => n(x, y, s) * .5 + n(x * 2.1, y * 2.1, s + 1) * .28 + n(x * 4.3, y * 4.3, s + 2) * .15 + n(x * 9, y * 9, s + 3) * .07; })();
+// Other ways to show the step goal: a moon or planet that fills from new to full, or five start lights that turn green.
+function orb(c, kind, q, N, p) {
+  c.width = c.height = N; const g = c.getContext('2d'), o = N / 2;
+  if (kind === 'lights') {
+    const w = q * 3, hh = q * .96, box = (x, y, a, b, r) => { g.beginPath(); g.roundRect(x, y, a, b, r); g.fill(); };
+    g.fillStyle = '#07080bd9'; box(o - w / 2, o - hh / 2, w, hh, hh * .32); g.strokeStyle = '#ffffff24'; g.lineWidth = q * .03; g.stroke();
+    for (let i = 0; i < 5; i++) { const x = o + (i - 2) * q * .56, on = p >= 1 ? 1 : Math.max(0, Math.min(1, p * 5 - i)), col = p >= 1 ? '#3dff7e' : '#ff2a20'; g.fillStyle = '#1b1d22'; g.beginPath(); g.arc(x, o, q * .225, 0, 7); g.fill(); if (on <= 0) continue;
+      g.globalAlpha = .18 + .82 * on; g.shadowColor = col; g.fillStyle = col; for (const b of [q * .9, q * .3]) { g.shadowBlur = b * on; g.beginPath(); g.arc(x, o, q * .205, 0, 7); g.fill(); } g.shadowBlur = 0; g.globalAlpha = .7 * on; g.fillStyle = '#fff'; g.beginPath(); g.arc(x - q * .05, o - q * .06, q * .05, 0, 7); g.fill(); g.globalAlpha = 1; }
+    return;
+  }
+  const im = g.createImageData(N, N), D = im.data, al = Math.acos(2 * Math.min(1, p) - 1), lx = Math.sin(al), lz = Math.cos(al), tl = -.32, S = sk.sun, base = sk.pal[0];
+  for (let j = 0, k = 0; j < N; j++) for (let i = 0; i < N; i++, k += 4) {
+    const dx = (i + .5 - o) / q, dy = (j + .5 - o) / q, d = Math.hypot(dx, dy); if (d > 5) continue; const e = Math.max(0, d - 1), inside = Math.max(0, Math.min(1, (1 - d) * q + .5));
+    const glow = (Math.exp(-e * 5) * .30 + Math.exp(-e * 1.5) * .16) * (.12 + .88 * p) * Math.max(0, 1 - (d - 1) / 4) ** 1.5; let col = S, a = glow;
+    if (inside > 0) {
+      const z = Math.sqrt(Math.max(0, 1 - d * d)), rx = dx * Math.cos(tl) - dy * Math.sin(tl), ry = dx * Math.sin(tl) + dy * Math.cos(tl), lit = Math.max(0, Math.min(1, (rx * lx + z * lz) * (kind === 'moon' ? 3.4 : 1.8) + .03)), u = Math.asin(Math.max(-1, Math.min(1, rx / Math.max(.05, Math.sqrt(1 - ry * ry))))), v = Math.asin(Math.max(-1, Math.min(1, ry)));
+      let t;
+      if (kind === 'earth') { const land = vn(u * 1.5 + 5, v * 1.8 + 3, 1), cl = Math.max(0, Math.min(1, (vn(u * 2 + 9, v * 4 + 2, 7) - .47) * 5)), L = Math.max(0, Math.min(1, (land - .52) * 14)); t = [.06 + .30 * L, .20 + .20 * L, .46 - .22 * L].map(x => x * (1 - cl) + .95 * cl); const at = (1 - z) ** 2 * .7; t = [t[0] + .25 * at, t[1] + .5 * at, t[2] + .9 * at]; }
+      else if (kind === 'giant') { const w = v * 9 + 1.5 * (vn(u * 2, v * 7, 3) - .5), b = .5 + .5 * Math.sin(w), f = vn(u * 5 + v * 2, v * 22, 5), sp = Math.exp(-(((u - .25) / .22) ** 2 + ((v - .34) / .10) ** 2)); t = [.86 - .24 * b + .14 * (f - .5), .74 - .28 * b + .14 * (f - .5) - .16 * sp, .60 - .28 * b + .12 * (f - .5) - .22 * sp].map(x => x * (.45 + .55 * z)); }
+      else { const m = Math.max(0, Math.min(1, (vn(u * 1.7 + 2, v * 1.9 + 6, 2) - .46) * 4.5)), f = vn(u * 7, v * 7, 9); t = S.map(x => x * (1 - .30 * m) * (.88 + .24 * f)); }
+      const sh = base.map((x, n) => x * .55 + t[n] * .055); t = t.map((x, n) => sh[n] * (1 - lit) + x * lit); a = 1 - (1 - glow) * (1 - inside); col = t.map((x, n) => (x * inside + S[n] * glow * (1 - inside)) / Math.max(.001, a));
+    }
+    D[k] = 255 * col[0]; D[k + 1] = 255 * col[1]; D[k + 2] = 255 * col[2]; D[k + 3] = 255 * a;
+  }
+  g.putImageData(im, 0, 0);
+}
 function sun(x, y, r, p, wide) {
   // The step goal as an eclipse: the moon slides across as you walk, and covers the sun when you get there.
   const c = $('#sun'), R = r * 5, K = 2, key = `${r}|${p >= 1 ? 50 : Math.min(49, Math.round(p * 50))}|${wide}|${sk.key}`; c.style.cssText = `left:${x - R}px;top:${y - R}px;width:${2 * R}px;height:${2 * R}px;z-index:2`;
   if (c.dataset.k === key) return; c.dataset.k = key; p = +key.split('|')[1] / 50;
-  if (sk.city) { // a hazy moon inside a neon ring that closes as you walk
-    const g = c.getContext('2d'), Z = c.width = c.height = Math.round(2 * R * K), o = Z / 2, q = r * K, [A, B] = [hex(sk.pal[2]), hex(sk.pal[4])];
+  if (sk.orb !== 'eclipse' && sk.orb !== 'ring') { orb(c, sk.orb, r * K, Math.round(2 * R * K), p); return; }
+  if (sk.orb === 'ring') { // a ring that closes as you walk, around a hazy moon in the city
+    const g = c.getContext('2d'), Z = c.width = c.height = Math.round(2 * R * K), o = Z / 2, q = r * K, [A, B] = sk.acc.map(hex);
     let f = g.createRadialGradient(o, o, q * .2, o, o, q * 3); f.addColorStop(0, B + '30'); f.addColorStop(.35, A + '1c'); f.addColorStop(1, A + '00'); g.fillStyle = f; g.fillRect(0, 0, Z, Z);
-    f = g.createLinearGradient(o - q, o - q, o + q * .7, o + q); f.addColorStop(0, '#ffffffd0'); f.addColorStop(.5, hex(sk.pal[4].map(v => v * .4 + .35)) + '8c'); f.addColorStop(1, A + '30'); g.globalAlpha = p >= 1 ? .95 : .62; g.fillStyle = f; g.beginPath(); g.arc(o, o, q * .72, 0, 7); g.fill(); g.globalAlpha = 1;
+    f = g.createLinearGradient(o - q, o - q, o + q * .7, o + q); f.addColorStop(0, '#ffffffd0'); f.addColorStop(.5, hex(sk.acc[1].map(v => v * .4 + .35)) + '8c'); f.addColorStop(1, A + '30'); g.globalAlpha = p >= 1 ? .95 : .62; g.fillStyle = f; g.beginPath(); g.arc(o, o, q * .72, 0, 7); if (sk.city) g.fill(); else { g.lineWidth = q * .03; g.strokeStyle = B + '70'; g.stroke(); g.beginPath(); for (const [x1, y1, x2, y2] of [[-1.3, 0, 1.3, 0], [0, -1.3, 0, 1.3]]) { g.moveTo(o + x1 * q, o + y1 * q); g.lineTo(o + x2 * q, o + y2 * q); } g.stroke(); } g.globalAlpha = 1;
     g.lineWidth = q * .075; g.lineCap = 'round'; g.strokeStyle = '#ffffff26'; g.beginPath(); g.arc(o, o, q, 0, 7); g.stroke();
     if (p > 0) { f = g.createLinearGradient(o - q, o + q, o + q, o - q); f.addColorStop(0, A); f.addColorStop(1, B); g.strokeStyle = f; for (const [b, a] of [[q * .9, .7], [q * .35, 1], [0, 1]]) { g.shadowBlur = b; g.shadowColor = p > .5 ? B : A; g.globalAlpha = a; g.beginPath(); g.arc(o, o, q, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * p); g.stroke(); } g.globalAlpha = 1; g.shadowBlur = 0; g.lineWidth = q * .022; g.strokeStyle = '#ffffffcc'; g.beginPath(); g.arc(o, o, q, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * p); g.stroke(); }
     return;
@@ -673,10 +731,12 @@ function sun(x, y, r, p, wide) {
   g.putImageData(im, 0, 0);
 }
 const put = (x, y, cls, html, more = '', tag = 'div') => `<${tag} class="${cls}" style="left:${Math.round(x)}px;top:${Math.round(y)}px;${more}">${html}</${tag}>`;
-// In a city, labels sit on a small dark plate so lit windows don't fight them; keep the same anchor point.
-const chip = (x, y, cls, html, css, w, at) => put(sk.city && w ? x + w * at : x, y, sk.city && w ? `${cls} ${at === 1 ? 'r' : 'c'}` : cls, html, css);
+// On busy scenes, labels sit on a small dark plate so the picture doesn't fight them; keep the same anchor point.
+const chip = (x, y, cls, html, css, w, at) => put(sk.chip && w ? x + w * at : x, y, sk.chip && w ? `${cls} ${at === 1 ? 'r' : 'c'}` : cls, html, css);
 const hairline = (x, y, h) => put(x, y, 'hair', '', `height:${Math.round(h)}px`), spot = (x, y, r) => put(x - r, y - r, 'pt', '', `width:${2 * r}px;height:${2 * r}px`);
 let sceneT = 0, sceneW = '';
+// What the renderer needs beyond the ridges themselves.
+const kindOf = (ground, job) => sk.flat ? {fn: sk.city ? 'city' : 'art', sky: 0, yh: ground, sun: sk.art?.[1] ?? 0, shade: [ground - 4, ground + 74, .66, sk.art?.[0] ?? 0]} : sk.rk ? {rk: sk.rk, stars: sk.stars, sun: sk.lift ?? job.sun} : {};
 function scene() {
   const el = $('#scene'); el.hidden = !dusk() || nav.hidden || !(at || demo || days.size); if (el.hidden) { $('#thop').classList.remove('fly'); return; }
   const m = $('main'), w = m.clientWidth, h = m.clientHeight, [st, sr, sb, sl] = inset(), rail = document.documentElement.dataset.rail, side = !rail && w >= 560 && h <= 700, wide = w - sl - sr > 640, low = h - st < 560;
@@ -691,9 +751,9 @@ function scene() {
   $('#so').style.cssText = 'position:absolute;inset:0;z-index:4';
   // Aircraft only on Today, wherever the sky is emptiest. They leave and come back while Garmin is being read.
   const th = $('#thop'), fits = tab === 'today' && !low && v.free, at_ = fits && [xr - 176, xl + (xr - xl) * .5 - 85, xl - 6].map(x => ({x, y: v.free.top + 14, room: Math.min(...[30, 60, 100, 150].map(q => ridgeAt(v.free.pts, x + q))) - v.free.top - 14 - (v.free.tags.some(t => [[24, 4, 78, 44], [46, 24, 156, 86]].some(([a, b, c, d]) => t[0] < x + c && t[0] + t[2] > x + a && t[1] < v.free.top + 14 + d && t[1] + 20 > v.free.top + 14 + b)) ? 200 : 0)})).find(q => q.room > 84);
-  th.style.cssText = at_ ? `left:${at_.x}px;top:${at_.y}px;z-index:3` : `left:${xr - 176}px;top:${T0 + 150}px;z-index:3;opacity:0`; th.style.filter = {dusk: '', custom: 'grayscale(.7)', spice: 'brightness(.8) saturate(1.5)', night: 'grayscale(1) brightness(1.9) opacity(.8)'}[sk.id] ?? (sk.city ? '' : 'grayscale(1)'); th.classList.toggle('fly', busy && tab === 'today' && !!at_);
+  th.style.cssText = at_ ? `left:${at_.x}px;top:${at_.y}px;z-index:3` : `left:${xr - 176}px;top:${T0 + 150}px;z-index:3;opacity:0`; th.style.filter = {dusk: '', custom: 'grayscale(.7)', spice: 'brightness(.8) saturate(1.5)', night: 'grayscale(1) brightness(1.9) opacity(.8)'}[sk.id] ?? sk.tone ?? (sk.fly === 'thopter' ? 'grayscale(1)' : ''); if (!sk.fly) th.style.opacity = 0; th.classList.toggle('fly', busy && tab === 'today' && !!at_);
   const job = {pal: [...sk.pal.flat(), sk.fog], w, h: H, sun: .3, front: 0, sky: 0, shade: [9999, 10099, 0, 0], ...v.job, layers: v.job.layers.map(l => ({...l, pts: tidy(l.pts)})).filter(l => l.pts.length > 1)};
-  job.layers.forEach(l => l.peak = crest(l.pts)); if (sk.city) Object.assign(job, {city: 1, sky: 0, yh: job.ground, shade: [job.ground - 4, job.ground + 74, .66, 0]});
+  job.layers.forEach(l => l.peak = crest(l.pts)); Object.assign(job, kindOf(job.ground, job));
   clearTimeout(sceneT); const go = () => sand('page', job, putSand), size = w + 'x' + H; if (size !== sceneW && sceneW) sceneT = setTimeout(go, 120); else go(); sceneW = size;
 }
 const title = (G, label, num, cap, small) => { const s = String(num), fs = G.fs * (small ? .5 : s.length > 2 && !G.wide ? .84 : 1), ny = G.T0 + 16 + (G.fs * 1.1 - fs * 1.1) * .5, cy = G.T0 + 16 + G.fs * 1.1 + 5;
@@ -769,7 +829,7 @@ function ridges() {
     const f = x => x >= 1000 ? `${(x / 1000).toFixed(1)}k` : m.f(x), p = v.map((x, i) => x == null ? null : [X(i), Y(x)]).filter(Boolean);
     el.innerHTML = '<canvas></canvas>' + a.map((d, i) => `${v[i] == null ? '' : `<i style="left:${X(i)}px;top:${Y(v[i]) - 3}px"></i><span style="left:${X(i)}px;top:${Y(v[i]) - 26}px">${f(v[i])}</span>`}<span class="d" style="left:${X(i)}px;top:${h - (g ? 62 : 36)}px">${fd(d.date, {weekday: 'short'})}</span>${g && v[i] != null && m.goal(d) ? `<svg aria-hidden="true" width="32" height="32" style="left:${X(i)}px;top:${h - 40}px">${phase(v[i] / m.goal(d))}</svg>` : ''}`).join('');
     const pts = tidy([[-50, Math.min(yb, p[0][1] + 14)], ...p, [w + 50, Math.min(yb + 10, p.at(-1)[1] + 18)]]), c = el.firstChild;
-    sand('sheet', {pal: [...sk.pal.flat(), sk.fog], w, h, sun: .34, front: 0, sky: 0, yh: yb - (yb - yt) * .45, shade: [yb - 26, yb + 30, .9, 0], ...(sk.city ? {city: 1, yh: yb + 6, shade: [yb + 4, yb + 60, .66, 0]} : {}), layers: [{spur: -.09, drop: .24, pts, peak: crest(pts)}]}, ({img}) => { c.width = img.width; c.height = img.height; c.getContext('2d').putImageData(img, 0, 0); });
+    sand('sheet', {pal: [...sk.pal.flat(), sk.fog], w, h, sun: .34, front: 0, sky: 0, yh: yb - (yb - yt) * .45, shade: [yb - 26, yb + 30, .9, 0], ...kindOf(yb + 6, {sun: .34}), layers: [{spur: -.09, drop: .24, pts, peak: crest(pts)}]}, ({img}) => { c.width = img.width; c.height = img.height; c.getContext('2d').putImageData(img, 0, 0); });
   }
 }
 new ResizeObserver(() => { if (!nav.hidden) scene(); if (sheet) ridges(); }).observe($('main'));
